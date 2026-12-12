@@ -614,6 +614,27 @@ export const KEEP_TOOL_PATHS: Record<string, string> = {
   "business-days-calculator": "/time-date/business-days-calculator",
   "final-grade-calculator": "/education/final-grade-calculator",
   "drywall-calculator": "/construction/drywall-calculator",
+  "lumber-calculator": "/construction/lumber-calculator",
+  "board-foot-calculator": "/construction/board-foot-calculator",
+  "deck-area-calculator": "/construction/deck-area-calculator",
+  "stair-calculator": "/construction/stair-calculator",
+  "tile-calculator": "/construction/tile-calculator",
+  "flooring-calculator": "/construction/flooring-calculator",
+  "paint-calculator": "/construction/paint-calculator",
+  "insulation-calculator": "/construction/insulation-calculator",
+  "brick-calculator": "/construction/brick-calculator",
+  "concrete-block-calculator": "/construction/concrete-block-calculator",
+  "rebar-calculator": "/construction/rebar-calculator",
+  "weighted-grade-calculator": "/education/weighted-grade-calculator",
+  "grade-calculator": "/education/grade-calculator",
+  "percent-error-calculator": "/math/percent-error-calculator",
+  "fraction-calculator": "/math/fraction-calculator",
+  "work-hours-calculator": "/time-date/work-hours-calculator",
+  "markup-calculator": "/finance/markup-calculator",
+  "profit-margin-calculator": "/finance/profit-margin-calculator",
+  "break-even-calculator": "/finance/break-even-calculator",
+  "minecraft-circle-calculator": "/gaming/minecraft-circle-calculator",
+  "minecraft-nether-portal-calculator": "/gaming/minecraft-nether-portal-calculator",
 };
 const OVULATION_TOOL: Tool = { slug: "ovulation-calculator", title: "Ovulation Calculator", description: "Estimate your ovulation date and fertile window from your last period and cycle length.", metaDescription: "Free ovulation calculator: estimate ovulation date, fertile window and next period from your last menstrual period and cycle length.", category: "Health & Fitness", implemented: true };
 const RAW_CATEGORIES = TOOL_CATEGORIES;
@@ -632,6 +653,12 @@ export const KEEP_CATEGORIES: ToolCategory[] = RAW_CATEGORIES.map(cat => ({
 })).map(cat => cat.id === "health" ? { ...cat, tools: [...cat.tools, OVULATION_TOOL] } : cat)
   .map(cat => cat.id === "construction" ? { ...cat, tools: [...cat.tools, { slug: "fence-post-concrete-calculator", title: "Fence Post Concrete Calculator", description: "Calculate concrete bags per fence post from hole size and post width.", metaDescription: "Free fence post concrete calculator: bags of 40, 60 or 80 lb concrete per post from hole diameter, depth and post size.", category: "Construction & DIY", implemented: true }] } : cat)
   .map(cat => cat.id === "conversion" ? { ...cat, tools: [...cat.tools, { slug: "cubic-yards-to-tons", title: "Cubic Yards to Tons Converter", description: "Convert cubic yards to tons for gravel, sand, soil and mulch by material density.", metaDescription: "Free cubic yards to tons converter for gravel, sand, topsoil and mulch with a material density table.", category: "Conversion Tools", implemented: true }] } : cat)
+
+  .map(cat => cat.id === "construction" ? { ...cat, tools: [...cat.tools, { slug: "board-foot-calculator", title: "Board Foot Calculator", description: "Calculate board feet from thickness, width and length, with cost per board foot.", metaDescription: "Free board foot calculator: thickness x width x length / 144, total board feet and lumber cost.", category: "Construction & DIY", implemented: true }] } : cat)
+  .map(cat => cat.id === "math" ? { ...cat, tools: [...cat.tools,
+    { slug: "percent-error-calculator", title: "Percent Error Calculator", description: "Calculate percent error between experimental and accepted values.", metaDescription: "Free percent error calculator for science labs: experimental vs accepted value with signed error.", category: "Math & Calculators", implemented: true },
+    { slug: "fraction-calculator", title: "Fraction Calculator", description: "Add, subtract, multiply and divide fractions with steps and simplification.", metaDescription: "Free fraction calculator with mixed numbers, simplification, decimal result and step-by-step working.", category: "Math & Calculators", implemented: true }] } : cat)
+  .map(cat => cat.id === "gaming" ? { ...cat, tools: [...cat.tools, { slug: "minecraft-nether-portal-calculator", title: "Minecraft Nether Portal Calculator", description: "Convert overworld coordinates to nether coordinates and back (divide or multiply by 8).", metaDescription: "Free Minecraft nether portal calculator: overworld to nether coordinates and reverse, with rounding guidance.", category: "Gaming Calculators", implemented: true }] } : cat)
   .filter(cat => cat.tools.length > 0);
 
 export const ALL_TOOLS: Tool[] = KEEP_CATEGORIES.flatMap(cat => cat.tools);

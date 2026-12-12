@@ -16,8 +16,8 @@ function Page({ title, description, canonical, children }: { title: string; desc
 
 export function AboutPage() {
   return (
-    <Page title="About US Online Tools" description="US Online Tools offers 40 free calculators, converters and generators that run in your browser — no signup, US units first, formulas and worked examples on every tool page." canonical="https://usonlinetools.com/about">
-      <p>US Online Tools is a small collection of 40 free, working calculators, converters and generators. Every listed tool works — we removed placeholder pages in December 2026 rather than claim hundreds of tools that did not exist.</p>
+    <Page title="About US Online Tools" description="US Online Tools offers 61 free calculators, converters and generators that run in your browser — no signup, US units first, formulas and worked examples on every tool page." canonical="https://usonlinetools.com/about">
+      <p>US Online Tools is a small collection of 61 free, working calculators, converters and generators. Every listed tool works — we removed placeholder pages in December 2026 rather than claim hundreds of tools that did not exist.</p>
       <p>Tools run in your browser: the values you type are not uploaded to our server. Pages include the formula, a worked example and assumptions so you can check the math yourself. US units (feet, pounds, Fahrenheit, dollars) are the default, with metric toggles where relevant.</p>
       <p>We also run sister sites for specialist topics — bitumencalc.com (asphalt/bitumen), geomapsuite.com (maps), imageseo.cc (image tools), freegeotagger.com (photo geotagging) and coast-firecalculator.com (FIRE planning) — and link to them where a specialist tool fits better.</p>
       <p>Found an error? Check the formula and example on the tool page first; results are estimates for planning, not professional, medical or financial advice.</p>

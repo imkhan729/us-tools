@@ -668,7 +668,7 @@ export default function Home() {
               & CONVERTERS
             </h1>
             <p className="text-lg text-muted-foreground font-medium mb-6 max-w-lg">
-              US Online Tools is a free online tools hub with 40 working calculators, converters and generators — every tool free, no signup, US units first, formulas and examples on each page.
+              US Online Tools is a free online tools hub with 61 working calculators, converters and generators — every tool free, no signup, US units first, formulas and examples on each page.
             </p>
             <div className="flex flex-wrap gap-3">
               <a href="#all-tools" className="px-6 py-3 bg-primary text-primary-foreground font-black uppercase tracking-wider rounded-xl border-2 border-foreground hard-shadow hover:-translate-y-1 transition-transform">

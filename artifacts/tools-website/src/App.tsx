@@ -54,6 +54,27 @@ const PaverCalculator = lazy(() => import("./pages/tools/PaverCalculator"));
 const BusinessDaysCalculator = lazy(() => import("./pages/tools/BusinessDaysCalculator"));
 const FinalGradeCalculator = lazy(() => import("./pages/tools/FinalGradeCalculator"));
 const DrywallCalculator = lazy(() => import("./pages/tools/DrywallCalculator"));
+const LumberCalculator = lazy(() => import("./pages/tools/LumberCalculator"));
+const BoardFootCalculator = lazy(() => import("./pages/tools/BoardFootCalculator"));
+const DeckCalculator = lazy(() => import("./pages/tools/DeckCalculator"));
+const StairCalculator = lazy(() => import("./pages/tools/StairCalculator"));
+const TileCalculator = lazy(() => import("./pages/tools/TileCalculator"));
+const FlooringCalculator = lazy(() => import("./pages/tools/FlooringCalculator"));
+const PaintCalculator = lazy(() => import("./pages/tools/PaintCalculator"));
+const InsulationCalculator = lazy(() => import("./pages/tools/InsulationCalculator"));
+const BrickCalculator = lazy(() => import("./pages/tools/BrickCalculator"));
+const ConcreteBlockCalculator = lazy(() => import("./pages/tools/ConcreteBlockCalculator"));
+const RebarCalculator = lazy(() => import("./pages/tools/RebarCalculator"));
+const WeightedGradeCalculator = lazy(() => import("./pages/tools/WeightedGradeCalculator"));
+const GradeCalculator = lazy(() => import("./pages/tools/GradeCalculator"));
+const PercentErrorCalculator = lazy(() => import("./pages/tools/PercentErrorCalculator"));
+const FractionCalculator = lazy(() => import("./pages/tools/FractionCalculator"));
+const WorkHoursCalculator = lazy(() => import("./pages/tools/WorkHoursCalculator"));
+const MarkupCalculator = lazy(() => import("./pages/tools/MarkupCalculator"));
+const ProfitMarginCalculator = lazy(() => import("./pages/tools/ProfitMarginCalculator"));
+const BreakEvenCalculator = lazy(() => import("./pages/tools/BreakEvenCalculator"));
+const MinecraftCircleCalculator = lazy(() => import("./pages/tools/MinecraftCircleCalculator"));
+const MinecraftNetherPortalCalculator = lazy(() => import("./pages/tools/MinecraftNetherPortalCalculator"));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -157,6 +178,29 @@ function Router() {
       <Route path="/time-date/business-days-calculator">{() => <LazyWrap><BusinessDaysCalculator /></LazyWrap>}</Route>
       <Route path="/education/final-grade-calculator">{() => <LazyWrap><FinalGradeCalculator /></LazyWrap>}</Route>
       <Route path="/construction/drywall-calculator">{() => <LazyWrap><DrywallCalculator /></LazyWrap>}</Route>
+
+      {/* P2 tools (2026-12-12) */}
+      <Route path="/construction/lumber-calculator">{() => <LazyWrap><LumberCalculator /></LazyWrap>}</Route>
+      <Route path="/construction/board-foot-calculator">{() => <LazyWrap><BoardFootCalculator /></LazyWrap>}</Route>
+      <Route path="/construction/deck-area-calculator">{() => <LazyWrap><DeckCalculator /></LazyWrap>}</Route>
+      <Route path="/construction/stair-calculator">{() => <LazyWrap><StairCalculator /></LazyWrap>}</Route>
+      <Route path="/construction/tile-calculator">{() => <LazyWrap><TileCalculator /></LazyWrap>}</Route>
+      <Route path="/construction/flooring-calculator">{() => <LazyWrap><FlooringCalculator /></LazyWrap>}</Route>
+      <Route path="/construction/paint-calculator">{() => <LazyWrap><PaintCalculator /></LazyWrap>}</Route>
+      <Route path="/construction/insulation-calculator">{() => <LazyWrap><InsulationCalculator /></LazyWrap>}</Route>
+      <Route path="/construction/brick-calculator">{() => <LazyWrap><BrickCalculator /></LazyWrap>}</Route>
+      <Route path="/construction/concrete-block-calculator">{() => <LazyWrap><ConcreteBlockCalculator /></LazyWrap>}</Route>
+      <Route path="/construction/rebar-calculator">{() => <LazyWrap><RebarCalculator /></LazyWrap>}</Route>
+      <Route path="/education/weighted-grade-calculator">{() => <LazyWrap><WeightedGradeCalculator /></LazyWrap>}</Route>
+      <Route path="/education/grade-calculator">{() => <LazyWrap><GradeCalculator /></LazyWrap>}</Route>
+      <Route path="/math/percent-error-calculator">{() => <LazyWrap><PercentErrorCalculator /></LazyWrap>}</Route>
+      <Route path="/math/fraction-calculator">{() => <LazyWrap><FractionCalculator /></LazyWrap>}</Route>
+      <Route path="/time-date/work-hours-calculator">{() => <LazyWrap><WorkHoursCalculator /></LazyWrap>}</Route>
+      <Route path="/finance/markup-calculator">{() => <LazyWrap><MarkupCalculator /></LazyWrap>}</Route>
+      <Route path="/finance/profit-margin-calculator">{() => <LazyWrap><ProfitMarginCalculator /></LazyWrap>}</Route>
+      <Route path="/finance/break-even-calculator">{() => <LazyWrap><BreakEvenCalculator /></LazyWrap>}</Route>
+      <Route path="/gaming/minecraft-circle-calculator">{() => <LazyWrap><MinecraftCircleCalculator /></LazyWrap>}</Route>
+      <Route path="/gaming/minecraft-nether-portal-calculator">{() => <LazyWrap><MinecraftNetherPortalCalculator /></LazyWrap>}</Route>
 
       {/* Unknown routes: real NotFound (placeholders are 410 at server level) */}
       

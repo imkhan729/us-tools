@@ -97,15 +97,15 @@ for (const h of HUBS) {
 }
 // Home
 {
-  const body = `<p>US Online Tools is a free online tools hub: 40 free tools online — calculators, converters and generators that actually work, from concrete and mortgage to BMI, GPA, salary, percentage and JSON formatting. Online tools free to use with no signup; every tool runs in your browser with US units first, its formula and a worked example.</p><nav><h2>Browse free online tools by category</h2><ul>${HUBS.map((h) => `<li><a href="${h.path}">${esc(h.name)}</a></li>`).join("")}</ul></nav>
+  const body = `<p>US Online Tools is a free online tools hub: 61 free tools online — calculators, converters and generators that actually work, from concrete and mortgage to BMI, GPA, salary, percentage and JSON formatting. Online tools free to use with no signup; every tool runs in your browser with US units first, its formula and a worked example.</p><nav><h2>Browse free online tools by category</h2><ul>${HUBS.map((h) => `<li><a href="${h.path}">${esc(h.name)}</a></li>`).join("")}</ul></nav>
 ${HUBS.map((h) => `<section><h2><a href="${h.path}">${esc(h.name)}</a></h2><ul>${TOOLS.filter((t) => t.catPath === h.path).map((t) => `<li><a href="${t.path}">${esc(t.name)}</a></li>`).join("")}</ul></section>`).join("")}
 <section><h2>Frequently asked questions</h2>
-<details><summary>Are the tools really free?</summary><p>Yes. All 40 tools are free with no signup; pages carry a small number of ads to cover hosting.</p></details>
+<details><summary>Are the tools really free?</summary><p>Yes. All 61 tools are free with no signup; pages carry a small number of ads to cover hosting.</p></details>
 <details><summary>Do tools upload my data?</summary><p>No. Calculations run locally in your browser; inputs are not sent to our server.</p></details>
-<details><summary>Why only 40 tools?</summary><p>We removed hundreds of placeholder pages in December 2026. Every tool listed now works, with its formula and a worked example.</p></details></section>`;
+<details><summary>Why only 61 tools?</summary><p>We removed hundreds of placeholder pages in December 2026. Every tool listed now works, with its formula and a worked example.</p></details></section>`;
   urls.unshift(page({
     path: "/", title: "Free Online Tools: Calculators & Converters | US Online Tools",
-    meta: "US Online Tools: 40 free online tools — calculators, converters and generators for concrete, BMI, GPA, mortgage, salary and more. No signup, in your browser.",
+    meta: "US Online Tools: 61 free online tools — calculators, converters and generators for concrete, BMI, GPA, mortgage, salary and more. No signup, in your browser.",
     h1: "Free Online Tools: Calculators and Converters", bodyHtml: body,
     schema: [
       { "@context": "https://schema.org", "@type": "WebSite", name: "US Online Tools", url: SITE, inLanguage: "en-US" },
@@ -115,7 +115,7 @@ ${HUBS.map((h) => `<section><h2><a href="${h.path}">${esc(h.name)}</a></h2><ul>$
 }
 // Static pages
 const statics = [
-  ["/about", "About US Online Tools | US Online Tools", "US Online Tools offers 40 free calculators, converters and generators that run in your browser — no signup, US units first, formulas and worked examples on every tool page.", "About US Online Tools", "<p>US Online Tools is a small collection of 40 free, working calculators, converters and generators. Every listed tool works — placeholder pages were removed in December 2026 rather than claim hundreds of tools that did not exist.</p><p>Tools run in your browser; values you type are not uploaded. Sister sites: bitumencalc.com, geomapsuite.com, imageseo.cc, freegeotagger.com, coast-firecalculator.com.</p>"],
+  ["/about", "About US Online Tools | US Online Tools", "US Online Tools offers 61 free calculators, converters and generators that run in your browser — no signup, US units first, formulas and worked examples on every tool page.", "About US Online Tools", "<p>US Online Tools is a small collection of 61 free, working calculators, converters and generators. Every listed tool works — placeholder pages were removed in December 2026 rather than claim hundreds of tools that did not exist.</p><p>Tools run in your browser; values you type are not uploaded. Sister sites: bitumencalc.com, geomapsuite.com, imageseo.cc, freegeotagger.com, coast-firecalculator.com.</p>"],
   ["/privacy-policy", "Privacy Policy | US Online Tools", "How US Online Tools handles data: tool inputs stay in your browser, Google Analytics measures page use, and Adsterra ads may set cookies. No accounts, no signup.", "Privacy Policy", "<p><strong>Tool inputs</strong> stay in your browser and are not sent to our server. <strong>Analytics:</strong> Google Analytics 4 measures page views and tool usage. <strong>Advertising:</strong> Adsterra ads may set cookies. There are no accounts or signups. Generated passwords never leave your device.</p>"],
   ["/terms-of-service", "Terms of Service | US Online Tools", "Terms for using US Online Tools: free browser calculators and converters provided as-is for planning estimates, not professional, medical or financial advice.", "Terms of Service", "<p>Tools are free planning estimates provided as-is. Health results are not medical advice or contraception; finance results are not financial advice or a lending offer; construction estimates do not replace contractor calculations. Verify important figures independently.</p>"],
 ];
@@ -123,19 +123,19 @@ for (const [path, title, meta, h1, body] of statics) {
   urls.push(page({ path, title, meta, h1, bodyHtml: body + "<p>Last updated December 12, 2026.</p>", schema: [breadcrumb([["Home", SITE], [h1, SITE + path]])] }));
 }
 // 404 (no ads)
-page({ path: "/404", title: "Page Not Found | US Online Tools", meta: "This page does not exist. Browse 40 free working calculators, converters and generators on US Online Tools.", h1: "Page Not Found", bodyHtml: `<p>The page you requested does not exist or was removed in our December 2026 cleanup of placeholder pages.</p><p><a href="/">Browse all 40 working tools</a></p>`, schema: [], ads: false });
+page({ path: "/404", title: "Page Not Found | US Online Tools", meta: "This page does not exist. Browse 61 free working calculators, converters and generators on US Online Tools.", h1: "Page Not Found", bodyHtml: `<p>The page you requested does not exist or was removed in our December 2026 cleanup of placeholder pages.</p><p><a href="/">Browse all 61 working tools</a></p>`, schema: [], ads: false });
 // move /404/index.html -> /404.html
 import { renameSync, rmSync } from "node:fs";
 renameSync(join(dist, "404/index.html"), join(dist, "404.html"));
 rmSync(join(dist, "404"), { recursive: true, force: true });
 
-// Sitemap (57), robots, llms, ads, IndexNow
+// Sitemap (79), robots, llms, ads, IndexNow
 const today = "2026-12-12";
 const sitemapUrls = ["/", "/about", "/privacy-policy", "/terms-of-service", ...HUBS.map((h) => h.path), ...TOOLS.map((t) => t.path)];
 writeFileSync(join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.map((u) => `  <url><loc>${SITE}${u === "/" ? "" : u}</loc><lastmod>${today}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 writeFileSync(join(dist, "sitemap-index.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap><loc>${SITE}/sitemap.xml</loc><lastmod>${today}</lastmod></sitemap>\n</sitemapindex>\n`);
 writeFileSync(join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\n${["GPTBot", "OAI-SearchBot", "ClaudeBot", "PerplexityBot", "Google-Extended", "CCBot", "Applebot-Extended", "Meta-ExternalAgent"].map((b) => `User-agent: ${b}\nAllow: /\n`).join("\n")}\nSitemap: ${SITE}/sitemap.xml\n`);
-const llms = `# US Online Tools\n> 40 free browser-based calculators, converters and generators. No signup; tools run in your browser.\n\n${HUBS.map((h) => `## ${h.name}\n${TOOLS.filter((t) => t.catPath === h.path).map((t) => `- [${t.name}](${SITE}${t.path}): ${t.meta}`).join("\n")}`).join("\n\n")}\n`;
+const llms = `# US Online Tools\n> 61 free browser-based calculators, converters and generators. No signup; tools run in your browser.\n\n${HUBS.map((h) => `## ${h.name}\n${TOOLS.filter((t) => t.catPath === h.path).map((t) => `- [${t.name}](${SITE}${t.path}): ${t.meta}`).join("\n")}`).join("\n\n")}\n`;
 writeFileSync(join(dist, "llms.txt"), llms);
 writeFileSync(join(dist, "llms-full.txt"), llms + `\n## Formulas and examples\n${TOOLS.map((t) => `### ${t.name}\n${t.formula}\nExample: ${t.example}`).join("\n\n")}\n`);
 writeFileSync(join(dist, "ads.txt"), "# usonlinetools.com ads.txt — AdSense removed 2026-12-12. Adsterra (website 6273844) needs no ads.txt line.\n");
