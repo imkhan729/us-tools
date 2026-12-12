@@ -44,6 +44,16 @@ const BodyFatCalculator = lazy(() => import("./pages/tools/BodyFatCalculator"));
 const HexToRgbConverter = lazy(() => import("./pages/tools/HexToRgbConverter"));
 const RoiCalculator = lazy(() => import("./pages/tools/RoiCalculator"));
 const OvulationCalculator = lazy(() => import("./pages/tools/OvulationCalculator"));
+const NumberToWordsConverter = lazy(() => import("./pages/tools/NumberToWordsConverter"));
+const MulchCalculator = lazy(() => import("./pages/tools/MulchCalculator"));
+const GravelCalculator = lazy(() => import("./pages/tools/GravelCalculator"));
+const FencePostConcreteCalculator = lazy(() => import("./pages/tools/FencePostConcreteCalculator"));
+const CubicYardsToTonsConverter = lazy(() => import("./pages/tools/CubicYardsToTonsConverter"));
+const SoilCalculator = lazy(() => import("./pages/tools/SoilCalculator"));
+const PaverCalculator = lazy(() => import("./pages/tools/PaverCalculator"));
+const BusinessDaysCalculator = lazy(() => import("./pages/tools/BusinessDaysCalculator"));
+const FinalGradeCalculator = lazy(() => import("./pages/tools/FinalGradeCalculator"));
+const DrywallCalculator = lazy(() => import("./pages/tools/DrywallCalculator"));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -135,6 +145,18 @@ function Router() {
       <Route path="/conversion/online-length-converter">{() => <LazyWrap><LengthConverter /></LazyWrap>}</Route>
       <Route path="/finance/online-salary-calculator">{() => <LazyWrap><SalaryCalculator /></LazyWrap>}</Route>
       <Route path="/finance/online-roi-calculator">{() => <LazyWrap><RoiCalculator /></LazyWrap>}</Route>
+
+      {/* P1 keyword tools (2026-12-12) */}
+      <Route path="/conversion/number-to-words-converter">{() => <LazyWrap><NumberToWordsConverter /></LazyWrap>}</Route>
+      <Route path="/construction/mulch-calculator">{() => <LazyWrap><MulchCalculator /></LazyWrap>}</Route>
+      <Route path="/construction/gravel-calculator">{() => <LazyWrap><GravelCalculator /></LazyWrap>}</Route>
+      <Route path="/construction/fence-post-concrete-calculator">{() => <LazyWrap><FencePostConcreteCalculator /></LazyWrap>}</Route>
+      <Route path="/conversion/cubic-yards-to-tons">{() => <LazyWrap><CubicYardsToTonsConverter /></LazyWrap>}</Route>
+      <Route path="/construction/soil-calculator">{() => <LazyWrap><SoilCalculator /></LazyWrap>}</Route>
+      <Route path="/construction/paver-calculator">{() => <LazyWrap><PaverCalculator /></LazyWrap>}</Route>
+      <Route path="/time-date/business-days-calculator">{() => <LazyWrap><BusinessDaysCalculator /></LazyWrap>}</Route>
+      <Route path="/education/final-grade-calculator">{() => <LazyWrap><FinalGradeCalculator /></LazyWrap>}</Route>
+      <Route path="/construction/drywall-calculator">{() => <LazyWrap><DrywallCalculator /></LazyWrap>}</Route>
 
       {/* Unknown routes: real NotFound (placeholders are 410 at server level) */}
       

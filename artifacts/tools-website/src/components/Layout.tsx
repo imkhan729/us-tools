@@ -116,7 +116,7 @@ export function Layout({ children }: { children: ReactNode }) {
                 </span>
               </div>
               <p className="text-gray-400 mb-6 font-medium">
-                30 free calculators, converters and generators that run in your browser. No signup required.
+                40 free calculators, converters and generators that run in your browser. No signup required.
               </p>
             </div>
             

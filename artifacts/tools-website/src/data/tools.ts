@@ -604,6 +604,16 @@ export const KEEP_TOOL_PATHS: Record<string, string> = {
   "twitter-character-counter": "/social-media/twitter-character-counter",
   "age-calculator": "/time-date/online-age-calculator",
   "date-difference-calculator": "/time-date/date-difference-calculator",
+  "number-to-words-converter": "/conversion/number-to-words-converter",
+  "mulch-calculator": "/construction/mulch-calculator",
+  "gravel-calculator": "/construction/gravel-calculator",
+  "fence-post-concrete-calculator": "/construction/fence-post-concrete-calculator",
+  "cubic-yards-to-tons": "/conversion/cubic-yards-to-tons",
+  "soil-calculator": "/construction/soil-calculator",
+  "paver-calculator": "/construction/paver-calculator",
+  "business-days-calculator": "/time-date/business-days-calculator",
+  "final-grade-calculator": "/education/final-grade-calculator",
+  "drywall-calculator": "/construction/drywall-calculator",
 };
 const OVULATION_TOOL: Tool = { slug: "ovulation-calculator", title: "Ovulation Calculator", description: "Estimate your ovulation date and fertile window from your last period and cycle length.", metaDescription: "Free ovulation calculator: estimate ovulation date, fertile window and next period from your last menstrual period and cycle length.", category: "Health & Fitness", implemented: true };
 const RAW_CATEGORIES = TOOL_CATEGORIES;
@@ -620,6 +630,8 @@ export const KEEP_CATEGORIES: ToolCategory[] = RAW_CATEGORIES.map(cat => ({
     return true;
   }).map(t => ({ ...t, implemented: true })),
 })).map(cat => cat.id === "health" ? { ...cat, tools: [...cat.tools, OVULATION_TOOL] } : cat)
+  .map(cat => cat.id === "construction" ? { ...cat, tools: [...cat.tools, { slug: "fence-post-concrete-calculator", title: "Fence Post Concrete Calculator", description: "Calculate concrete bags per fence post from hole size and post width.", metaDescription: "Free fence post concrete calculator: bags of 40, 60 or 80 lb concrete per post from hole diameter, depth and post size.", category: "Construction & DIY", implemented: true }] } : cat)
+  .map(cat => cat.id === "conversion" ? { ...cat, tools: [...cat.tools, { slug: "cubic-yards-to-tons", title: "Cubic Yards to Tons Converter", description: "Convert cubic yards to tons for gravel, sand, soil and mulch by material density.", metaDescription: "Free cubic yards to tons converter for gravel, sand, topsoil and mulch with a material density table.", category: "Conversion Tools", implemented: true }] } : cat)
   .filter(cat => cat.tools.length > 0);
 
 export const ALL_TOOLS: Tool[] = KEEP_CATEGORIES.flatMap(cat => cat.tools);
