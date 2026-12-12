@@ -3,21 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Minecraft Circle Generator: Block Pattern &amp; Count | US Online Tools</title>
+    <title>Minecraft Circle Generator: Blueprint Pattern &amp; Block Count | US Online Tools</title>
     <meta name="description" content="Minecraft circle generator: pick a diameter and get a block-by-block circle pattern with outline and filled block counts. Copy the pattern as text." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script type="module" crossorigin src="/assets/index-BSUdIEFr.js"></script>
+    <script type="module" crossorigin src="/assets/index-DqIYjnWH.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-C9zy_VE5.css">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <link rel="canonical" href="https://usonlinetools.com/gaming/minecraft-circle-calculator" />
-<meta property="og:title" content="Minecraft Circle Generator: Block Pattern &amp; Count | US Online Tools" /><meta property="og:description" content="Minecraft circle generator: pick a diameter and get a block-by-block circle pattern with outline and filled block counts. Copy the pattern as text." />
+<meta property="og:title" content="Minecraft Circle Generator: Blueprint Pattern &amp; Block Count | US Online Tools" /><meta property="og:description" content="Minecraft circle generator: pick a diameter and get a block-by-block circle pattern with outline and filled block counts. Copy the pattern as text." />
 <meta property="og:type" content="website" /><meta property="og:site_name" content="US Online Tools" />
 <meta property="og:locale" content="en_US" /><meta property="og:url" content="https://usonlinetools.com/gaming/minecraft-circle-calculator" />
 <meta property="og:image" content="https://usonlinetools.com/opengraph.jpg" />
-<meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="Minecraft Circle Generator: Block Pattern &amp; Count | US Online Tools" />
+<meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="Minecraft Circle Generator: Blueprint Pattern &amp; Block Count | US Online Tools" />
 <meta name="twitter:description" content="Minecraft circle generator: pick a diameter and get a block-by-block circle pattern with outline and filled block counts. Copy the pattern as text." /><meta name="twitter:image" content="https://usonlinetools.com/opengraph.jpg" />
 <script>document.documentElement.classList.add("js-enabled");</script>
 <style>.js-enabled .seo-prerender{display:none!important}</style>
@@ -27,13 +27,24 @@
 <!-- Google tag (gtag.js) GA4 G-6890H2SDJH -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6890H2SDJH"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6890H2SDJH');
-document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('button'):null;if(!b)return;var t=(b.textContent||'').trim();if(b.type==='submit'||/calculate|convert|generate/i.test(t)){gtag('event','tool_calculate',{page_path:location.pathname});}},true);</script>
+(function(){var started=false;function params(extra){var p={tool_path:location.pathname,tool_category:(location.pathname.split('/')[1]||'home')};if(extra)for(var k in extra)p[k]=extra[k];return p;}
+document.addEventListener('input',function(e){if(started)return;var el=e.target;if(el&&/INPUT|SELECT|TEXTAREA/.test(el.tagName||'')){started=true;gtag('event','calculator_start',params());}},true);
+document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
+var a=t.closest('a[href]');if(a){var href=a.getAttribute('href')||'';
+if(a.hasAttribute('download')||/download/i.test(a.textContent||'')){gtag('event','download_result',params());}
+else if(href.charAt(0)==='/'&&href!==location.pathname){var node=a,related=false;for(var i=0;i<5&&node;i++){node=node.parentElement;if(node&&/related tools/i.test((node.textContent||'').slice(0,400))){related=true;break;}}
+if(related)gtag('event','related_tool_click',params({destination_path:href}));}return;}
+var b=t.closest('button');if(!b)return;var txt=(b.textContent||'').trim();
+if(/copy/i.test(txt)){gtag('event','copy_result',params());}
+else if(/download/i.test(txt)){gtag('event','download_result',params());}
+else if(b.type==='submit'||/calculate|convert|generate/i.test(txt)){gtag('event','calculator_complete',params());gtag('event','tool_calculate',{page_path:location.pathname});}},true);})();</script>
 </head>
   <body>
     <div id="root"><main class="seo-prerender"><h1>Minecraft Circle Generator</h1><p>Minecraft circle generator: pick a diameter and get a block-by-block circle pattern with outline and filled block counts. Copy the pattern as text.</p>
 <section><h2>Formula</h2><p>A block is inside the circle when its center is within radius + 0.5 blocks of the center, where radius = (diameter − 1) ÷ 2. The outline is every inside block touching empty space.</p></section>
 <section><h2>Worked example</h2><p>A 9-block diameter circle: 5-block flat top and bottom runs, outline 24 blocks per layer, filled disc 69 blocks. A 15-block circle takes 40 outline blocks or 177 filled.</p></section>
 <section><h2>Assumptions</h2><p>Diameter is the full width in blocks, odd or even (3–99). Odd diameters center on one block; even diameters center between four. Unofficial fan tool, not affiliated with Mojang or Microsoft.</p></section>
+<section><h2>Minecraft circle block counts by diameter</h2><p>Outline and filled block counts for common diameters, using the same distance method as the generator above.</p><table><thead><tr><th>Diameter (blocks)</th><th>Outline blocks</th><th>Filled blocks</th></tr></thead><tbody><tr><td>5</td><td>12</td><td>21</td></tr><tr><td>7</td><td>16</td><td>37</td></tr><tr><td>9</td><td>24</td><td>69</td></tr><tr><td>11</td><td>28</td><td>97</td></tr><tr><td>13</td><td>36</td><td>137</td></tr><tr><td>15</td><td>40</td><td>177</td></tr><tr><td>17</td><td>48</td><td>225</td></tr><tr><td>19</td><td>52</td><td>293</td></tr><tr><td>21</td><td>56</td><td>349</td></tr><tr><td>25</td><td>68</td><td>489</td></tr><tr><td>31</td><td>84</td><td>749</td></tr></tbody></table></section>
 <section><h2>Frequently asked questions</h2><details><summary>How many blocks do I need for a Minecraft circle?</summary><p>A 9-block circle takes 24 outline blocks or 69 filled; a 15-block circle takes 40 outline or 177 filled. The generator shows both counts and stacks of 64.</p></details><details><summary>Should I use an odd or even diameter?</summary><p>Odd diameters have a single center block, easier for doors and symmetry. Even diameters center between four blocks and suit 2-wide entrances.</p></details><details><summary>How do I build the circle in-game?</summary><p>Mark the center, lay the flat top and bottom runs, then follow the pattern row by row. Build one quarter and mirror it three times.</p></details><details><summary>Can I copy the pattern?</summary><p>Yes — copy it as text rows of # for blocks and . for empty space, in outline or filled mode.</p></details></section>
 <nav><h2>Related tools</h2><ul><li><a href="/gaming/minecraft-nether-portal-calculator">Minecraft Nether Portal Calculator</a></li><li><a href="/construction/concrete-calculator">Concrete Calculator</a></li><li><a href="/conversion/color-converter">Color Converter</a></li><li><a href="/conversion/online-temperature-converter">Temperature Converter</a></li><li><a href="/conversion/online-length-converter">Length Converter</a></li><li><a href="/category/gaming">Gaming Calculators</a></li></ul></nav>
 <p>By US Online Tools. Last updated December 12, 2026. Free, no signup; inputs stay in your browser.</p></main></div>

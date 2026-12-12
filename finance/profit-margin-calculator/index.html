@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script type="module" crossorigin src="/assets/index-BSUdIEFr.js"></script>
+    <script type="module" crossorigin src="/assets/index-DqIYjnWH.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-C9zy_VE5.css">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <link rel="canonical" href="https://usonlinetools.com/finance/profit-margin-calculator" />
@@ -27,13 +27,24 @@
 <!-- Google tag (gtag.js) GA4 G-6890H2SDJH -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6890H2SDJH"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6890H2SDJH');
-document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('button'):null;if(!b)return;var t=(b.textContent||'').trim();if(b.type==='submit'||/calculate|convert|generate/i.test(t)){gtag('event','tool_calculate',{page_path:location.pathname});}},true);</script>
+(function(){var started=false;function params(extra){var p={tool_path:location.pathname,tool_category:(location.pathname.split('/')[1]||'home')};if(extra)for(var k in extra)p[k]=extra[k];return p;}
+document.addEventListener('input',function(e){if(started)return;var el=e.target;if(el&&/INPUT|SELECT|TEXTAREA/.test(el.tagName||'')){started=true;gtag('event','calculator_start',params());}},true);
+document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
+var a=t.closest('a[href]');if(a){var href=a.getAttribute('href')||'';
+if(a.hasAttribute('download')||/download/i.test(a.textContent||'')){gtag('event','download_result',params());}
+else if(href.charAt(0)==='/'&&href!==location.pathname){var node=a,related=false;for(var i=0;i<5&&node;i++){node=node.parentElement;if(node&&/related tools/i.test((node.textContent||'').slice(0,400))){related=true;break;}}
+if(related)gtag('event','related_tool_click',params({destination_path:href}));}return;}
+var b=t.closest('button');if(!b)return;var txt=(b.textContent||'').trim();
+if(/copy/i.test(txt)){gtag('event','copy_result',params());}
+else if(/download/i.test(txt)){gtag('event','download_result',params());}
+else if(b.type==='submit'||/calculate|convert|generate/i.test(txt)){gtag('event','calculator_complete',params());gtag('event','tool_calculate',{page_path:location.pathname});}},true);})();</script>
 </head>
   <body>
     <div id="root"><main class="seo-prerender"><h1>Profit Margin Calculator</h1><p>Profit margin calculator: enter revenue and cost to get gross profit, profit margin percentage and markup percentage, with the difference explained.</p>
 <section><h2>Formula</h2><p>Gross profit = revenue − cost. Margin = gross profit ÷ revenue × 100. Markup = gross profit ÷ cost × 100. Price for a target margin = cost ÷ (1 − margin).</p></section>
 <section><h2>Worked example</h2><p>Revenue $100, cost $60: gross profit $40, margin = $40 ÷ $100 = 40%, markup = $40 ÷ $60 = 66.7%. For a 50% margin the price must be $60 ÷ 0.50 = $120.</p></section>
 <section><h2>Assumptions</h2><p>This is gross margin — cost of goods sold only, before rent, wages, overhead, and tax. Net margin subtracts every expense. Revenue must be greater than $0.</p></section>
+
 <section><h2>Frequently asked questions</h2><details><summary>How do I calculate profit margin?</summary><p>Margin = (revenue − cost) ÷ revenue × 100. Revenue of $100 with $60 cost gives $40 profit and a 40% margin.</p></details><details><summary>What is a good profit margin?</summary><p>It depends on industry: gross margins often run 20–30% in groceries, 40–60% in clothing, and 70%+ in software. A 10% net margin is often called average.</p></details><details><summary>What is the difference between margin and markup?</summary><p>Margin divides profit by revenue; markup divides profit by cost. $40 profit on $100 revenue and $60 cost is a 40% margin but a 66.7% markup.</p></details><details><summary>Can profit margin be over 100%?</summary><p>No — margin is profit as a share of revenue and tops out below 100%. Markup, measured on cost, can exceed 100%.</p></details></section>
 <nav><h2>Related tools</h2><ul><li><a href="/finance/tip-calculator">Tip Calculator</a></li><li><a href="/finance/discount-calculator">Discount Calculator</a></li><li><a href="/finance/online-loan-emi-calculator">Loan Payment Calculator</a></li><li><a href="/finance/online-simple-interest-calculator">Simple Interest Calculator</a></li><li><a href="/finance/online-mortgage-payment-calculator">Mortgage Payment Calculator</a></li><li><a href="/category/finance">Finance &amp; Cost</a></li></ul></nav>
 <p>By US Online Tools. Last updated December 12, 2026. Free, no signup; inputs stay in your browser.</p></main></div>

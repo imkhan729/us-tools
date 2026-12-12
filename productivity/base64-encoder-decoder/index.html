@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script type="module" crossorigin src="/assets/index-BSUdIEFr.js"></script>
+    <script type="module" crossorigin src="/assets/index-DqIYjnWH.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-C9zy_VE5.css">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <link rel="canonical" href="https://usonlinetools.com/productivity/base64-encoder-decoder" />
@@ -27,13 +27,24 @@
 <!-- Google tag (gtag.js) GA4 G-6890H2SDJH -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6890H2SDJH"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6890H2SDJH');
-document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('button'):null;if(!b)return;var t=(b.textContent||'').trim();if(b.type==='submit'||/calculate|convert|generate/i.test(t)){gtag('event','tool_calculate',{page_path:location.pathname});}},true);</script>
+(function(){var started=false;function params(extra){var p={tool_path:location.pathname,tool_category:(location.pathname.split('/')[1]||'home')};if(extra)for(var k in extra)p[k]=extra[k];return p;}
+document.addEventListener('input',function(e){if(started)return;var el=e.target;if(el&&/INPUT|SELECT|TEXTAREA/.test(el.tagName||'')){started=true;gtag('event','calculator_start',params());}},true);
+document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
+var a=t.closest('a[href]');if(a){var href=a.getAttribute('href')||'';
+if(a.hasAttribute('download')||/download/i.test(a.textContent||'')){gtag('event','download_result',params());}
+else if(href.charAt(0)==='/'&&href!==location.pathname){var node=a,related=false;for(var i=0;i<5&&node;i++){node=node.parentElement;if(node&&/related tools/i.test((node.textContent||'').slice(0,400))){related=true;break;}}
+if(related)gtag('event','related_tool_click',params({destination_path:href}));}return;}
+var b=t.closest('button');if(!b)return;var txt=(b.textContent||'').trim();
+if(/copy/i.test(txt)){gtag('event','copy_result',params());}
+else if(/download/i.test(txt)){gtag('event','download_result',params());}
+else if(b.type==='submit'||/calculate|convert|generate/i.test(txt)){gtag('event','calculator_complete',params());gtag('event','tool_calculate',{page_path:location.pathname});}},true);})();</script>
 </head>
   <body>
     <div id="root"><main class="seo-prerender"><h1>Base64 Encoder/Decoder</h1><p>Encode text to Base64 or decode Base64 back, with UTF-8 and Base64URL support. Runs locally in your browser. Free encoder/decoder, no upload.</p>
 <section><h2>Formula</h2><p>Base64 maps 3 bytes to 4 characters from A–Z, a–z, 0–9, + and /, padded with =. Base64URL swaps +/ for -_ and often drops padding.</p></section>
 <section><h2>Worked example</h2><p>&quot;Hello&quot; encodes to SGVsbG8=. UTF-8 text like &quot;café&quot; encodes its bytes, not just ASCII, and decodes back exactly.</p></section>
 <section><h2>Assumptions</h2><p>Base64 is encoding, not encryption — anyone can decode it. Do not use it to protect secrets.</p></section>
+
 <section><h2>Frequently asked questions</h2><details><summary>Is Base64 encryption?</summary><p>No. It is a reversible encoding with no key; never store passwords in Base64.</p></details><details><summary>What is Base64URL?</summary><p>A URL-safe variant using - and _ instead of + and /, common in JWTs; this tool accepts it.</p></details><details><summary>Why is output longer?</summary><p>Base64 expands data by about 33% (4 characters per 3 bytes).</p></details></section>
 <nav><h2>Related tools</h2><ul><li><a href="/productivity/online-word-counter">Word Counter</a></li><li><a href="/construction/concrete-calculator">Concrete Calculator</a></li><li><a href="/conversion/color-converter">Color Converter</a></li><li><a href="/conversion/online-temperature-converter">Temperature Converter</a></li><li><a href="/conversion/online-length-converter">Length Converter</a></li><li><a href="/category/productivity">Productivity &amp; Text</a></li></ul></nav>
 <p>By US Online Tools. Last updated December 12, 2026. Free, no signup; inputs stay in your browser.</p></main></div>

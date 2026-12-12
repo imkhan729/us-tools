@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script type="module" crossorigin src="/assets/index-BSUdIEFr.js"></script>
+    <script type="module" crossorigin src="/assets/index-DqIYjnWH.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-C9zy_VE5.css">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <link rel="canonical" href="https://usonlinetools.com/conversion/online-length-converter" />
@@ -27,13 +27,24 @@
 <!-- Google tag (gtag.js) GA4 G-6890H2SDJH -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6890H2SDJH"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6890H2SDJH');
-document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('button'):null;if(!b)return;var t=(b.textContent||'').trim();if(b.type==='submit'||/calculate|convert|generate/i.test(t)){gtag('event','tool_calculate',{page_path:location.pathname});}},true);</script>
+(function(){var started=false;function params(extra){var p={tool_path:location.pathname,tool_category:(location.pathname.split('/')[1]||'home')};if(extra)for(var k in extra)p[k]=extra[k];return p;}
+document.addEventListener('input',function(e){if(started)return;var el=e.target;if(el&&/INPUT|SELECT|TEXTAREA/.test(el.tagName||'')){started=true;gtag('event','calculator_start',params());}},true);
+document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
+var a=t.closest('a[href]');if(a){var href=a.getAttribute('href')||'';
+if(a.hasAttribute('download')||/download/i.test(a.textContent||'')){gtag('event','download_result',params());}
+else if(href.charAt(0)==='/'&&href!==location.pathname){var node=a,related=false;for(var i=0;i<5&&node;i++){node=node.parentElement;if(node&&/related tools/i.test((node.textContent||'').slice(0,400))){related=true;break;}}
+if(related)gtag('event','related_tool_click',params({destination_path:href}));}return;}
+var b=t.closest('button');if(!b)return;var txt=(b.textContent||'').trim();
+if(/copy/i.test(txt)){gtag('event','copy_result',params());}
+else if(/download/i.test(txt)){gtag('event','download_result',params());}
+else if(b.type==='submit'||/calculate|convert|generate/i.test(txt)){gtag('event','calculator_complete',params());gtag('event','tool_calculate',{page_path:location.pathname});}},true);})();</script>
 </head>
   <body>
     <div id="root"><main class="seo-prerender"><h1>Length Converter</h1><p>Convert length between feet, inches, yards, miles, meters, centimeters and kilometers with exact factors. Free length converter, US units first.</p>
 <section><h2>Formula</h2><p>All conversions use exact definitions: 1 inch = 2.54 cm, 1 foot = 12 inches = 0.3048 m, 1 mile = 5,280 ft = 1.609344 km.</p></section>
 <section><h2>Worked example</h2><p>6 feet = 72 inches = 1.8288 m. A 5K run is 5 km = 3.107 miles. A 10 ft board is 3.048 m.</p></section>
 <section><h2>Assumptions</h2><p>Factors are exact international definitions (1959 yard and pound agreement), so results match NIST conversions.</p></section>
+
 <section><h2>Frequently asked questions</h2><details><summary>How many cm in an inch?</summary><p>Exactly 2.54 cm per inch.</p></details><details><summary>How many feet in a mile?</summary><p>5,280 feet in one statute mile.</p></details><details><summary>What is 180 cm in feet and inches?</summary><p>180 cm = 70.87 inches = 5 ft 10.9 in, about 5'11&quot;.</p></details></section>
 <nav><h2>Related tools</h2><ul><li><a href="/conversion/color-converter">Color Converter</a></li><li><a href="/conversion/online-temperature-converter">Temperature Converter</a></li><li><a href="/conversion/number-to-words-converter">Number to Words Converter</a></li><li><a href="/conversion/cubic-yards-to-tons">Cubic Yards to Tons Converter</a></li><li><a href="/construction/concrete-calculator">Concrete Calculator</a></li><li><a href="/category/conversion">Conversion Tools</a></li></ul></nav>
 <p>By US Online Tools. Last updated December 12, 2026. Free, no signup; inputs stay in your browser.</p></main></div>

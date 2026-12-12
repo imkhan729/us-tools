@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script type="module" crossorigin src="/assets/index-BSUdIEFr.js"></script>
+    <script type="module" crossorigin src="/assets/index-DqIYjnWH.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-C9zy_VE5.css">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <link rel="canonical" href="https://usonlinetools.com/construction/stair-calculator" />
@@ -27,13 +27,24 @@
 <!-- Google tag (gtag.js) GA4 G-6890H2SDJH -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6890H2SDJH"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6890H2SDJH');
-document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('button'):null;if(!b)return;var t=(b.textContent||'').trim();if(b.type==='submit'||/calculate|convert|generate/i.test(t)){gtag('event','tool_calculate',{page_path:location.pathname});}},true);</script>
+(function(){var started=false;function params(extra){var p={tool_path:location.pathname,tool_category:(location.pathname.split('/')[1]||'home')};if(extra)for(var k in extra)p[k]=extra[k];return p;}
+document.addEventListener('input',function(e){if(started)return;var el=e.target;if(el&&/INPUT|SELECT|TEXTAREA/.test(el.tagName||'')){started=true;gtag('event','calculator_start',params());}},true);
+document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
+var a=t.closest('a[href]');if(a){var href=a.getAttribute('href')||'';
+if(a.hasAttribute('download')||/download/i.test(a.textContent||'')){gtag('event','download_result',params());}
+else if(href.charAt(0)==='/'&&href!==location.pathname){var node=a,related=false;for(var i=0;i<5&&node;i++){node=node.parentElement;if(node&&/related tools/i.test((node.textContent||'').slice(0,400))){related=true;break;}}
+if(related)gtag('event','related_tool_click',params({destination_path:href}));}return;}
+var b=t.closest('button');if(!b)return;var txt=(b.textContent||'').trim();
+if(/copy/i.test(txt)){gtag('event','copy_result',params());}
+else if(/download/i.test(txt)){gtag('event','download_result',params());}
+else if(b.type==='submit'||/calculate|convert|generate/i.test(txt)){gtag('event','calculator_complete',params());gtag('event','tool_calculate',{page_path:location.pathname});}},true);})();</script>
 </head>
   <body>
     <div id="root"><main class="seo-prerender"><h1>Stair Calculator</h1><p>Stair calculator: enter total rise and tread depth to get riser count, actual riser height, total run, stringer length and stair angle. Free tool.</p>
 <section><h2>Formula</h2><p>Risers = total rise ÷ target riser height, rounded; actual riser = total rise ÷ risers. Treads = risers − 1. Total run = treads × tread depth. Stringer length = √(total rise² + total run²). Angle = atan(rise ÷ run).</p></section>
 <section><h2>Worked example</h2><p>108 in (9 ft) rise, 7.5 in target riser: 108 ÷ 7.5 = 14.4, so 14 risers at 7.71 in each and 13 treads. At 10.5 in treads the run is 136.5 in (11.38 ft), stringer diagonal 174.06 in (14.50 ft — buy 16 ft boards), angle about 38.4°.</p></section>
 <section><h2>Assumptions</h2><p>Straight single run, equal risers, top tread formed by the upper floor. Riser 7–7.75 in, tread 10–11 in and 2r + t of 24–26 in are common comfort guidance only; maximum riser, minimum tread, headroom, landing and handrail rules come from local building code. Not a code-compliance claim.</p></section>
+
 <section><h2>Frequently asked questions</h2><details><summary>How many risers for a 9 foot rise?</summary><p>108 in ÷ 7.5 in target = 14.4, so 14 risers at 7.71 in each, inside the common 7–7.75 in guidance.</p></details><details><summary>Why one fewer tread than risers?</summary><p>The last riser steps onto the upper floor, so 14 risers need 13 treads plus the landing.</p></details><details><summary>What is the 2r + t rule?</summary><p>Twice the riser plus the tread should total about 24–26 inches for a natural stride — comfort guidance, not a code substitute.</p></details><details><summary>How long should stringer boards be?</summary><p>At least the diagonal, rounded up to a stocked length: the example's 14.50 ft diagonal means 16 ft boards.</p></details></section>
 <nav><h2>Related tools</h2><ul><li><a href="/construction/concrete-calculator">Concrete Calculator</a></li><li><a href="/construction/mulch-calculator">Mulch Calculator</a></li><li><a href="/construction/gravel-calculator">Gravel Calculator</a></li><li><a href="/construction/fence-post-concrete-calculator">Fence Post Concrete Calculator</a></li><li><a href="/construction/soil-calculator">Topsoil &amp; Raised Bed Soil Calculator</a></li><li><a href="/category/construction">Construction &amp; DIY</a></li></ul></nav>
 <p>By US Online Tools. Last updated December 12, 2026. Free, no signup; inputs stay in your browser.</p></main></div>

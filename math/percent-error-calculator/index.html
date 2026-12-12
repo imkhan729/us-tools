@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script type="module" crossorigin src="/assets/index-BSUdIEFr.js"></script>
+    <script type="module" crossorigin src="/assets/index-DqIYjnWH.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-C9zy_VE5.css">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <link rel="canonical" href="https://usonlinetools.com/math/percent-error-calculator" />
@@ -27,13 +27,24 @@
 <!-- Google tag (gtag.js) GA4 G-6890H2SDJH -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6890H2SDJH"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6890H2SDJH');
-document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('button'):null;if(!b)return;var t=(b.textContent||'').trim();if(b.type==='submit'||/calculate|convert|generate/i.test(t)){gtag('event','tool_calculate',{page_path:location.pathname});}},true);</script>
+(function(){var started=false;function params(extra){var p={tool_path:location.pathname,tool_category:(location.pathname.split('/')[1]||'home')};if(extra)for(var k in extra)p[k]=extra[k];return p;}
+document.addEventListener('input',function(e){if(started)return;var el=e.target;if(el&&/INPUT|SELECT|TEXTAREA/.test(el.tagName||'')){started=true;gtag('event','calculator_start',params());}},true);
+document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
+var a=t.closest('a[href]');if(a){var href=a.getAttribute('href')||'';
+if(a.hasAttribute('download')||/download/i.test(a.textContent||'')){gtag('event','download_result',params());}
+else if(href.charAt(0)==='/'&&href!==location.pathname){var node=a,related=false;for(var i=0;i<5&&node;i++){node=node.parentElement;if(node&&/related tools/i.test((node.textContent||'').slice(0,400))){related=true;break;}}
+if(related)gtag('event','related_tool_click',params({destination_path:href}));}return;}
+var b=t.closest('button');if(!b)return;var txt=(b.textContent||'').trim();
+if(/copy/i.test(txt)){gtag('event','copy_result',params());}
+else if(/download/i.test(txt)){gtag('event','download_result',params());}
+else if(b.type==='submit'||/calculate|convert|generate/i.test(txt)){gtag('event','calculator_complete',params());gtag('event','tool_calculate',{page_path:location.pathname});}},true);})();</script>
 </head>
   <body>
     <div id="root"><main class="seo-prerender"><h1>Percent Error Calculator</h1><p>Percent error calculator: compare an experimental value with the accepted value to get percent error, signed error and absolute error instantly, free.</p>
 <section><h2>Formula</h2><p>Percent error = |experimental − accepted| ÷ |accepted| × 100. Signed error = experimental − accepted. Absolute error = |experimental − accepted|.</p></section>
 <section><h2>Worked example</h2><p>Measured g = 9.70 m/s² against the accepted 9.81 m/s²: absolute error |9.70 − 9.81| = 0.11, percent error 0.11 ÷ 9.81 × 100 = 1.12%, signed error −0.11 (measured low).</p></section>
 <section><h2>Assumptions</h2><p>Both values must be in the same units. Percent error is always reported positive; direction (high vs low) comes from the signed error. An accepted value of 0 makes percent error undefined (division by zero) — signed and absolute errors are still shown.</p></section>
+
 <section><h2>Frequently asked questions</h2><details><summary>How do you calculate percent error?</summary><p>Subtract the accepted value from the experimental value, take the absolute value, divide by the absolute accepted value, and multiply by 100. Example: |9.70 − 9.81| ÷ 9.81 × 100 = 1.12%.</p></details><details><summary>Can percent error be negative?</summary><p>By convention, no — the absolute value in the formula makes percent error always positive. If direction matters, report the signed error (experimental − accepted) alongside it: a negative signed error means you measured low.</p></details><details><summary>What if the accepted value is zero?</summary><p>Percent error is undefined, because the formula divides by the accepted value. Report the absolute error instead — for example, measuring 0.03 when the accepted value is 0 is an absolute error of 0.03.</p></details><details><summary>What is the difference between percent error and percent difference?</summary><p>Percent error compares a measurement against a known accepted value. Percent difference compares two measurements with each other when neither is known to be correct, dividing by their average instead.</p></details></section>
 <nav><h2>Related tools</h2><ul><li><a href="/math/online-percentage-calculator">Percentage Calculator</a></li><li><a href="/math/random-number-generator">Random Number Generator</a></li><li><a href="/math/fraction-calculator">Fraction Calculator</a></li><li><a href="/construction/concrete-calculator">Concrete Calculator</a></li><li><a href="/conversion/color-converter">Color Converter</a></li><li><a href="/category/math">Math &amp; Calculators</a></li></ul></nav>
 <p>By US Online Tools. Last updated December 12, 2026. Free, no signup; inputs stay in your browser.</p></main></div>

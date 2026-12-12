@@ -1,6 +1,11 @@
 # US Online Tools
 > 61 free browser-based calculators, converters and generators. No signup; tools run in your browser.
 
+## About
+- [About](https://usonlinetools.com/about)
+- [Calculation Methodology](https://usonlinetools.com/methodology): formulas, constants, rounding, testing, report an error
+- [Contact](https://usonlinetools.com/contact)
+
 ## Construction & DIY Tools
 - [Concrete Calculator](https://usonlinetools.com/construction/concrete-calculator): Concrete calculator for slabs, footings and posts: get cubic yards, cubic feet and 40, 60 or 80 lb bag counts with waste allowance. Free, no signup.
 - [Mulch Calculator](https://usonlinetools.com/construction/mulch-calculator): Mulch calculator: enter bed area and depth to get cubic yards, cubic feet and 2 cu ft bag counts with waste allowance. Free landscaping estimate.

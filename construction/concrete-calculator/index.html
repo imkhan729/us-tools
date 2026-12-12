@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script type="module" crossorigin src="/assets/index-BSUdIEFr.js"></script>
+    <script type="module" crossorigin src="/assets/index-DqIYjnWH.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-C9zy_VE5.css">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <link rel="canonical" href="https://usonlinetools.com/construction/concrete-calculator" />
@@ -27,13 +27,24 @@
 <!-- Google tag (gtag.js) GA4 G-6890H2SDJH -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6890H2SDJH"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6890H2SDJH');
-document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('button'):null;if(!b)return;var t=(b.textContent||'').trim();if(b.type==='submit'||/calculate|convert|generate/i.test(t)){gtag('event','tool_calculate',{page_path:location.pathname});}},true);</script>
+(function(){var started=false;function params(extra){var p={tool_path:location.pathname,tool_category:(location.pathname.split('/')[1]||'home')};if(extra)for(var k in extra)p[k]=extra[k];return p;}
+document.addEventListener('input',function(e){if(started)return;var el=e.target;if(el&&/INPUT|SELECT|TEXTAREA/.test(el.tagName||'')){started=true;gtag('event','calculator_start',params());}},true);
+document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
+var a=t.closest('a[href]');if(a){var href=a.getAttribute('href')||'';
+if(a.hasAttribute('download')||/download/i.test(a.textContent||'')){gtag('event','download_result',params());}
+else if(href.charAt(0)==='/'&&href!==location.pathname){var node=a,related=false;for(var i=0;i<5&&node;i++){node=node.parentElement;if(node&&/related tools/i.test((node.textContent||'').slice(0,400))){related=true;break;}}
+if(related)gtag('event','related_tool_click',params({destination_path:href}));}return;}
+var b=t.closest('button');if(!b)return;var txt=(b.textContent||'').trim();
+if(/copy/i.test(txt)){gtag('event','copy_result',params());}
+else if(/download/i.test(txt)){gtag('event','download_result',params());}
+else if(b.type==='submit'||/calculate|convert|generate/i.test(txt)){gtag('event','calculator_complete',params());gtag('event','tool_calculate',{page_path:location.pathname});}},true);})();</script>
 </head>
   <body>
     <div id="root"><main class="seo-prerender"><h1>Concrete Calculator</h1><p>Concrete calculator for slabs, footings and posts: get cubic yards, cubic feet and 40, 60 or 80 lb bag counts with waste allowance. Free, no signup.</p>
 <section><h2>Formula</h2><p>Volume = length × width × thickness (same units). Cubic yards = cubic feet ÷ 27. Bags = volume ÷ bag yield (80 lb ≈ 0.60 ft³, 60 lb ≈ 0.45 ft³, 40 lb ≈ 0.30 ft³).</p></section>
 <section><h2>Worked example</h2><p>A 10 ft × 10 ft slab, 4 in thick: 10 × 10 × 0.333 = 33.3 ft³ = 1.23 yd³. In 80 lb bags: 33.3 ÷ 0.60 = 56 bags; add 10% waste and order about 62 bags or 1.4 yd³ ready-mix.</p></section>
 <section><h2>Assumptions</h2><p>Bag yields are typical manufacturer values; actual yield varies by mix. Add 5–10% waste for spillage and uneven subgrade. Tube form volume uses outer minus inner diameter (hollow).</p></section>
+<section><h2>Concrete bag yield reference</h2><p>Typical pre-mixed bag yields: 40 lb ≈ 0.30 ft³, 60 lb ≈ 0.45 ft³, 80 lb ≈ 0.60 ft³. One cubic yard (27 ft³) therefore takes about 90 × 40 lb, 60 × 60 lb or 45 × 80 lb bags.</p><table><thead><tr><th>Bag size</th><th>Yield per bag</th><th>Bags per cubic yard</th><th>Bags per 10 ft × 10 ft × 4 in slab</th></tr></thead><tbody><tr><td>40 lb</td><td>0.30 ft³</td><td>90</td><td>112</td></tr><tr><td>60 lb</td><td>0.45 ft³</td><td>60</td><td>75</td></tr><tr><td>80 lb</td><td>0.60 ft³</td><td>45</td><td>56</td></tr></tbody></table></section>
 <section><h2>Frequently asked questions</h2><details><summary>How many 80 lb bags of concrete in a yard?</summary><p>One cubic yard is 27 ft³. At 0.60 ft³ per 80 lb bag that is about 45 bags per cubic yard.</p></details><details><summary>How thick should a concrete slab be?</summary><p>4 inches is standard for patios and walkways; driveways are often 5–6 inches. Check local code and load requirements.</p></details><details><summary>Should I order ready-mix or bags?</summary><p>Under about 1 yd³ bags are usually practical; above that ready-mix is typically cheaper and more consistent.</p></details><details><summary>Does the calculator include waste?</summary><p>Use the waste allowance field — 10% is a common planning figure for small pours.</p></details></section>
 <nav><h2>Related tools</h2><ul><li><a href="/construction/mulch-calculator">Mulch Calculator</a></li><li><a href="/construction/gravel-calculator">Gravel Calculator</a></li><li><a href="/construction/fence-post-concrete-calculator">Fence Post Concrete Calculator</a></li><li><a href="/construction/soil-calculator">Topsoil &amp; Raised Bed Soil Calculator</a></li><li><a href="/construction/paver-calculator">Paver Calculator</a></li><li><a href="/category/construction">Construction &amp; DIY</a></li></ul></nav>
 <p>By US Online Tools. Last updated December 12, 2026. Free, no signup; inputs stay in your browser.</p></main></div>

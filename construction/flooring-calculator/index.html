@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script type="module" crossorigin src="/assets/index-BSUdIEFr.js"></script>
+    <script type="module" crossorigin src="/assets/index-DqIYjnWH.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-C9zy_VE5.css">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <link rel="canonical" href="https://usonlinetools.com/construction/flooring-calculator" />
@@ -27,13 +27,24 @@
 <!-- Google tag (gtag.js) GA4 G-6890H2SDJH -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6890H2SDJH"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6890H2SDJH');
-document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('button'):null;if(!b)return;var t=(b.textContent||'').trim();if(b.type==='submit'||/calculate|convert|generate/i.test(t)){gtag('event','tool_calculate',{page_path:location.pathname});}},true);</script>
+(function(){var started=false;function params(extra){var p={tool_path:location.pathname,tool_category:(location.pathname.split('/')[1]||'home')};if(extra)for(var k in extra)p[k]=extra[k];return p;}
+document.addEventListener('input',function(e){if(started)return;var el=e.target;if(el&&/INPUT|SELECT|TEXTAREA/.test(el.tagName||'')){started=true;gtag('event','calculator_start',params());}},true);
+document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
+var a=t.closest('a[href]');if(a){var href=a.getAttribute('href')||'';
+if(a.hasAttribute('download')||/download/i.test(a.textContent||'')){gtag('event','download_result',params());}
+else if(href.charAt(0)==='/'&&href!==location.pathname){var node=a,related=false;for(var i=0;i<5&&node;i++){node=node.parentElement;if(node&&/related tools/i.test((node.textContent||'').slice(0,400))){related=true;break;}}
+if(related)gtag('event','related_tool_click',params({destination_path:href}));}return;}
+var b=t.closest('button');if(!b)return;var txt=(b.textContent||'').trim();
+if(/copy/i.test(txt)){gtag('event','copy_result',params());}
+else if(/download/i.test(txt)){gtag('event','download_result',params());}
+else if(b.type==='submit'||/calculate|convert|generate/i.test(txt)){gtag('event','calculator_complete',params());gtag('event','tool_calculate',{page_path:location.pathname});}},true);})();</script>
 </head>
   <body>
     <div id="root"><main class="seo-prerender"><h1>Flooring Calculator</h1><p>Flooring calculator: enter room size to get square feet needed, boxes of flooring and underlayment rolls, including a waste allowance. Free tool.</p>
 <section><h2>Formula</h2><p>Square feet needed = room area × (1 + waste %). Boxes = sq ft needed ÷ sq ft per box, rounded up. Underlayment sq ft matches the waste-adjusted area; rolls = underlayment sq ft ÷ 100 sq ft per roll, rounded up.</p></section>
 <section><h2>Worked example</h2><p>12 × 10 ft room = 120 sq ft; with 10% waste, 132 sq ft needed. At 20 sq ft per box that is 6.6, so 7 boxes covering 140 sq ft. Underlayment: 132 sq ft = 2 rolls at 100 sq ft per roll.</p></section>
 <section><h2>Assumptions</h2><p>Underlayment rolls cover 100 sq ft each and underlayment area equals the waste-adjusted flooring area. Confirm sq ft per box on the actual product and buy all boxes from the same lot; skip separate underlayment if the flooring has an attached pad and the manufacturer prohibits it.</p></section>
+
 <section><h2>Frequently asked questions</h2><details><summary>How many boxes for 120 sq ft?</summary><p>Add 10% waste = 132 sq ft; at 20 sq ft per box, 7 boxes.</p></details><details><summary>How much extra flooring should I buy?</summary><p>10% for straight layouts, 15% for diagonal or herringbone; keep a spare box from the same lot.</p></details><details><summary>Do I need underlayment under vinyl plank?</summary><p>Only if the manufacturer allows/requires it; attached-pad products often prohibit extra underlayment.</p></details><details><summary>Include closets in the measurement?</summary><p>Yes — closets, alcoves and doorways you will floor; a little left over beats running one box short.</p></details></section>
 <nav><h2>Related tools</h2><ul><li><a href="/construction/concrete-calculator">Concrete Calculator</a></li><li><a href="/construction/mulch-calculator">Mulch Calculator</a></li><li><a href="/construction/gravel-calculator">Gravel Calculator</a></li><li><a href="/construction/fence-post-concrete-calculator">Fence Post Concrete Calculator</a></li><li><a href="/construction/soil-calculator">Topsoil &amp; Raised Bed Soil Calculator</a></li><li><a href="/category/construction">Construction &amp; DIY</a></li></ul></nav>
 <p>By US Online Tools. Last updated December 12, 2026. Free, no signup; inputs stay in your browser.</p></main></div>

@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script type="module" crossorigin src="/assets/index-BSUdIEFr.js"></script>
+    <script type="module" crossorigin src="/assets/index-DqIYjnWH.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-C9zy_VE5.css">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <link rel="canonical" href="https://usonlinetools.com/health/online-bmi-calculator" />
@@ -27,13 +27,24 @@
 <!-- Google tag (gtag.js) GA4 G-6890H2SDJH -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6890H2SDJH"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6890H2SDJH');
-document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('button'):null;if(!b)return;var t=(b.textContent||'').trim();if(b.type==='submit'||/calculate|convert|generate/i.test(t)){gtag('event','tool_calculate',{page_path:location.pathname});}},true);</script>
+(function(){var started=false;function params(extra){var p={tool_path:location.pathname,tool_category:(location.pathname.split('/')[1]||'home')};if(extra)for(var k in extra)p[k]=extra[k];return p;}
+document.addEventListener('input',function(e){if(started)return;var el=e.target;if(el&&/INPUT|SELECT|TEXTAREA/.test(el.tagName||'')){started=true;gtag('event','calculator_start',params());}},true);
+document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
+var a=t.closest('a[href]');if(a){var href=a.getAttribute('href')||'';
+if(a.hasAttribute('download')||/download/i.test(a.textContent||'')){gtag('event','download_result',params());}
+else if(href.charAt(0)==='/'&&href!==location.pathname){var node=a,related=false;for(var i=0;i<5&&node;i++){node=node.parentElement;if(node&&/related tools/i.test((node.textContent||'').slice(0,400))){related=true;break;}}
+if(related)gtag('event','related_tool_click',params({destination_path:href}));}return;}
+var b=t.closest('button');if(!b)return;var txt=(b.textContent||'').trim();
+if(/copy/i.test(txt)){gtag('event','copy_result',params());}
+else if(/download/i.test(txt)){gtag('event','download_result',params());}
+else if(b.type==='submit'||/calculate|convert|generate/i.test(txt)){gtag('event','calculator_complete',params());gtag('event','tool_calculate',{page_path:location.pathname});}},true);})();</script>
 </head>
   <body>
     <div id="root"><main class="seo-prerender"><h1>BMI Calculator</h1><p>BMI calculator in pounds/inches or kg/cm with WHO category ranges. See your body mass index and healthy weight range. Free, private, no signup.</p>
 <section><h2>Formula</h2><p>BMI = 703 × weight(lb) ÷ height(in)², or kg ÷ m². Categories: under 18.5 underweight, 18.5–24.9 healthy, 25–29.9 overweight, 30+ obesity (WHO).</p></section>
 <section><h2>Worked example</h2><p>160 lb at 5'9&quot; (69 in): 703 × 160 ÷ 4761 ≈ 23.6, in the healthy range. Healthy weight at 69 in is roughly 125–168 lb.</p></section>
 <section><h2>Assumptions</h2><p>BMI is a screening measure; it does not distinguish muscle from fat and is not a diagnosis. Athletes and older adults may be misclassified.</p></section>
+
 <section><h2>Frequently asked questions</h2><details><summary>What is a healthy BMI?</summary><p>18.5 to 24.9 by WHO categories for most adults.</p></details><details><summary>Is BMI accurate for athletes?</summary><p>Muscular people can score overweight despite low body fat; body-fat percentage is a better check.</p></details><details><summary>How do I lower BMI?</summary><p>Sustained calorie deficit, activity and sleep; talk to a clinician for a personal plan.</p></details></section>
 <nav><h2>Related tools</h2><ul><li><a href="/health/online-bmr-calculator">BMR Calculator</a></li><li><a href="/health/body-fat-calculator">Body Fat Calculator</a></li><li><a href="/calculators/ovulation-calculator/">Ovulation Calculator</a></li><li><a href="/construction/concrete-calculator">Concrete Calculator</a></li><li><a href="/conversion/color-converter">Color Converter</a></li><li><a href="/category/health">Health &amp; Fitness</a></li></ul></nav>
 <p>By US Online Tools. Last updated December 12, 2026. Free, no signup; inputs stay in your browser.</p></main></div>

@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script type="module" crossorigin src="/assets/index-BSUdIEFr.js"></script>
+    <script type="module" crossorigin src="/assets/index-DqIYjnWH.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-C9zy_VE5.css">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <link rel="canonical" href="https://usonlinetools.com/construction/insulation-calculator" />
@@ -27,13 +27,24 @@
 <!-- Google tag (gtag.js) GA4 G-6890H2SDJH -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6890H2SDJH"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6890H2SDJH');
-document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('button'):null;if(!b)return;var t=(b.textContent||'').trim();if(b.type==='submit'||/calculate|convert|generate/i.test(t)){gtag('event','tool_calculate',{page_path:location.pathname});}},true);</script>
+(function(){var started=false;function params(extra){var p={tool_path:location.pathname,tool_category:(location.pathname.split('/')[1]||'home')};if(extra)for(var k in extra)p[k]=extra[k];return p;}
+document.addEventListener('input',function(e){if(started)return;var el=e.target;if(el&&/INPUT|SELECT|TEXTAREA/.test(el.tagName||'')){started=true;gtag('event','calculator_start',params());}},true);
+document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
+var a=t.closest('a[href]');if(a){var href=a.getAttribute('href')||'';
+if(a.hasAttribute('download')||/download/i.test(a.textContent||'')){gtag('event','download_result',params());}
+else if(href.charAt(0)==='/'&&href!==location.pathname){var node=a,related=false;for(var i=0;i<5&&node;i++){node=node.parentElement;if(node&&/related tools/i.test((node.textContent||'').slice(0,400))){related=true;break;}}
+if(related)gtag('event','related_tool_click',params({destination_path:href}));}return;}
+var b=t.closest('button');if(!b)return;var txt=(b.textContent||'').trim();
+if(/copy/i.test(txt)){gtag('event','copy_result',params());}
+else if(/download/i.test(txt)){gtag('event','download_result',params());}
+else if(b.type==='submit'||/calculate|convert|generate/i.test(txt)){gtag('event','calculator_complete',params());gtag('event','tool_calculate',{page_path:location.pathname});}},true);})();</script>
 </head>
   <body>
     <div id="root"><main class="seo-prerender"><h1>Insulation Calculator</h1><p>Insulation calculator for batts, rolls and blown-in: enter area and R-value or package coverage to get packages or bags with waste. Free, no signup.</p>
 <section><h2>Formula</h2><p>Packages/bags = area × (1 + waste %) ÷ coverage, rounded up. Batts use package coverage (default ~106 sq ft for R-13 15 in). Blown-in estimate: R-19/30/38/49 ≈ 90/60/48/37 sq ft per bag.</p></section>
 <section><h2>Worked example</h2><p>A 20 × 15 ft area is 300 sq ft. With 10% waste that is 330 sq ft; at 106 sq ft per package of R-13 batts you need 330 ÷ 106 = 3.11, so 4 packages. Blown-in instead: a 1,000 sq ft attic at R-30 with 10% waste is 1,100 ÷ 60 ≈ 19 bags by the estimate table — confirm against the bag's coverage chart.</p></section>
 <section><h2>Assumptions</h2><p>Batts default 106 sq ft/package (typical R-13 15 in — check package). Blown-in uses an approximate fiberglass table (R-19/30/38/49 ≈ 90/60/48/37 sq ft per bag); cellulose and other bag weights differ and the manufacturer chart governs.</p></section>
+
 <section><h2>Frequently asked questions</h2><details><summary>How many packages of insulation do I need?</summary><p>Divide your area (plus about 10% waste) by the coverage printed on the package. For 300 sq ft with R-13 batts at ~106 sq ft per package, that is 4 packages.</p></details><details><summary>What R-value should an attic have?</summary><p>US DOE guidance is roughly R-30 to R-60 for attics depending on climate zone, with colder zones at the high end. Check your local energy code for the required value.</p></details><details><summary>How many bags of blown-in for 1,000 sq ft?</summary><p>At R-30, roughly 17 bags before waste (about 60 sq ft per bag for blown fiberglass), or about 19 with 10% extra. Cellulose bags cover differently — use the manufacturer's chart.</p></details><details><summary>15 inch or 23 inch batts?</summary><p>Match the framing: 15 in batts fit 16 in on-center studs/joists, 23 in fit 24 in on-center. A snug fit without compression keeps the rated R-value.</p></details></section>
 <nav><h2>Related tools</h2><ul><li><a href="/construction/concrete-calculator">Concrete Calculator</a></li><li><a href="/construction/mulch-calculator">Mulch Calculator</a></li><li><a href="/construction/gravel-calculator">Gravel Calculator</a></li><li><a href="/construction/fence-post-concrete-calculator">Fence Post Concrete Calculator</a></li><li><a href="/construction/soil-calculator">Topsoil &amp; Raised Bed Soil Calculator</a></li><li><a href="/category/construction">Construction &amp; DIY</a></li></ul></nav>
 <p>By US Online Tools. Last updated December 12, 2026. Free, no signup; inputs stay in your browser.</p></main></div>

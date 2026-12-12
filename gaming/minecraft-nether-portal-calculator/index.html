@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script type="module" crossorigin src="/assets/index-BSUdIEFr.js"></script>
+    <script type="module" crossorigin src="/assets/index-DqIYjnWH.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-C9zy_VE5.css">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <link rel="canonical" href="https://usonlinetools.com/gaming/minecraft-nether-portal-calculator" />
@@ -27,13 +27,24 @@
 <!-- Google tag (gtag.js) GA4 G-6890H2SDJH -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6890H2SDJH"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6890H2SDJH');
-document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('button'):null;if(!b)return;var t=(b.textContent||'').trim();if(b.type==='submit'||/calculate|convert|generate/i.test(t)){gtag('event','tool_calculate',{page_path:location.pathname});}},true);</script>
+(function(){var started=false;function params(extra){var p={tool_path:location.pathname,tool_category:(location.pathname.split('/')[1]||'home')};if(extra)for(var k in extra)p[k]=extra[k];return p;}
+document.addEventListener('input',function(e){if(started)return;var el=e.target;if(el&&/INPUT|SELECT|TEXTAREA/.test(el.tagName||'')){started=true;gtag('event','calculator_start',params());}},true);
+document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
+var a=t.closest('a[href]');if(a){var href=a.getAttribute('href')||'';
+if(a.hasAttribute('download')||/download/i.test(a.textContent||'')){gtag('event','download_result',params());}
+else if(href.charAt(0)==='/'&&href!==location.pathname){var node=a,related=false;for(var i=0;i<5&&node;i++){node=node.parentElement;if(node&&/related tools/i.test((node.textContent||'').slice(0,400))){related=true;break;}}
+if(related)gtag('event','related_tool_click',params({destination_path:href}));}return;}
+var b=t.closest('button');if(!b)return;var txt=(b.textContent||'').trim();
+if(/copy/i.test(txt)){gtag('event','copy_result',params());}
+else if(/download/i.test(txt)){gtag('event','download_result',params());}
+else if(b.type==='submit'||/calculate|convert|generate/i.test(txt)){gtag('event','calculator_complete',params());gtag('event','tool_calculate',{page_path:location.pathname});}},true);})();</script>
 </head>
   <body>
     <div id="root"><main class="seo-prerender"><h1>Minecraft Nether Portal Calculator</h1><p>Minecraft Nether portal calculator: convert Overworld X and Z coordinates to Nether coordinates and back using the 8-to-1 ratio. Free, no signup needed.</p>
 <section><h2>Formula</h2><p>Overworld to Nether: divide X and Z by 8. Nether to Overworld: multiply X and Z by 8. Y is not scaled. Fractional block coordinates are floored toward negative infinity.</p></section>
 <section><h2>Worked example</h2><p>Overworld X 800, Z -400 divides to Nether X 100, Z -50. Overworld X 100 becomes 12.5, floored to block 12; X -100 becomes -12.5, floored to block -13.</p></section>
 <section><h2>Assumptions</h2><p>One Nether block equals eight Overworld blocks horizontally; Y height is unchanged but counts in the portal-linking distance check, so match Y on both sides. Unofficial fan tool, not affiliated with Mojang or Microsoft.</p></section>
+
 <section><h2>Frequently asked questions</h2><details><summary>How do I convert Overworld coordinates to Nether coordinates?</summary><p>Divide X and Z by 8 and keep Y the same. Overworld X 800, Z -400 becomes Nether X 100, Z -50. Multiply by 8 to go the other way.</p></details><details><summary>Why did my portal link to the wrong place?</summary><p>The game searches around the converted coordinates and picks the closest existing portal. Building both portals at exact converted coordinates gives a clean one-to-one link.</p></details><details><summary>Does Y level matter for portal linking?</summary><p>Y is not scaled, but it counts in the distance check. Keep both portals at a similar Y.</p></details><details><summary>How far apart should portals be?</summary><p>At least 128 blocks apart in the Overworld (16 in the Nether) to avoid cross-linking.</p></details></section>
 <nav><h2>Related tools</h2><ul><li><a href="/gaming/minecraft-circle-calculator">Minecraft Circle Generator</a></li><li><a href="/construction/concrete-calculator">Concrete Calculator</a></li><li><a href="/conversion/color-converter">Color Converter</a></li><li><a href="/conversion/online-temperature-converter">Temperature Converter</a></li><li><a href="/conversion/online-length-converter">Length Converter</a></li><li><a href="/category/gaming">Gaming Calculators</a></li></ul></nav>
 <p>By US Online Tools. Last updated December 12, 2026. Free, no signup; inputs stay in your browser.</p></main></div>
