@@ -1,13 +1,21 @@
 # US Online Tools
-> 30 free browser-based calculators, converters and generators. No signup; tools run in your browser.
+> 40 free browser-based calculators, converters and generators. No signup; tools run in your browser.
 
 ## Construction & DIY Tools
 - [Concrete Calculator](https://usonlinetools.com/construction/concrete-calculator): Concrete calculator for slabs, footings and posts: get cubic yards, cubic feet and 40, 60 or 80 lb bag counts with waste allowance. Free, no signup.
+- [Mulch Calculator](https://usonlinetools.com/construction/mulch-calculator): Mulch calculator: enter bed area and depth to get cubic yards, cubic feet and 2 cu ft bag counts with waste allowance. Free landscaping estimate.
+- [Gravel Calculator](https://usonlinetools.com/construction/gravel-calculator): Gravel calculator: length, width and depth to cubic yards and tons by gravel type, with waste allowance. Free estimate for driveways, paths and bases.
+- [Fence Post Concrete Calculator](https://usonlinetools.com/construction/fence-post-concrete-calculator): Fence post concrete calculator: bags of 40, 60 or 80 lb concrete per post from hole diameter, depth and post size, for any number of posts. Free.
+- [Topsoil & Raised Bed Soil Calculator](https://usonlinetools.com/construction/soil-calculator): Soil calculator for raised beds and garden areas: cubic yards, cubic feet and bag counts from bed dimensions, with settling allowance. Free estimate.
+- [Paver Calculator](https://usonlinetools.com/construction/paver-calculator): Paver calculator: patio size and paver dimensions to paver count, base gravel tons, bedding sand and edge restraint, with waste. Free DIY estimate.
+- [Drywall Calculator](https://usonlinetools.com/construction/drywall-calculator): Drywall calculator: sheets of 4x8 or 4x12, joint compound, tape and screws from wall area, with waste allowance and stated assumptions. Free estimate.
 
 ## Conversion Tools
 - [Color Converter](https://usonlinetools.com/conversion/color-converter): Convert colors between HEX, RGB, HSL and CMYK instantly with a live preview. Paste a hex code and copy any format. Free color converter, no signup.
 - [Temperature Converter](https://usonlinetools.com/conversion/online-temperature-converter): Convert Fahrenheit, Celsius, Kelvin and Rankine instantly. US-first °F default with exact formulas and common reference points. Free, no signup.
 - [Length Converter](https://usonlinetools.com/conversion/online-length-converter): Convert length between feet, inches, yards, miles, meters, centimeters and kilometers with exact factors. Free length converter, US units first.
+- [Number to Words Converter](https://usonlinetools.com/conversion/number-to-words-converter): Number to words converter for writing checks: convert dollars and cents to words in check format (and xx/100), up to trillions. Free, copy-ready, no signup.
+- [Cubic Yards to Tons Converter](https://usonlinetools.com/conversion/cubic-yards-to-tons): Convert cubic yards to tons for gravel, sand, topsoil, mulch and more with a material density table — and tons back to cubic yards. Free converter.
 
 ## CSS & Design Tools
 - [CSS Gradient Generator](https://usonlinetools.com/css-design/css-gradient-generator): Build linear and radial CSS gradients visually and copy clean, validated CSS. Pick colors and angle, preview live. Free gradient generator.
@@ -19,6 +27,7 @@
 
 ## Student & Education Tools
 - [GPA Calculator](https://usonlinetools.com/education/online-gpa-calculator): High school and college GPA calculator: enter grades and credits for weighted or unweighted GPA on the 4.0 scale, with AP and Honors bonus options.
+- [Final Grade Calculator](https://usonlinetools.com/education/final-grade-calculator): Final grade calculator: what score you need on the final exam from your current grade, desired grade and final weight. Free, with impossible-case handling.
 
 ## Finance & Cost Tools
 - [Tip Calculator](https://usonlinetools.com/finance/tip-calculator): Tip calculator with custom percentage and bill splitting: enter the check, tip percent and people to get tip and total per person. Free, no signup.
@@ -56,3 +65,4 @@
 ## Time & Date Tools
 - [Age Calculator](https://usonlinetools.com/time-date/online-age-calculator): Age calculator by date of birth: exact age in years, months and days, total days lived, and days until your next birthday. Free, private, instant.
 - [Days Between Dates Calculator](https://usonlinetools.com/time-date/date-difference-calculator): Days between dates calculator: total days, weeks, business days and years-months-days between two dates, leap-year and DST safe. Free, instant.
+- [Business Days Calculator](https://usonlinetools.com/time-date/business-days-calculator): Business days calculator excluding weekends and US federal holidays, with observed-holiday rules and a holiday list for your range. Free, instant.
