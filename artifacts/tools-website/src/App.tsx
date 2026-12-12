@@ -8,7 +8,7 @@ import { lazy, Suspense } from "react";
 import Home from "./pages/Home";
 import CategoryPage from "./pages/CategoryPage";
 import NotFound from "./pages/not-found";
-import { AboutPage, PrivacyPage, TermsPage } from "./pages/StaticPages";
+import { AboutPage, PrivacyPage, TermsPage, MethodologyPage, ContactPage } from "./pages/StaticPages";
 
 // Fully implemented tools
 import PercentageCalculator from "./pages/PercentageCalculator";
@@ -97,6 +97,8 @@ function Router() {
       {/* Category pages */}
       <Route path="/category/:id" component={CategoryPage} />
       <Route path="/about" component={AboutPage} />
+        <Route path="/methodology" component={MethodologyPage} />
+        <Route path="/contact" component={ContactPage} />
       <Route path="/privacy-policy" component={PrivacyPage} />
       <Route path="/terms-of-service" component={TermsPage} />
       <Route path="/calculators/ovulation-calculator">{() => <LazyWrap><OvulationCalculator /></LazyWrap>}</Route>

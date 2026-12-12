@@ -248,6 +248,8 @@ export default function PasswordGenerator() {
       related={[
         { title: "Password Strength Checker", path: "/security/password-strength-checker", icon: <Shield className="w-5 h-5" /> },
         { title: "Word Counter", path: "/productivity/online-word-counter", icon: <Type className="w-5 h-5" /> },
+        { title: "Base64 Encoder / Decoder", path: "/productivity/base64-encoder-decoder", icon: <Shield className="w-5 h-5" /> },
+        { title: "Meta Tag Generator", path: "/seo/meta-tag-generator", icon: <Type className="w-5 h-5" /> },
       ]}
     />
   );

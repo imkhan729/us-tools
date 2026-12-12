@@ -77,6 +77,8 @@ function FaqItem({ q, a }: { q: string; a: string }) {
 const RELATED_TOOLS = [
   { title: "Minecraft Nether Portal Calculator", path: "/gaming/minecraft-nether-portal-calculator", icon: <Flame className="w-5 h-5" />, color: 16 },
   { title: "Random Number Generator", path: "/math/random-number-generator", icon: <Dices className="w-5 h-5" />, color: 265 },
+  { title: "Percentage Calculator", path: "/math/online-percentage-calculator", icon: <Circle className="w-5 h-5" />, color: 200 },
+  { title: "Fraction Calculator", path: "/math/fraction-calculator", icon: <Gamepad2 className="w-5 h-5" />, color: 280 },
 ];
 
 export default function MinecraftCircleCalculator() {
@@ -114,7 +116,7 @@ export default function MinecraftCircleCalculator() {
   return (
     <Layout>
       <SEO
-        title="Minecraft Circle Generator: Block Pattern & Count | US Online Tools"
+        title="Minecraft Circle Generator: Blueprint Pattern & Block Count | US Online Tools"
         description="Minecraft circle generator: pick a diameter and get a block-by-block circle pattern with outline and filled block counts. Copy the pattern as text."
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
