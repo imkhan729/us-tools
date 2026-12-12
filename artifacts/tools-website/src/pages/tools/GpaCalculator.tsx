@@ -7,14 +7,15 @@ import {
   ChevronRight, ChevronDown, ArrowRight, Zap, CheckCircle2, Smartphone, Shield, Clock,
   BookOpen, Lightbulb, Copy, Check, GraduationCap, Calculator, Trophy, BarChart3, Plus, Trash2,
 } from "lucide-react";
-import { getToolPath } from "@/data/tools";
 
 const GRADE_POINTS: Record<string, number> = {
   "A+": 4.0, "A": 4.0, "A-": 3.7, "B+": 3.3, "B": 3.0, "B-": 2.7,
   "C+": 2.3, "C": 2.0, "C-": 1.7, "D+": 1.3, "D": 1.0, "D-": 0.7, "F": 0.0,
 };
 
-type Course = { name: string; grade: string; credits: string };
+type CourseLevel = "regular" | "honors" | "ap";
+type Course = { name: string; grade: string; credits: string; level: CourseLevel };
+const LEVEL_BONUS: Record<CourseLevel, number> = { regular: 0, honors: 0.5, ap: 1.0 };
 
 function FaqItem({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false);
@@ -36,41 +37,58 @@ function FaqItem({ q, a }: { q: string; a: string }) {
 }
 
 const RELATED_TOOLS = [
-  { title: "Grade Calculator", slug: "grade-calculator", icon: <GraduationCap className="w-5 h-5" />, color: 217 },
-  { title: "Percentage Calculator", slug: "percentage-calculator", icon: <Calculator className="w-5 h-5" />, color: 152 },
-  { title: "Average Calculator", slug: "average-calculator", icon: <BarChart3 className="w-5 h-5" />, color: 340 },
-  { title: "Test Grade Calculator", slug: "test-grade-calculator", icon: <BookOpen className="w-5 h-5" />, color: 25 },
-  { title: "CGPA Calculator", slug: "cgpa-calculator", icon: <Trophy className="w-5 h-5" />, color: 265 },
-  { title: "Compound Interest Calculator", slug: "compound-interest-calculator", icon: <Calculator className="w-5 h-5" />, color: 45 },
+  { title: "Percentage Calculator", path: "/math/online-percentage-calculator", icon: <Calculator className="w-5 h-5" />, color: 152 },
+  { title: "Word Counter", path: "/productivity/online-word-counter", icon: <BookOpen className="w-5 h-5" />, color: 217 },
+  { title: "Age Calculator", path: "/time-date/online-age-calculator", icon: <GraduationCap className="w-5 h-5" />, color: 340 },
+  { title: "Date Difference Calculator", path: "/time-date/date-difference-calculator", icon: <BarChart3 className="w-5 h-5" />, color: 25 },
+  { title: "Random Number Generator", path: "/math/random-number-generator", icon: <Trophy className="w-5 h-5" />, color: 265 },
+  { title: "Salary Calculator", path: "/finance/online-salary-calculator", icon: <Calculator className="w-5 h-5" />, color: 45 },
 ];
 
 export default function GpaCalculator() {
   const [courses, setCourses] = useState<Course[]>([
-    { name: "", grade: "A", credits: "3" },
-    { name: "", grade: "B+", credits: "3" },
-    { name: "", grade: "A-", credits: "4" },
-    { name: "", grade: "B", credits: "3" },
+    { name: "", grade: "A", credits: "3", level: "regular" },
+    { name: "", grade: "B+", credits: "3", level: "regular" },
+    { name: "", grade: "A-", credits: "4", level: "regular" },
+    { name: "", grade: "B", credits: "3", level: "regular" },
   ]);
   const [copied, setCopied] = useState(false);
-  const copyLink = () => { navigator.clipboard.writeText(window.location.href); setCopied(true); setTimeout(() => setCopied(false), 2000); };
+  const copyLink = () => { navigator.clipboard.writeText(window.location.href).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); }).catch(() => {}); };
 
-  const addCourse = () => setCourses(c => [...c, { name: "", grade: "A", credits: "3" }]);
+  const addCourse = () => setCourses(c => [...c, { name: "", grade: "A", credits: "3", level: "regular" }]);
   const removeCourse = (i: number) => setCourses(c => c.filter((_, idx) => idx !== i));
   const updateCourse = (i: number, field: keyof Course, value: string) => {
     setCourses(c => c.map((course, idx) => idx === i ? { ...course, [field]: value } : course));
   };
 
-  const result = (() => {
-    let totalPoints = 0, totalCredits = 0;
+  const { result, error } = (() => {
+    let totalPoints = 0, weightedPoints = 0, totalCredits = 0, invalid = false, hasWeighted = false;
     for (const course of courses) {
-      const credits = parseFloat(course.credits);
-      if (isNaN(credits) || credits <= 0) continue;
-      const gp = GRADE_POINTS[course.grade] ?? 0;
+      const credits = Number(course.credits);
+      const gp = GRADE_POINTS[course.grade];
+      if (course.credits.trim() === "" || !Number.isFinite(credits) || credits <= 0 || credits > 10 || gp === undefined || !(course.level in LEVEL_BONUS)) {
+        invalid = true;
+        continue;
+      }
+      const bonus = gp > 0 ? LEVEL_BONUS[course.level] : 0; // no bonus for an F
+      if (bonus > 0) hasWeighted = true;
       totalPoints += gp * credits;
+      weightedPoints += (gp + bonus) * credits;
       totalCredits += credits;
     }
-    if (totalCredits === 0) return null;
-    return { gpa: totalPoints / totalCredits, totalCredits, totalPoints };
+    const error = invalid ? "Each course needs a valid grade and credits greater than 0 and no more than 10. Invalid rows are excluded." : "";
+    if (totalCredits === 0) return { result: null, error };
+    return {
+      result: {
+        gpa: totalPoints / totalCredits,
+        weightedGpa: weightedPoints / totalCredits,
+        totalCredits,
+        totalPoints,
+        weightedPoints,
+        hasWeighted,
+      },
+      error,
+    };
   })();
 
   const gpaColor = result
@@ -97,12 +115,12 @@ export default function GpaCalculator() {
             <section>
               <div className="inline-flex items-center gap-1.5 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-bold text-xs uppercase tracking-widest px-3 py-1.5 rounded-full mb-4"><BookOpen className="w-3.5 h-3.5" /> Student & Education</div>
               <h1 className="text-4xl md:text-5xl font-black text-foreground tracking-tight leading-[1.1] mb-3">GPA Calculator</h1>
-              <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">Calculate your Grade Point Average instantly. Add your courses with grades and credit hours to get your semester or cumulative GPA on the standard 4.0 scale — free, accurate, and no signup needed.</p>
+              <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">Calculate your Grade Point Average instantly. Add your courses with grades and credit hours to get your semester or cumulative unweighted GPA on the standard 4.0 scale, plus a weighted GPA with Honors (+0.5) and AP (+1.0) bonuses — free, accurate, and no signup needed.</p>
             </section>
 
             <section className="flex items-center gap-3 p-4 rounded-xl bg-primary/5 border border-primary/15">
               <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0"><Zap className="w-5 h-5 text-primary" /></div>
-              <div><p className="font-bold text-foreground text-sm">Add your courses below</p><p className="text-muted-foreground text-sm">Enter grade and credits for each course — GPA updates automatically.</p></div>
+              <div><p className="font-bold text-foreground text-sm">Add your courses below</p><p className="text-muted-foreground text-sm">Enter grade, credits (more than 0, up to 10), and course level for each course — GPA updates automatically.</p></div>
             </section>
 
             <section className="space-y-5">
@@ -113,16 +131,21 @@ export default function GpaCalculator() {
                 </div>
 
                 <div className="space-y-3 mb-4">
-                  <div className="grid grid-cols-[1fr_100px_80px_40px] gap-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                    <span>Course Name</span><span>Grade</span><span>Credits</span><span></span>
+                  <div className="grid grid-cols-[1fr_80px_70px_110px_40px] gap-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                    <span>Course Name</span><span>Grade</span><span>Credits</span><span>Level</span><span></span>
                   </div>
                   {courses.map((course, i) => (
-                    <div key={i} className="grid grid-cols-[1fr_100px_80px_40px] gap-2">
+                    <div key={i} className="grid grid-cols-[1fr_80px_70px_110px_40px] gap-2">
                       <input type="text" placeholder={`Course ${i + 1}`} className="tool-calc-input w-full text-sm" value={course.name} onChange={e => updateCourse(i, "name", e.target.value)} />
                       <select className="tool-calc-input w-full text-sm" value={course.grade} onChange={e => updateCourse(i, "grade", e.target.value)}>
                         {Object.keys(GRADE_POINTS).map(g => <option key={g} value={g}>{g}</option>)}
                       </select>
-                      <input type="number" min="0.5" max="12" step="0.5" className="tool-calc-input w-full text-sm text-center" value={course.credits} onChange={e => updateCourse(i, "credits", e.target.value)} />
+                      <input type="number" min="0.5" max="10" step="0.5" className="tool-calc-input w-full text-sm text-center" value={course.credits} onChange={e => updateCourse(i, "credits", e.target.value)} />
+                      <select aria-label="Course level" className="tool-calc-input w-full text-sm" value={course.level} onChange={e => updateCourse(i, "level", e.target.value)}>
+                        <option value="regular">Regular</option>
+                        <option value="honors">Honors +0.5</option>
+                        <option value="ap">AP +1.0</option>
+                      </select>
                       <button onClick={() => removeCourse(i)} className="flex items-center justify-center text-muted-foreground hover:text-red-500 transition-colors" disabled={courses.length <= 1}><Trash2 className="w-4 h-4" /></button>
                     </div>
                   ))}
@@ -130,10 +153,18 @@ export default function GpaCalculator() {
 
                 <button onClick={addCourse} className="flex items-center gap-2 text-sm font-bold text-primary hover:text-primary/80 mb-5"><Plus className="w-4 h-4" /> Add Course</button>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {error && (
+                  <div role="alert" className="mb-4 bg-red-500/10 border-2 border-red-500/30 text-red-600 dark:text-red-400 rounded-xl px-4 py-3 text-sm font-bold">{error}</div>
+                )}
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <div className="tool-calc-result text-center">
-                    <div className="text-xs font-semibold text-muted-foreground mb-1 uppercase tracking-wider">Your GPA</div>
+                    <div className="text-xs font-semibold text-muted-foreground mb-1 uppercase tracking-wider">Unweighted GPA</div>
                     <div className={`text-2xl font-black ${gpaColor}`}>{result ? result.gpa.toFixed(2) : "--"}</div>
+                  </div>
+                  <div className="tool-calc-result text-center">
+                    <div className="text-xs font-semibold text-muted-foreground mb-1 uppercase tracking-wider">Weighted GPA</div>
+                    <div className="text-2xl font-black text-indigo-600 dark:text-indigo-400">{result ? result.weightedGpa.toFixed(2) : "--"}</div>
                   </div>
                   <div className="tool-calc-result text-center">
                     <div className="text-xs font-semibold text-muted-foreground mb-1 uppercase tracking-wider">Total Credits</div>
@@ -150,7 +181,7 @@ export default function GpaCalculator() {
                     <div className="flex gap-2 items-start">
                       <Lightbulb className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
                       <p className="text-sm text-foreground/80 leading-relaxed">
-                        Your GPA is <strong>{result.gpa.toFixed(2)}</strong> on a 4.0 scale across {result.totalCredits} credit hours.
+                        Your unweighted GPA is <strong>{result.gpa.toFixed(2)}</strong> on a 4.0 scale{result.hasWeighted ? <> and your weighted GPA is <strong>{result.weightedGpa.toFixed(2)}</strong> (Honors +0.5, AP +1.0; no bonus for an F)</> : " (add Honors/AP levels for a weighted GPA)"} across {result.totalCredits} credit hours.
                         {result.gpa >= 3.5 ? " Excellent! You're on the Dean's List level." : result.gpa >= 3.0 ? " Good job! You're above the B average." : result.gpa >= 2.0 ? " You're passing, but there's room for improvement." : " Consider focusing on improving your grades next semester."}
                       </p>
                     </div>
@@ -212,6 +243,7 @@ export default function GpaCalculator() {
                 <FaqItem q="What's the difference between semester GPA and cumulative GPA?" a="Semester GPA covers only one term's courses. Cumulative GPA includes all courses from all semesters combined. Use this calculator for either by entering the appropriate courses." />
                 <FaqItem q="What GPA do I need for Dean's List?" a="Most colleges require a 3.5 GPA or higher for Dean's List recognition, though requirements vary by institution. Some schools require 3.7 or higher." />
                 <FaqItem q="How do credit hours affect GPA?" a="Credit hours weight your grades proportionally. A 4-credit course impacts your GPA more than a 1-credit course. This ensures that courses requiring more time and effort have greater influence on your overall average." />
+                <FaqItem q="How does weighted GPA work here?" a="Set a course level of Honors (+0.5 grade points) or AP (+1.0). An AP A counts as 5.0 and an Honors A as 4.5 in the weighted GPA; an F gets no bonus. The unweighted GPA always uses the plain 4.0 scale. Schools vary, so check your school's exact policy." />
                 <FaqItem q="Is this GPA calculator accurate?" a="Yes. It uses the standard 4.0 scale with plus/minus grades. Results are calculated instantly in your browser with no rounding errors." />
                 <FaqItem q="Is this tool free?" a="100% free with no ads, no signup, and no data collection. Your grades never leave your browser." />
               </div>
@@ -221,7 +253,7 @@ export default function GpaCalculator() {
               <div className="absolute top-0 right-0 w-48 h-48 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2" />
               <div className="relative z-10">
                 <h2 className="text-2xl font-black tracking-tight mb-2">More Student & Education Tools</h2>
-                <p className="text-primary-foreground/80 mb-6 max-w-lg">Try our grade calculator, test score calculator, and 400+ more free tools for students.</p>
+                <p className="text-primary-foreground/80 mb-6 max-w-lg">Try our percentage calculator, word counter, and more free tools for students.</p>
                 <Link href="/" className="inline-flex items-center gap-2 px-6 py-3 bg-white text-primary font-bold rounded-xl hover:-translate-y-0.5 transition-transform">Explore All Tools <ArrowRight className="w-4 h-4" /></Link>
               </div>
             </section>
@@ -233,7 +265,7 @@ export default function GpaCalculator() {
                 <h3 className="text-lg font-black text-foreground tracking-tight mb-4">Related Tools</h3>
                 <div className="space-y-2">
                   {RELATED_TOOLS.map((tool) => (
-                    <Link key={tool.slug} href={getToolPath(tool.slug)} className="group flex items-center gap-3 p-3 rounded-xl hover:bg-muted transition-all">
+                    <Link key={tool.path} href={tool.path} className="group flex items-center gap-3 p-3 rounded-xl hover:bg-muted transition-all">
                       <div className="w-9 h-9 rounded-lg flex items-center justify-center text-white flex-shrink-0" style={{ background: `linear-gradient(135deg, hsl(${tool.color} 70% 55%), hsl(${tool.color} 75% 42%))` }}>{tool.icon}</div>
                       <span className="text-sm font-semibold text-muted-foreground group-hover:text-foreground transition-colors leading-snug">{tool.title}</span>
                       <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary ml-auto opacity-0 group-hover:opacity-100 transition-all" />

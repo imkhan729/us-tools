@@ -7,8 +7,8 @@ import { lazy, Suspense } from "react";
 // Core Pages
 import Home from "./pages/Home";
 import CategoryPage from "./pages/CategoryPage";
-import ToolPlaceholder from "./pages/ToolPlaceholder";
 import NotFound from "./pages/not-found";
+import { AboutPage, PrivacyPage, TermsPage } from "./pages/StaticPages";
 
 // Fully implemented tools
 import PercentageCalculator from "./pages/PercentageCalculator";
@@ -43,6 +43,7 @@ const SalaryCalculator = lazy(() => import("./pages/tools/SalaryCalculator"));
 const BodyFatCalculator = lazy(() => import("./pages/tools/BodyFatCalculator"));
 const HexToRgbConverter = lazy(() => import("./pages/tools/HexToRgbConverter"));
 const RoiCalculator = lazy(() => import("./pages/tools/RoiCalculator"));
+const OvulationCalculator = lazy(() => import("./pages/tools/OvulationCalculator"));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -64,6 +65,11 @@ function Router() {
 
       {/* Category pages */}
       <Route path="/category/:id" component={CategoryPage} />
+      <Route path="/about" component={AboutPage} />
+      <Route path="/privacy-policy" component={PrivacyPage} />
+      <Route path="/terms-of-service" component={TermsPage} />
+      <Route path="/calculators/ovulation-calculator">{() => <LazyWrap><OvulationCalculator /></LazyWrap>}</Route>
+      <Route path="/calculators/ovulation-calculator/">{() => <LazyWrap><OvulationCalculator /></LazyWrap>}</Route>
 
       {/* Legacy /tools/ routes (redirect-friendly) */}
       <Route path="/tools/percentage-calculator" component={PercentageCalculator} />
@@ -111,9 +117,28 @@ function Router() {
       <Route path="/css-design/hex-to-rgb-converter">{() => <LazyWrap><HexToRgbConverter /></LazyWrap>}</Route>
       <Route path="/finance/roi-calculator">{() => <LazyWrap><RoiCalculator /></LazyWrap>}</Route>
 
-      {/* Catch-all: /:category/:slug for unimplemented tools */}
-      <Route path="/tools/:slug" component={ToolPlaceholder} />
-      <Route path="/:categoryId/:slug" component={ToolPlaceholder} />
+      {/* Live canonical keep URLs (online- prefix) */}
+      <Route path="/math/online-percentage-calculator" component={PercentageCalculator} />
+      <Route path="/security/online-password-generator" component={PasswordGenerator} />
+      <Route path="/productivity/online-word-counter" component={WordCounter} />
+      <Route path="/time-date/online-age-calculator" component={AgeCalculator} />
+      <Route path="/health/online-bmi-calculator" component={BmiCalculator} />
+      <Route path="/conversion/online-temperature-converter" component={TemperatureConverter} />
+      <Route path="/finance/online-loan-emi-calculator">{() => <LazyWrap><LoanEmiCalculator /></LazyWrap>}</Route>
+      <Route path="/finance/online-simple-interest-calculator">{() => <LazyWrap><SimpleInterestCalculator /></LazyWrap>}</Route>
+      <Route path="/developer/online-json-formatter">{() => <LazyWrap><JsonFormatter /></LazyWrap>}</Route>
+      <Route path="/productivity/base64-encoder-decoder">{() => <LazyWrap><Base64EncoderDecoder /></LazyWrap>}</Route>
+      <Route path="/developer/online-lorem-ipsum-generator">{() => <LazyWrap><LoremIpsumGenerator /></LazyWrap>}</Route>
+      <Route path="/education/online-gpa-calculator">{() => <LazyWrap><GpaCalculator /></LazyWrap>}</Route>
+      <Route path="/health/online-bmr-calculator">{() => <LazyWrap><BmrCalculator /></LazyWrap>}</Route>
+      <Route path="/finance/online-mortgage-payment-calculator">{() => <LazyWrap><MortgagePaymentCalculator /></LazyWrap>}</Route>
+      <Route path="/conversion/online-length-converter">{() => <LazyWrap><LengthConverter /></LazyWrap>}</Route>
+      <Route path="/finance/online-salary-calculator">{() => <LazyWrap><SalaryCalculator /></LazyWrap>}</Route>
+      <Route path="/finance/online-roi-calculator">{() => <LazyWrap><RoiCalculator /></LazyWrap>}</Route>
+
+      {/* Unknown routes: real NotFound (placeholders are 410 at server level) */}
+      
+      
       <Route component={NotFound} />
     </Switch>
   );

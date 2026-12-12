@@ -9,7 +9,31 @@ import {
   Code, Lightbulb, Copy, Check,
   FileCode, Binary, Lock, Hash, Braces,
 } from "lucide-react";
-import { getToolPath } from "@/data/tools";
+
+
+// UTF-8 safe Base64 without deprecated escape/unescape.
+function encodeBase64(text: string): string {
+  const bytes = new TextEncoder().encode(text);
+  let binary = "";
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+  }
+  return btoa(binary);
+}
+
+// Accepts standard Base64 and Base64URL (- and _), with or without padding.
+function decodeBase64(value: string): string {
+  let normalized = value.trim().replace(/\s+/g, "").replace(/-/g, "+").replace(/_/g, "/");
+  if (!/^[A-Za-z0-9+/]*={0,2}$/.test(normalized) || normalized.length % 4 === 1) {
+    throw new Error("Invalid Base64");
+  }
+  normalized = normalized.replace(/=+$/, "");
+  while (normalized.length % 4 !== 0) normalized += "=";
+  const binary = atob(normalized);
+  const bytes = Uint8Array.from(binary, (ch) => ch.charCodeAt(0));
+  return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+}
 
 function FaqItem({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false);
@@ -31,12 +55,12 @@ function FaqItem({ q, a }: { q: string; a: string }) {
 }
 
 const RELATED_TOOLS = [
-  { title: "JSON Formatter", slug: "json-formatter", icon: <Braces className="w-5 h-5" />, color: 217 },
-  { title: "URL Encoder/Decoder", slug: "url-encoder-decoder", icon: <Code className="w-5 h-5" />, color: 152 },
-  { title: "Password Generator", slug: "password-generator", icon: <Lock className="w-5 h-5" />, color: 340 },
-  { title: "Lorem Ipsum Generator", slug: "lorem-ipsum-generator", icon: <FileCode className="w-5 h-5" />, color: 25 },
-  { title: "Hash Generator", slug: "hash-generator", icon: <Hash className="w-5 h-5" />, color: 265 },
-  { title: "Word Counter", slug: "word-counter", icon: <Binary className="w-5 h-5" />, color: 45 },
+  { title: "JSON Formatter", path: "/developer/online-json-formatter", icon: <Braces className="w-5 h-5" />, color: 217 },
+  { title: "Password Generator", path: "/security/online-password-generator", icon: <Lock className="w-5 h-5" />, color: 340 },
+  { title: "Lorem Ipsum Generator", path: "/developer/online-lorem-ipsum-generator", icon: <FileCode className="w-5 h-5" />, color: 25 },
+  { title: "Word Counter", path: "/productivity/online-word-counter", icon: <Binary className="w-5 h-5" />, color: 45 },
+  { title: "Meta Tag Generator", path: "/seo/meta-tag-generator", icon: <Hash className="w-5 h-5" />, color: 265 },
+  { title: "Twitter Character Counter", path: "/social-media/twitter-character-counter", icon: <Code className="w-5 h-5" />, color: 152 },
 ];
 
 export default function Base64EncoderDecoder() {
@@ -51,9 +75,9 @@ export default function Base64EncoderDecoder() {
     setError("");
     try {
       if (mode === "encode") {
-        setOutput(btoa(unescape(encodeURIComponent(input))));
+        setOutput(encodeBase64(input));
       } else {
-        setOutput(decodeURIComponent(escape(atob(input.trim()))));
+        setOutput(decodeBase64(input));
       }
     } catch {
       setError(mode === "decode" ? "Invalid Base64 string. Please check your input." : "Could not encode the input text.");
@@ -68,8 +92,8 @@ export default function Base64EncoderDecoder() {
     setError("");
   };
 
-  const copyResult = () => { navigator.clipboard.writeText(output); setCopiedResult(true); setTimeout(() => setCopiedResult(false), 2000); };
-  const copyLink = () => { navigator.clipboard.writeText(window.location.href); setCopied(true); setTimeout(() => setCopied(false), 2000); };
+  const copyResult = () => { navigator.clipboard.writeText(output).catch(() => {}); setCopiedResult(true); setTimeout(() => setCopiedResult(false), 2000); };
+  const copyLink = () => { navigator.clipboard.writeText(window.location.href).catch(() => {}); setCopied(true); setTimeout(() => setCopied(false), 2000); };
 
   return (
     <Layout>
@@ -95,7 +119,7 @@ export default function Base64EncoderDecoder() {
               </div>
               <h1 className="text-4xl md:text-5xl font-black text-foreground tracking-tight leading-[1.1] mb-3">Base64 Encoder / Decoder</h1>
               <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">
-                Encode text to Base64 or decode Base64 strings back to readable text. Supports UTF-8 characters, instant conversion, and runs entirely in your browser — free and private.
+                Encode text to Base64 or decode Base64 and Base64URL strings (padding optional) back to readable text. Supports UTF-8 characters, instant conversion, and runs entirely in your browser — free and private.
               </p>
             </section>
 
@@ -287,7 +311,7 @@ export default function Base64EncoderDecoder() {
                 <h3 className="text-lg font-black text-foreground tracking-tight mb-4">Related Tools</h3>
                 <div className="space-y-2">
                   {RELATED_TOOLS.map((tool) => (
-                    <Link key={tool.slug} href={getToolPath(tool.slug)} className="group flex items-center gap-3 p-3 rounded-xl hover:bg-muted transition-all">
+                    <Link key={tool.path} href={tool.path} className="group flex items-center gap-3 p-3 rounded-xl hover:bg-muted transition-all">
                       <div className="w-9 h-9 rounded-lg flex items-center justify-center text-white flex-shrink-0" style={{ background: `linear-gradient(135deg, hsl(${tool.color} 70% 55%), hsl(${tool.color} 75% 42%))` }}>{tool.icon}</div>
                       <span className="text-sm font-semibold text-muted-foreground group-hover:text-foreground transition-colors leading-snug">{tool.title}</span>
                       <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary ml-auto opacity-0 group-hover:opacity-100 transition-all" />

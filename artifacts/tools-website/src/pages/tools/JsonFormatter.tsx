@@ -9,7 +9,6 @@ import {
   Copy, Check, Lightbulb, FileJson, AlignLeft, Minimize2,
   Trash2, Settings, Globe, FileCode,
 } from "lucide-react";
-import { getToolPath } from "@/data/tools";
 
 // ── FAQ Item Component ──
 function FaqItem({ q, a }: { q: string; a: string }) {
@@ -78,14 +77,47 @@ function ResultInsight({ input, output, error }: { input: string; output: string
   );
 }
 
+
+// Integers beyond Number.MAX_SAFE_INTEGER (2^53 - 1) lose precision when
+// parsed by JSON.parse. Scan number tokens outside strings to warn.
+function findUnsafeIntegers(json: string): string[] {
+  const withoutStrings = json.replace(/"(?:\\.|[^"\\])*"/g, '""');
+  const found: string[] = [];
+  for (const m of withoutStrings.matchAll(/-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g)) {
+    const token = m[0];
+    if (/^-?\d+$/.test(token)) {
+      try {
+        const v = BigInt(token);
+        if (v > 9007199254740991n || v < -9007199254740991n) found.push(token);
+      } catch { /* not an integer token */ }
+    }
+  }
+  return found;
+}
+
+function describeJsonError(e: unknown, input: string): string {
+  const msg = e instanceof Error ? e.message : "Invalid JSON";
+  const lineCol = msg.match(/line (\d+) column (\d+)/i);
+  if (lineCol) return `${msg} (line ${lineCol[1]}, column ${lineCol[2]})`;
+  const posMatch = msg.match(/position (\d+)/i);
+  if (posMatch) {
+    const pos = Math.min(parseInt(posMatch[1], 10), input.length);
+    const upTo = input.substring(0, pos);
+    const line = upTo.split("\n").length;
+    const column = pos - upTo.lastIndexOf("\n");
+    return `${msg} (line ${line}, column ${column})`;
+  }
+  return msg;
+}
+
 // ── Related Tools ──
 const RELATED_TOOLS = [
-  { title: "JSON Validator", slug: "json-validator", icon: <CheckCircle2 className="w-5 h-5" />, color: 152 },
-  { title: "JSON Minifier", slug: "json-minifier", icon: <Minimize2 className="w-5 h-5" />, color: 217 },
-  { title: "JSON to CSV", slug: "json-to-csv", icon: <FileJson className="w-5 h-5" />, color: 25 },
-  { title: "XML Formatter", slug: "xml-formatter", icon: <FileCode className="w-5 h-5" />, color: 340 },
-  { title: "YAML to JSON", slug: "yaml-to-json", icon: <Code2 className="w-5 h-5" />, color: 265 },
-  { title: "Base64 Encoder", slug: "base64-encoder-decoder", icon: <Braces className="w-5 h-5" />, color: 45 },
+  { title: "Base64 Encoder/Decoder", path: "/productivity/base64-encoder-decoder", icon: <Braces className="w-5 h-5" />, color: 45 },
+  { title: "Lorem Ipsum Generator", path: "/developer/online-lorem-ipsum-generator", icon: <AlignLeft className="w-5 h-5" />, color: 152 },
+  { title: "Meta Tag Generator", path: "/seo/meta-tag-generator", icon: <Globe className="w-5 h-5" />, color: 217 },
+  { title: "Word Counter", path: "/productivity/online-word-counter", icon: <AlignLeft className="w-5 h-5" />, color: 25 },
+  { title: "Password Generator", path: "/security/online-password-generator", icon: <Shield className="w-5 h-5" />, color: 340 },
+  { title: "Twitter Character Counter", path: "/social-media/twitter-character-counter", icon: <Code2 className="w-5 h-5" />, color: 265 },
 ];
 
 // ── Main Component ──
@@ -94,6 +126,7 @@ export default function JsonFormatter() {
   const [output, setOutput] = useState("");
   const [indentation, setIndentation] = useState<number | "tab">(2);
   const [error, setError] = useState<string | null>(null);
+  const [warning, setWarning] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [copiedOutput, setCopiedOutput] = useState(false);
 
@@ -111,65 +144,48 @@ export default function JsonFormatter() {
     };
   }, [output]);
 
-  const formatJson = () => {
+  const runJson = (minify: boolean) => {
     if (!input.trim()) {
-      setError("Please enter some JSON to format.");
+      setError(`Please enter some JSON to ${minify ? "minify" : "format"}.`);
       setOutput("");
+      setWarning(null);
       return;
     }
     try {
       const parsed = JSON.parse(input);
       const indent = indentation === "tab" ? "\t" : indentation;
-      const formatted = JSON.stringify(parsed, null, indent);
-      setOutput(formatted);
+      setOutput(minify ? JSON.stringify(parsed) : JSON.stringify(parsed, null, indent));
       setError(null);
-    } catch (e: any) {
-      const msg = e.message || "Invalid JSON";
-      const lineMatch = msg.match(/position (\d+)/);
-      if (lineMatch) {
-        const pos = parseInt(lineMatch[1], 10);
-        const upToPos = input.substring(0, pos);
-        const lineNum = upToPos.split("\n").length;
-        setError(`${msg} (around line ${lineNum})`);
-      } else {
-        setError(msg);
-      }
+      const unsafe = findUnsafeIntegers(input);
+      setWarning(unsafe.length
+        ? `Warning: ${unsafe.length} integer${unsafe.length !== 1 ? "s" : ""} larger than 2^53 (e.g. ${unsafe[0].length > 25 ? unsafe[0].slice(0, 25) + "…" : unsafe[0]}) cannot be represented exactly as a JavaScript number, so the output value may differ from your input. Quote such values as strings to preserve them.`
+        : null);
+    } catch (e) {
+      setError(describeJsonError(e, input));
       setOutput("");
+      setWarning(null);
     }
   };
 
-  const minifyJson = () => {
-    if (!input.trim()) {
-      setError("Please enter some JSON to minify.");
-      setOutput("");
-      return;
-    }
-    try {
-      const parsed = JSON.parse(input);
-      const minified = JSON.stringify(parsed);
-      setOutput(minified);
-      setError(null);
-    } catch (e: any) {
-      setError(e.message || "Invalid JSON");
-      setOutput("");
-    }
-  };
+  const formatJson = () => runJson(false);
+  const minifyJson = () => runJson(true);
 
   const clearAll = () => {
     setInput("");
     setOutput("");
     setError(null);
+    setWarning(null);
   };
 
   const copyOutput = () => {
     if (!output) return;
-    navigator.clipboard.writeText(output);
+    navigator.clipboard.writeText(output).catch(() => {});
     setCopiedOutput(true);
     setTimeout(() => setCopiedOutput(false), 2000);
   };
 
   const copyLink = () => {
-    navigator.clipboard.writeText(window.location.href);
+    navigator.clipboard.writeText(window.location.href).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -292,6 +308,11 @@ export default function JsonFormatter() {
                     </motion.div>
                   )}
                 </AnimatePresence>
+                {warning && (
+                  <div className="mt-3 p-3 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-700 dark:text-amber-400 text-sm font-medium">
+                    {warning}
+                  </div>
+                )}
               </div>
 
               {/* Output Section */}
@@ -443,7 +464,7 @@ export default function JsonFormatter() {
                   For development and debugging, use 2-space or 4-space indentation for clarity. When deploying to production or transmitting over the network, always minify your JSON to remove unnecessary whitespace and reduce payload size. Modern APIs can save significant bandwidth by serving minified JSON responses, which directly impacts page load times and user experience.
                 </p>
                 <p>
-                  Always validate your JSON before using it in applications. Even a single misplaced comma or missing bracket can cause parsing failures. This tool catches syntax errors and reports approximate line numbers, helping you fix issues quickly. For related developer utilities, check out our <Link href={getToolPath("base64-encoder-decoder")} className="text-primary hover:underline font-semibold">Base64 Encoder/Decoder</Link> and other developer tools.
+                  Always validate your JSON before using it in applications. Even a single misplaced comma or missing bracket can cause parsing failures. This tool catches syntax errors and reports approximate line numbers, helping you fix issues quickly. For related developer utilities, check out our <Link href="/productivity/base64-encoder-decoder" className="text-primary hover:underline font-semibold">Base64 Encoder/Decoder</Link> and other developer tools.
                 </p>
               </div>
             </section>
@@ -507,8 +528,8 @@ export default function JsonFormatter() {
                 <div className="space-y-2">
                   {RELATED_TOOLS.map((tool) => (
                     <Link
-                      key={tool.slug}
-                      href={getToolPath(tool.slug)}
+                      key={tool.path}
+                      href={tool.path}
                       className="group flex items-center gap-3 p-3 rounded-xl hover:bg-muted transition-all"
                     >
                       <div

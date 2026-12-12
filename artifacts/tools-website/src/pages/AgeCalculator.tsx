@@ -1,39 +1,71 @@
 import { useState } from "react";
 import { ToolPageLayout } from "@/components/ToolPageLayout";
-import { differenceInYears, differenceInMonths, differenceInDays, addYears, format, isValid, parseISO, isAfter } from "date-fns";
-import { CalendarDays, Gift, Clock, Hash } from "lucide-react";
+import { format } from "date-fns";
+import { CalendarDays, Gift, Clock, Hash, Copy, Check } from "lucide-react";
+
+// Calendar-date helpers: all math is on (year, month, day) parts / UTC midnights,
+// so daylight-saving changes can never shift a day count.
+// Leap-day convention: a Feb 29 birthday is observed on Feb 28 in non-leap years.
+interface DateParts { y: number; m: number; d: number }
+const isLeap = (y: number) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+const daysInMonth = (y: number, m: number) => [31, isLeap(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];
+function parseDateParts(value: string): DateParts | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) return null;
+  const parts = { y: Number(match[1]), m: Number(match[2]), d: Number(match[3]) };
+  if (parts.m < 1 || parts.m > 12 || parts.d < 1 || parts.d > daysInMonth(parts.y, parts.m)) return null;
+  return parts;
+}
+const toUtcMs = (p: DateParts) => Date.UTC(p.y, p.m - 1, p.d);
+const cmpParts = (a: DateParts, b: DateParts) => toUtcMs(a) - toUtcMs(b);
+const addYearsClamped = (p: DateParts, years: number): DateParts => {
+  const y = p.y + years;
+  return { y, m: p.m, d: Math.min(p.d, daysInMonth(y, p.m)) }; // Feb 29 -> Feb 28 in non-leap years
+};
+const addMonthsClamped = (p: DateParts, months: number): DateParts => {
+  const total = p.y * 12 + (p.m - 1) + months;
+  const y = Math.floor(total / 12), m = (total % 12) + 1;
+  return { y, m, d: Math.min(p.d, daysInMonth(y, m)) };
+};
+const partsToDate = (p: DateParts) => new Date(p.y, p.m - 1, p.d);
 import { motion } from "framer-motion";
 
 export default function AgeCalculator() {
   const [birthDate, setBirthDate] = useState("");
   const [compareDate, setCompareDate] = useState(format(new Date(), 'yyyy-MM-dd'));
 
+  const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState("");
+
   const calculateAge = () => {
-    const start = parseISO(birthDate);
-    const end = parseISO(compareDate);
+    if (!birthDate || !compareDate) return null;
+    const start = parseDateParts(birthDate);
+    const end = parseDateParts(compareDate);
+    if (!start || !end) return { error: "Please enter valid dates." };
+    const now = new Date();
+    const today: DateParts = { y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() };
+    if (cmpParts(start, today) > 0) return { error: "Date of birth cannot be in the future." };
+    if (cmpParts(start, end) > 0) return { error: "Birth date must be on or before the compare date." };
 
-    if (!isValid(start) || !isValid(end)) return null;
-    if (isAfter(start, end)) return { error: "Birth date must be before compare date." };
+    let years = end.y - start.y;
+    if (cmpParts(addYearsClamped(start, years), end) > 0) years -= 1;
+    const afterYears = addYearsClamped(start, years);
+    let months = (end.y - afterYears.y) * 12 + (end.m - afterYears.m);
+    if (cmpParts(addMonthsClamped(afterYears, months), end) > 0) months -= 1;
+    const afterMonths = addMonthsClamped(afterYears, months);
+    const days = Math.round((toUtcMs(end) - toUtcMs(afterMonths)) / 86400000);
+    const totalMonths = years * 12 + months;
+    const totalDays = Math.round((toUtcMs(end) - toUtcMs(start)) / 86400000);
 
-    const years = differenceInYears(end, start);
-    const dateAfterYears = addYears(start, years);
-    const months = differenceInMonths(end, dateAfterYears);
-    const dateAfterMonths = new Date(dateAfterYears.setMonth(dateAfterYears.getMonth() + months));
-    const days = differenceInDays(end, dateAfterMonths);
+    // Next birthday: this year's observed birthday if it is today or still ahead
+    // (0 days away on the birthday itself), otherwise next year's.
+    let nextBirthdayParts = addYearsClamped(start, end.y - start.y);
+    if (cmpParts(nextBirthdayParts, end) < 0) nextBirthdayParts = addYearsClamped(start, end.y - start.y + 1);
+    const daysToBirthday = Math.round((toUtcMs(nextBirthdayParts) - toUtcMs(end)) / 86400000);
+    const turningAge = nextBirthdayParts.y - start.y;
+    const isLeapDayBirthday = start.m === 2 && start.d === 29;
 
-    // Total stats
-    const totalMonths = differenceInMonths(end, start);
-    const totalDays = differenceInDays(end, start);
-
-    // Next birthday
-    const currentYearBirthday = new Date(start.getFullYear() + years, start.getMonth(), start.getDate());
-    let nextBirthday = currentYearBirthday;
-    if (isAfter(end, currentYearBirthday) || format(end, 'MM-dd') === format(currentYearBirthday, 'MM-dd')) {
-      nextBirthday = new Date(currentYearBirthday.getFullYear() + 1, currentYearBirthday.getMonth(), currentYearBirthday.getDate());
-    }
-    const daysToBirthday = differenceInDays(nextBirthday, end);
-
-    return { years, months, days, totalMonths, totalDays, daysToBirthday, nextBirthday };
+    return { years, months, days, totalMonths, totalDays, daysToBirthday, nextBirthday: partsToDate(nextBirthdayParts), turningAge, isLeapDayBirthday };
   };
 
   const stats = calculateAge();
@@ -109,10 +141,26 @@ export default function AgeCalculator() {
                 <h3 className="font-bold text-white">Next Birthday</h3>
               </div>
               <div className="text-4xl font-black text-pink-400 mb-1">{stats.daysToBirthday}</div>
-              <p className="text-sm font-medium text-muted-foreground">days away</p>
+              <p className="text-sm font-medium text-muted-foreground">{stats.daysToBirthday === 0 ? "days away — happy birthday!" : stats.daysToBirthday === 1 ? "day away" : "days away"} (turning {stats.turningAge})</p>
+              {stats.isLeapDayBirthday && <p className="text-xs text-muted-foreground/70 mt-2">Leap-day birthday: observed on Feb 28 in non-leap years.</p>}
               <p className="text-xs text-muted-foreground/70 mt-3 pt-3 border-t border-white/10">
                 {format(stats.nextBirthday, 'EEEE, MMMM do, yyyy')}
               </p>
+            </div>
+
+            <div className="glass-card p-6 rounded-3xl">
+              <button
+                onClick={() => {
+                  setCopyError("");
+                  navigator.clipboard.writeText(`Age: ${stats.years} years, ${stats.months} months, ${stats.days} days (${stats.totalDays.toLocaleString()} total days). Next birthday in ${stats.daysToBirthday} day${stats.daysToBirthday === 1 ? "" : "s"} on ${format(stats.nextBirthday, 'MMMM do, yyyy')}.`)
+                    .then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); })
+                    .catch(() => setCopyError("Copy failed — your browser blocked clipboard access."));
+                }}
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-500 text-white text-sm font-bold hover:opacity-90 transition-opacity"
+              >
+                {copied ? <><Check className="w-4 h-4" /> Copied!</> : <><Copy className="w-4 h-4" /> Copy Result</>}
+              </button>
+              {copyError && <p className="text-sm font-medium text-red-400 mt-2">{copyError}</p>}
             </div>
 
             {/* Extra Stats */}
@@ -163,11 +211,15 @@ export default function AgeCalculator() {
         </>
       }
       faq={[
-        { q: "Does the calculator account for leap years?", a: "Yes, our age calculator uses standard date-time libraries that perfectly account for leap years and different month lengths." },
+        { q: "Does the calculator account for leap years?", a: "Yes. Day counts use UTC calendar math, so leap years, month lengths, and daylight-saving changes never shift the result." },
+        { q: "I was born on February 29. When is my next birthday?", a: "In leap years your birthday is February 29. In non-leap years this calculator observes it on February 28, and the countdown targets that date." },
+        { q: "What does the countdown show on my birthday?", a: "Zero days away — the countdown targets today on your birthday, then rolls to next year's birthday the following day." },
         { q: "Can I find out how old someone was when they died?", a: "Yes. Simply put their birth date in the first field, and the date they passed away in the second field." },
       ]}
       related={[
-        { title: "Percentage Calculator", path: "/tools/percentage-calculator", icon: <CalendarDays className="w-5 h-5" /> },
+        { title: "Date Difference Calculator", path: "/time-date/date-difference-calculator", icon: <CalendarDays className="w-5 h-5" /> },
+        { title: "Ovulation Calculator", path: "/calculators/ovulation-calculator/", icon: <Gift className="w-5 h-5" /> },
+        { title: "Percentage Calculator", path: "/math/online-percentage-calculator", icon: <Hash className="w-5 h-5" /> },
       ]}
     />
   );

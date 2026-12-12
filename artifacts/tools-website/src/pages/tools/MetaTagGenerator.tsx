@@ -9,7 +9,27 @@ import {
   Lightbulb, Copy, Check, Code, Search, Globe, Tag,
   FileCode, Eye, Share2, Settings,
 } from "lucide-react";
-import { getToolPath } from "@/data/tools";
+
+
+const escapeHtml = (value: string): string =>
+  value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
+// Returns a normalized absolute http(s) URL, or null if invalid.
+const validHttpUrl = (value: string): string | null => {
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+  try {
+    const url = new URL(trimmed);
+    return url.protocol === "http:" || url.protocol === "https:" ? url.href : null;
+  } catch {
+    return null;
+  }
+};
 
 // ── FAQ Item Component ──
 function FaqItem({ q, a }: { q: string; a: string }) {
@@ -45,12 +65,12 @@ function FaqItem({ q, a }: { q: string; a: string }) {
 
 // ── Related Tool Card ──
 const RELATED_TOOLS = [
-  { title: "Open Graph Tag Generator", slug: "open-graph-generator", icon: <Share2 className="w-5 h-5" />, color: 152 },
-  { title: "Twitter Card Generator", slug: "twitter-card-generator", icon: <Tag className="w-5 h-5" />, color: 210 },
-  { title: "Schema Markup Generator", slug: "schema-markup-generator", icon: <FileCode className="w-5 h-5" />, color: 340 },
-  { title: "Robots.txt Generator", slug: "robots-txt-generator", icon: <Settings className="w-5 h-5" />, color: 25 },
-  { title: "SERP Preview Tool", slug: "google-serp-preview", icon: <Eye className="w-5 h-5" />, color: 265 },
-  { title: "Canonical Tag Generator", slug: "canonical-tag-generator", icon: <Globe className="w-5 h-5" />, color: 45 },
+  { title: "Twitter Character Counter", path: "/social-media/twitter-character-counter", icon: <Share2 className="w-5 h-5" />, color: 210 },
+  { title: "JSON Formatter", path: "/developer/online-json-formatter", icon: <FileCode className="w-5 h-5" />, color: 152 },
+  { title: "Base64 Encoder/Decoder", path: "/productivity/base64-encoder-decoder", icon: <Code className="w-5 h-5" />, color: 340 },
+  { title: "Word Counter", path: "/productivity/online-word-counter", icon: <Eye className="w-5 h-5" />, color: 25 },
+  { title: "Lorem Ipsum Generator", path: "/developer/online-lorem-ipsum-generator", icon: <Tag className="w-5 h-5" />, color: 265 },
+  { title: "CSS Gradient Generator", path: "/css-design/css-gradient-generator", icon: <Globe className="w-5 h-5" />, color: 45 },
 ];
 
 // ── Main Component ──
@@ -69,32 +89,47 @@ export default function MetaTagGenerator() {
   const [copied, setCopied] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
 
+  const canonicalValid = validHttpUrl(canonicalUrl);
+  const ogImageValid = validHttpUrl(ogImage);
+  const canonicalError = canonicalUrl.trim() && !canonicalValid ? "Enter a valid absolute http(s) URL — this value is omitted from the generated tags until fixed." : null;
+  const ogImageError = ogImage.trim() && !ogImageValid ? "Enter a valid absolute http(s) image URL — this value is omitted from the generated tags until fixed." : null;
+
   const generatedTags = useMemo(() => {
     const lines: string[] = [];
+    const safeRobotsIndex = robotsIndex === "noindex" ? "noindex" : "index";
+    const safeRobotsFollow = robotsFollow === "nofollow" ? "nofollow" : "follow";
+    const safeOgType = ["website", "article", "product", "profile", "video.other", "music.song"].includes(ogType) ? ogType : "website";
+    const title = ogTitle || pageTitle;
+    const description = ogDescription || metaDesc;
     lines.push('<meta charset="UTF-8">');
     lines.push('<meta name="viewport" content="width=device-width, initial-scale=1.0">');
-    if (pageTitle) lines.push(`<title>${pageTitle}</title>`);
-    if (metaDesc) lines.push(`<meta name="description" content="${metaDesc}">`);
-    if (keywords) lines.push(`<meta name="keywords" content="${keywords}">`);
-    if (author) lines.push(`<meta name="author" content="${author}">`);
-    lines.push(`<meta name="robots" content="${robotsIndex}, ${robotsFollow}">`);
-    if (canonicalUrl) lines.push(`<link rel="canonical" href="${canonicalUrl}">`);
-    if (ogTitle || pageTitle) lines.push(`<meta property="og:title" content="${ogTitle || pageTitle}">`);
-    if (ogDescription || metaDesc) lines.push(`<meta property="og:description" content="${ogDescription || metaDesc}">`);
-    if (ogImage) lines.push(`<meta property="og:image" content="${ogImage}">`);
-    lines.push(`<meta property="og:type" content="${ogType}">`);
-    if (canonicalUrl) lines.push(`<meta property="og:url" content="${canonicalUrl}">`);
+    if (pageTitle) lines.push(`<title>${escapeHtml(pageTitle)}</title>`);
+    if (metaDesc) lines.push(`<meta name="description" content="${escapeHtml(metaDesc)}">`);
+    if (keywords) lines.push(`<meta name="keywords" content="${escapeHtml(keywords)}">`);
+    if (author) lines.push(`<meta name="author" content="${escapeHtml(author)}">`);
+    lines.push(`<meta name="robots" content="${safeRobotsIndex}, ${safeRobotsFollow}">`);
+    if (canonicalValid) lines.push(`<link rel="canonical" href="${escapeHtml(canonicalValid)}">`);
+    if (title) lines.push(`<meta property="og:title" content="${escapeHtml(title)}">`);
+    if (description) lines.push(`<meta property="og:description" content="${escapeHtml(description)}">`);
+    if (ogImageValid) lines.push(`<meta property="og:image" content="${escapeHtml(ogImageValid)}">`);
+    lines.push(`<meta property="og:type" content="${safeOgType}">`);
+    if (canonicalValid) lines.push(`<meta property="og:url" content="${escapeHtml(canonicalValid)}">`);
+    // Twitter Card tags
+    lines.push(`<meta name="twitter:card" content="${ogImageValid ? "summary_large_image" : "summary"}">`);
+    if (title) lines.push(`<meta name="twitter:title" content="${escapeHtml(title)}">`);
+    if (description) lines.push(`<meta name="twitter:description" content="${escapeHtml(description)}">`);
+    if (ogImageValid) lines.push(`<meta name="twitter:image" content="${escapeHtml(ogImageValid)}">`);
     return lines.join("\n");
-  }, [pageTitle, metaDesc, keywords, author, robotsIndex, robotsFollow, canonicalUrl, ogTitle, ogDescription, ogImage, ogType]);
+  }, [pageTitle, metaDesc, keywords, author, robotsIndex, robotsFollow, canonicalValid, ogTitle, ogDescription, ogImageValid, ogType]);
 
   const copyLink = () => {
-    navigator.clipboard.writeText(window.location.href);
+    navigator.clipboard.writeText(window.location.href).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   const copyCode = () => {
-    navigator.clipboard.writeText(generatedTags);
+    navigator.clipboard.writeText(generatedTags).catch(() => {});
     setCopiedCode(true);
     setTimeout(() => setCopiedCode(false), 2000);
   };
@@ -157,7 +192,7 @@ export default function MetaTagGenerator() {
     <Layout>
       <SEO
         title="Meta Tag Generator - Free SEO Meta Tags Generator Online"
-        description="Free online meta tag generator. Create SEO-optimized HTML meta tags including title, description, keywords, Open Graph tags, and robots directives. Instant results, no signup."
+        description="Free online meta tag generator. Create SEO-optimized HTML meta tags including title, description, keywords, Open Graph and Twitter Card tags, and robots directives. Instant results, no signup."
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
@@ -302,6 +337,7 @@ export default function MetaTagGenerator() {
                     value={canonicalUrl}
                     onChange={e => setCanonicalUrl(e.target.value)}
                   />
+                  {canonicalError && <p className="text-xs text-red-500 mt-1">{canonicalError}</p>}
                 </div>
               </div>
 
@@ -342,6 +378,7 @@ export default function MetaTagGenerator() {
                     value={ogImage}
                     onChange={e => setOgImage(e.target.value)}
                   />
+                  {ogImageError && <p className="text-xs text-red-500 mt-1">{ogImageError}</p>}
                 </div>
 
                 <div>
@@ -587,8 +624,8 @@ export default function MetaTagGenerator() {
                 <div className="space-y-2">
                   {RELATED_TOOLS.map((tool) => (
                     <Link
-                      key={tool.slug}
-                      href={getToolPath(tool.slug)}
+                      key={tool.path}
+                      href={tool.path}
                       className="group flex items-center gap-3 p-3 rounded-xl hover:bg-muted transition-all"
                     >
                       <div

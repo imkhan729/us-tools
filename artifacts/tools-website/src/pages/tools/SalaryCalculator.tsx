@@ -9,7 +9,6 @@ import {
   DollarSign, Calculator, Lightbulb, Copy, Check,
   Percent, BarChart3, Landmark, Briefcase, Building2, Wallet,
 } from "lucide-react";
-import { getToolPath } from "@/data/tools";
 
 // ── Calculator Logic ──
 type PayPeriod = "hourly" | "daily" | "weekly" | "biweekly" | "monthly" | "annual";
@@ -20,11 +19,23 @@ function useSalaryCalc() {
   const [hoursPerWeek, setHoursPerWeek] = useState("40");
   const [weeksPerYear, setWeeksPerYear] = useState("52");
 
+  const error = useMemo(() => {
+    if (amount.trim() !== "" && (!Number.isFinite(Number(amount)) || Number(amount) <= 0))
+      return "Pay amount must be greater than $0.";
+    const hpw = Number(hoursPerWeek);
+    if (hoursPerWeek.trim() === "" || !Number.isFinite(hpw) || hpw <= 0 || hpw > 168)
+      return "Hours per week must be more than 0 and no more than 168.";
+    const wpy = Number(weeksPerYear);
+    if (weeksPerYear.trim() === "" || !Number.isFinite(wpy) || wpy <= 0 || wpy > 52)
+      return "Weeks per year must be more than 0 and no more than 52.";
+    return "";
+  }, [amount, hoursPerWeek, weeksPerYear]);
+
   const result = useMemo(() => {
     const val = parseFloat(amount);
-    const hpw = parseFloat(hoursPerWeek) || 40;
-    const wpy = parseFloat(weeksPerYear) || 52;
-    if (isNaN(val) || val <= 0) return null;
+    const hpw = parseFloat(hoursPerWeek);
+    const wpy = parseFloat(weeksPerYear);
+    if (error || !Number.isFinite(val) || val <= 0 || !Number.isFinite(hpw) || hpw <= 0 || !Number.isFinite(wpy) || wpy <= 0) return null;
 
     let annual: number;
     switch (period) {
@@ -32,8 +43,7 @@ function useSalaryCalc() {
         annual = val * hpw * wpy;
         break;
       case "daily":
-        annual = val * (hpw / (hpw > 0 ? hpw / 5 : 5)) * wpy;
-        // daily = val, days/week = hpw/8 roughly, but simpler: daily * 5 days * weeks
+        // Assumes a 5-day work week.
         annual = val * 5 * wpy;
         break;
       case "weekly":
@@ -68,9 +78,9 @@ function useSalaryCalc() {
       inputAmount: val,
       inputPeriod: period,
     };
-  }, [amount, period, hoursPerWeek, weeksPerYear]);
+  }, [amount, period, hoursPerWeek, weeksPerYear, error]);
 
-  return { amount, setAmount, period, setPeriod, hoursPerWeek, setHoursPerWeek, weeksPerYear, setWeeksPerYear, result };
+  return { amount, setAmount, period, setPeriod, hoursPerWeek, setHoursPerWeek, weeksPerYear, setWeeksPerYear, result, error };
 }
 
 // ── Result Insight Component ──
@@ -79,7 +89,7 @@ function ResultInsight({ result }: { result: ReturnType<typeof useSalaryCalc>["r
 
   const fmt = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 2, minimumFractionDigits: 2 });
 
-  const message = `Based on your input of $${fmt(result.inputAmount)} ${result.inputPeriod}, your annual salary is $${fmt(result.annual)}. That breaks down to $${fmt(result.hourly)}/hour, $${fmt(result.daily)}/day, $${fmt(result.weekly)}/week, or $${fmt(result.monthly)}/month — assuming ${result.hoursPerWeek} hours per week over ${result.weeksPerYear} weeks per year.`;
+  const message = `Based on your input of $${fmt(result.inputAmount)} ${result.inputPeriod}, your annual salary is $${fmt(result.annual)}. That breaks down to $${fmt(result.hourly)}/hour, $${fmt(result.daily)}/day, $${fmt(result.weekly)}/week, or $${fmt(result.monthly)}/month — assuming ${result.hoursPerWeek} hours per week over ${result.weeksPerYear} weeks per year (${(result.hoursPerWeek * result.weeksPerYear).toLocaleString("en-US")} hours/year; the standard full-time default is 40 × 52 = 2,080 hours). Daily pay assumes a 5-day work week. Amounts are gross pay before taxes and deductions.`;
 
   return (
     <motion.div
@@ -129,12 +139,12 @@ function FaqItem({ q, a }: { q: string; a: string }) {
 
 // ── Related Tools ──
 const RELATED_TOOLS = [
-  { title: "Tip Calculator", slug: "tip-calculator", icon: <DollarSign className="w-5 h-5" />, color: 25 },
-  { title: "Discount Calculator", slug: "discount-calculator", icon: <Percent className="w-5 h-5" />, color: 265 },
-  { title: "ROI Calculator", slug: "roi-calculator", icon: <TrendingUp className="w-5 h-5" />, color: 152 },
-  { title: "Compound Interest Calculator", slug: "compound-interest-calculator", icon: <Landmark className="w-5 h-5" />, color: 217 },
-  { title: "Mortgage Calculator", slug: "mortgage-calculator", icon: <Building2 className="w-5 h-5" />, color: 340 },
-  { title: "Percentage Calculator", slug: "percentage-calculator", icon: <BarChart3 className="w-5 h-5" />, color: 45 },
+  { title: "Tip Calculator", path: "/finance/tip-calculator", icon: <DollarSign className="w-5 h-5" />, color: 25 },
+  { title: "Discount Calculator", path: "/finance/discount-calculator", icon: <Percent className="w-5 h-5" />, color: 265 },
+  { title: "ROI Calculator", path: "/finance/online-roi-calculator", icon: <TrendingUp className="w-5 h-5" />, color: 152 },
+  { title: "Mortgage Payment Calculator", path: "/finance/online-mortgage-payment-calculator", icon: <Building2 className="w-5 h-5" />, color: 340 },
+  { title: "Loan Payment Calculator", path: "/finance/online-loan-emi-calculator", icon: <Landmark className="w-5 h-5" />, color: 217 },
+  { title: "Percentage Calculator", path: "/math/online-percentage-calculator", icon: <BarChart3 className="w-5 h-5" />, color: 45 },
 ];
 
 // ── Main Component ──
@@ -143,13 +153,13 @@ export default function SalaryCalculator() {
   const [copied, setCopied] = useState(false);
 
   const copyLink = () => {
-    navigator.clipboard.writeText(window.location.href);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    navigator.clipboard.writeText(window.location.href)
+      .then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); })
+      .catch(() => {});
   };
 
   const fmt = (n: number | null) => {
-    if (n === null) return "--";
+    if (n === null || !Number.isFinite(n)) return "--";
     return n.toLocaleString("en-US", { maximumFractionDigits: 2, minimumFractionDigits: 2 });
   };
 
@@ -212,6 +222,7 @@ export default function SalaryCalculator() {
                     <label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Pay Amount ($)</label>
                     <input
                       type="number"
+                      min="0"
                       placeholder="50000"
                       className="tool-calc-input w-full"
                       value={calc.amount}
@@ -237,6 +248,7 @@ export default function SalaryCalculator() {
                     <label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Hours per Week</label>
                     <input
                       type="number"
+                      min="0"
                       placeholder="40"
                       className="tool-calc-input w-full"
                       value={calc.hoursPerWeek}
@@ -247,6 +259,7 @@ export default function SalaryCalculator() {
                     <label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Weeks per Year</label>
                     <input
                       type="number"
+                      min="0"
                       placeholder="52"
                       className="tool-calc-input w-full"
                       value={calc.weeksPerYear}
@@ -295,6 +308,10 @@ export default function SalaryCalculator() {
                   </div>
                 </div>
 
+                <p className="text-xs text-muted-foreground mt-4">Assumptions: hourly/annual conversions use your hours per week × weeks per year (default full-time: 40 × 52 = 2,080 hours/year). Daily pay assumes a 5-day work week. Results are gross pay before taxes and deductions.</p>
+                {calc.error && (
+                  <div role="alert" className="mt-4 bg-red-500/10 border-2 border-red-500/30 text-red-600 dark:text-red-400 rounded-xl px-4 py-3 text-sm font-bold">{calc.error}</div>
+                )}
                 <ResultInsight result={calc.result} />
               </div>
             </section>
@@ -476,8 +493,8 @@ export default function SalaryCalculator() {
                 <div className="space-y-2">
                   {RELATED_TOOLS.map((tool) => (
                     <Link
-                      key={tool.slug}
-                      href={getToolPath(tool.slug)}
+                      key={tool.path}
+                      href={tool.path}
                       className="group flex items-center gap-3 p-3 rounded-xl hover:bg-muted transition-all"
                     >
                       <div

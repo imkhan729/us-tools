@@ -9,7 +9,6 @@ import {
   DollarSign, Calculator, Lightbulb, Copy, Check,
   Home, Landmark, Percent, BarChart3, PiggyBank, Receipt,
 } from "lucide-react";
-import { getToolPath } from "@/data/tools";
 
 // ── Calculator Logic ──
 type DownPaymentMode = "dollar" | "percent";
@@ -21,12 +20,32 @@ function useMortgageCalc() {
   const [loanTerm, setLoanTerm] = useState("");
   const [interestRate, setInterestRate] = useState("");
 
+  const error = useMemo(() => {
+    if (homePrice.trim() !== "" && (!Number.isFinite(Number(homePrice)) || Number(homePrice) <= 0))
+      return "Home price must be greater than $0.";
+    if (downPayment.trim() !== "") {
+      const dp = Number(downPayment);
+      if (!Number.isFinite(dp) || dp < 0) return "Down payment cannot be negative.";
+      if (downPaymentMode === "percent" && dp >= 100) return "Down payment must be less than 100% of the home price.";
+      if (downPaymentMode === "dollar" && homePrice.trim() !== "" && Number.isFinite(Number(homePrice)) && dp >= Number(homePrice))
+        return "Down payment must be less than the home price.";
+    }
+    if (loanTerm.trim() !== "") {
+      const years = Number(loanTerm);
+      if (!Number.isFinite(years) || years <= 0 || years * 12 < 1 || !Number.isInteger(years * 12))
+        return "Loan term must be a whole number of months (at least 1 month).";
+    }
+    if (interestRate.trim() !== "" && (!Number.isFinite(Number(interestRate)) || Number(interestRate) < 0))
+      return "Interest rate cannot be negative. Enter 0% for an interest-free loan.";
+    return "";
+  }, [homePrice, downPayment, downPaymentMode, loanTerm, interestRate]);
+
   const result = useMemo(() => {
     const price = parseFloat(homePrice);
     const dp = parseFloat(downPayment);
     const years = parseFloat(loanTerm);
     const rate = parseFloat(interestRate);
-    if (isNaN(price) || isNaN(dp) || isNaN(years) || isNaN(rate) || price <= 0 || years <= 0) return null;
+    if (error || !Number.isFinite(price) || !Number.isFinite(dp) || !Number.isFinite(years) || !Number.isFinite(rate) || price <= 0 || years <= 0 || rate < 0) return null;
 
     const downPaymentAmount = downPaymentMode === "percent" ? price * (dp / 100) : dp;
     if (downPaymentAmount < 0 || downPaymentAmount >= price) return null;
@@ -45,9 +64,9 @@ function useMortgageCalc() {
     const totalInterest = totalCost - P;
 
     return { monthlyPayment, totalInterest, totalCost, loanAmount: P, downPaymentAmount };
-  }, [homePrice, downPayment, downPaymentMode, loanTerm, interestRate]);
+  }, [homePrice, downPayment, downPaymentMode, loanTerm, interestRate, error]);
 
-  return { homePrice, setHomePrice, downPayment, setDownPayment, downPaymentMode, setDownPaymentMode, loanTerm, setLoanTerm, interestRate, setInterestRate, result };
+  return { homePrice, setHomePrice, downPayment, setDownPayment, downPaymentMode, setDownPaymentMode, loanTerm, setLoanTerm, interestRate, setInterestRate, result, error };
 }
 
 // ── Result Insight Component ──
@@ -107,12 +126,12 @@ function FaqItem({ q, a }: { q: string; a: string }) {
 
 // ── Related Tools ──
 const RELATED_TOOLS = [
-  { title: "Compound Interest Calculator", slug: "compound-interest-calculator", icon: <TrendingUp className="w-5 h-5" />, color: 152 },
-  { title: "Loan EMI Calculator", slug: "loan-emi-calculator", icon: <Landmark className="w-5 h-5" />, color: 340 },
-  { title: "Simple Interest Calculator", slug: "simple-interest-calculator", icon: <Calculator className="w-5 h-5" />, color: 217 },
-  { title: "ROI Calculator", slug: "roi-calculator", icon: <BarChart3 className="w-5 h-5" />, color: 45 },
-  { title: "Salary Calculator", slug: "salary-calculator", icon: <Receipt className="w-5 h-5" />, color: 265 },
-  { title: "Tip Calculator", slug: "tip-calculator", icon: <DollarSign className="w-5 h-5" />, color: 25 },
+  { title: "Loan Payment Calculator", path: "/finance/online-loan-emi-calculator", icon: <Landmark className="w-5 h-5" />, color: 340 },
+  { title: "Simple Interest Calculator", path: "/finance/online-simple-interest-calculator", icon: <Calculator className="w-5 h-5" />, color: 217 },
+  { title: "ROI Calculator", path: "/finance/online-roi-calculator", icon: <BarChart3 className="w-5 h-5" />, color: 45 },
+  { title: "Salary Calculator", path: "/finance/online-salary-calculator", icon: <Receipt className="w-5 h-5" />, color: 265 },
+  { title: "Tip Calculator", path: "/finance/tip-calculator", icon: <DollarSign className="w-5 h-5" />, color: 25 },
+  { title: "Percentage Calculator", path: "/math/online-percentage-calculator", icon: <Percent className="w-5 h-5" />, color: 152 },
 ];
 
 // ── Main Component ──
@@ -121,13 +140,13 @@ export default function MortgagePaymentCalculator() {
   const [copied, setCopied] = useState(false);
 
   const copyLink = () => {
-    navigator.clipboard.writeText(window.location.href);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    navigator.clipboard.writeText(window.location.href)
+      .then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); })
+      .catch(() => {});
   };
 
   const fmt = (n: number | null) => {
-    if (n === null) return "--";
+    if (n === null || !Number.isFinite(n)) return "--";
     return n.toLocaleString("en-US", { maximumFractionDigits: 2, minimumFractionDigits: 2 });
   };
 
@@ -190,6 +209,7 @@ export default function MortgagePaymentCalculator() {
                     <label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Home Price ($)</label>
                     <input
                       type="number"
+                      min="0"
                       placeholder="350000"
                       className="tool-calc-input w-full"
                       value={calc.homePrice}
@@ -203,6 +223,7 @@ export default function MortgagePaymentCalculator() {
                     <div className="relative">
                       <input
                         type="number"
+                      min="0"
                         placeholder={calc.downPaymentMode === "percent" ? "20" : "70000"}
                         className="tool-calc-input w-full pr-20"
                         value={calc.downPayment}
@@ -222,6 +243,7 @@ export default function MortgagePaymentCalculator() {
                     <label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Loan Term (years)</label>
                     <input
                       type="number"
+                      min="0"
                       placeholder="30"
                       className="tool-calc-input w-full"
                       value={calc.loanTerm}
@@ -233,6 +255,7 @@ export default function MortgagePaymentCalculator() {
                     <div className="relative">
                       <input
                         type="number"
+                      min="0"
                         placeholder="6.5"
                         className="tool-calc-input w-full"
                         value={calc.interestRate}
@@ -266,6 +289,9 @@ export default function MortgagePaymentCalculator() {
                   </div>
                 </div>
 
+                {calc.error && (
+                  <div role="alert" className="mt-4 bg-red-500/10 border-2 border-red-500/30 text-red-600 dark:text-red-400 rounded-xl px-4 py-3 text-sm font-bold">{calc.error}</div>
+                )}
                 <ResultInsight result={calc.result} />
               </div>
             </section>
@@ -430,7 +456,7 @@ export default function MortgagePaymentCalculator() {
               <div className="relative z-10">
                 <h2 className="text-2xl font-black tracking-tight mb-2">Need More Financial Calculators?</h2>
                 <p className="text-primary-foreground/80 mb-6 max-w-lg">
-                  Explore 400+ free tools including compound interest calculators, loan EMI tools, ROI calculators, and more — all free, all instant.
+                  Explore 400+ free tools including loan payment calculators, salary calculators, ROI calculators, and more — all free, all instant.
                 </p>
                 <Link
                   href="/"
@@ -452,8 +478,8 @@ export default function MortgagePaymentCalculator() {
                 <div className="space-y-2">
                   {RELATED_TOOLS.map((tool) => (
                     <Link
-                      key={tool.slug}
-                      href={getToolPath(tool.slug)}
+                      key={tool.path}
+                      href={tool.path}
                       className="group flex items-center gap-3 p-3 rounded-xl hover:bg-muted transition-all"
                     >
                       <div

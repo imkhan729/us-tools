@@ -10,15 +10,26 @@ export default function TipCalculator() {
 
   const PRESETS = [10, 15, 18, 20, 25];
 
-  const effectiveTip = customTip !== "" ? parseFloat(customTip) : tipPct;
-  const billNum = parseFloat(bill) || 0;
-  const peopleNum = Math.max(1, parseInt(people) || 1);
-  const tipAmount = (billNum * effectiveTip) / 100;
-  const total = billNum + tipAmount;
+  const billParsed = bill.trim() === "" ? 0 : Number(bill);
+  const customParsed = customTip.trim() === "" ? null : Number(customTip);
+  const peopleParsed = people.trim() === "" ? NaN : Number(people);
+  const error =
+    !Number.isFinite(billParsed) || billParsed < 0
+      ? "Enter a bill amount of $0 or more."
+      : customParsed !== null && (!Number.isFinite(customParsed) || customParsed < 0 || customParsed > 1000)
+        ? "Enter a custom tip between 0% and 1000%."
+        : !Number.isInteger(peopleParsed) || peopleParsed < 1 || peopleParsed > 1000
+          ? "Enter a whole number of people (1 or more)."
+          : "";
+  const effectiveTip = customParsed !== null && Number.isFinite(customParsed) ? customParsed : tipPct;
+  const billNum = !error && Number.isFinite(billParsed) ? billParsed : 0;
+  const peopleNum = Number.isInteger(peopleParsed) && peopleParsed >= 1 ? peopleParsed : 1;
+  const tipAmount = error ? 0 : (billNum * effectiveTip) / 100;
+  const total = error ? 0 : billNum + tipAmount;
   const perPerson = total / peopleNum;
   const tipPerPerson = tipAmount / peopleNum;
 
-  const fmt = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
+  const fmt = (n: number) => (Number.isFinite(n) ? n : 0).toLocaleString("en-US", { style: "currency", currency: "USD" });
 
   const inputCls = "w-full px-4 py-3 rounded-xl border-2 border-border bg-background text-foreground font-medium focus:outline-none focus:border-primary transition-colors text-lg";
 
@@ -31,6 +42,8 @@ export default function TipCalculator() {
           <span className="absolute left-4 top-1/2 -translate-y-1/2 text-xl font-black text-muted-foreground">$</span>
           <input
             type="number"
+            min="0"
+            step="0.01"
             placeholder="0.00"
             className={`${inputCls} pl-9`}
             value={bill}
@@ -54,6 +67,8 @@ export default function TipCalculator() {
           ))}
           <input
             type="number"
+            min="0"
+            max="1000"
             placeholder="Custom %"
             className="px-4 py-2 rounded-xl border-2 border-border bg-card text-foreground font-bold text-sm focus:outline-none focus:border-primary w-28 transition-colors"
             value={customTip}
@@ -67,23 +82,28 @@ export default function TipCalculator() {
         <label className="block text-sm font-black uppercase tracking-wider text-foreground mb-2">Split Between</label>
         <div className="flex items-center gap-3">
           <button
-            onClick={() => setPeople(p => String(Math.max(1, parseInt(p) - 1)))}
+            onClick={() => setPeople(p => String(Math.max(1, (parseInt(p) || 1) - 1)))}
             className="w-12 h-12 rounded-xl border-2 border-border bg-card text-foreground font-black text-xl hover:border-primary hover:text-primary transition-colors flex items-center justify-center"
           >−</button>
           <input
             type="number"
             min="1"
+            step="1"
             className="flex-1 text-center px-4 py-3 rounded-xl border-2 border-border bg-background text-foreground font-black text-lg focus:outline-none focus:border-primary transition-colors"
             value={people}
             onChange={e => setPeople(e.target.value)}
           />
           <button
-            onClick={() => setPeople(p => String(parseInt(p) + 1))}
+            onClick={() => setPeople(p => String((parseInt(p) || 1) + 1))}
             className="w-12 h-12 rounded-xl border-2 border-border bg-card text-foreground font-black text-xl hover:border-primary hover:text-primary transition-colors flex items-center justify-center"
           >+</button>
           <span className="text-muted-foreground font-bold text-sm">{peopleNum === 1 ? "person" : "people"}</span>
         </div>
       </div>
+
+      {error && (
+        <div role="alert" className="bg-red-500/10 border-2 border-red-500/30 text-red-600 dark:text-red-400 rounded-xl px-4 py-3 text-sm font-bold">{error}</div>
+      )}
 
       {/* Results */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -124,9 +144,9 @@ export default function TipCalculator() {
         { q: "Should I tip at fast food restaurants?", a: "Tipping at fast food restaurants is not required but is increasingly appreciated. A small tip (10–15%) at counter-service spots is a kind gesture." },
       ]}
       related={[
-        { title: "Discount Calculator", path: "/tools/discount-calculator", icon: <ReceiptText className="w-5 h-5" /> },
-        { title: "Budget Calculator", path: "/tools/budget-calculator", icon: <DollarSign className="w-5 h-5" /> },
-        { title: "Tax Calculator", path: "/tools/tax-calculator", icon: <ReceiptText className="w-5 h-5" /> },
+        { title: "Discount Calculator", path: "/finance/discount-calculator", icon: <ReceiptText className="w-5 h-5" /> },
+        { title: "Percentage Calculator", path: "/math/online-percentage-calculator", icon: <DollarSign className="w-5 h-5" /> },
+        { title: "Salary Calculator", path: "/finance/online-salary-calculator", icon: <ReceiptText className="w-5 h-5" /> },
       ]}
     />
   );

@@ -9,14 +9,19 @@ import {
   FileText, Lightbulb, Copy, Check, Code, Type,
   Braces, Hash, AlignLeft,
 } from "lucide-react";
-import { getToolPath } from "@/data/tools";
 
 const LOREM_WORDS = "lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum".split(" ");
 
+const randomWord = (avoid?: string): string => {
+  let word = LOREM_WORDS[Math.floor(Math.random() * LOREM_WORDS.length)];
+  while (word === avoid) word = LOREM_WORDS[Math.floor(Math.random() * LOREM_WORDS.length)];
+  return word;
+};
+
 function generateWords(count: number): string {
   const result: string[] = [];
-  for (let i = 0; i < count; i++) result.push(LOREM_WORDS[i % LOREM_WORDS.length]);
-  result[0] = result[0].charAt(0).toUpperCase() + result[0].slice(1);
+  for (let i = 0; i < count; i++) result.push(randomWord(result[result.length - 1]));
+  if (result.length) result[0] = result[0].charAt(0).toUpperCase() + result[0].slice(1);
   return result.join(" ") + ".";
 }
 
@@ -24,8 +29,8 @@ function generateSentences(count: number): string {
   const sentences: string[] = [];
   for (let i = 0; i < count; i++) {
     const len = 8 + Math.floor(Math.random() * 12);
-    const start = Math.floor(Math.random() * (LOREM_WORDS.length - len));
-    const words = LOREM_WORDS.slice(start, start + len);
+    const words: string[] = [];
+    for (let j = 0; j < len; j++) words.push(randomWord(words[words.length - 1]));
     words[0] = words[0].charAt(0).toUpperCase() + words[0].slice(1);
     sentences.push(words.join(" ") + ".");
   }
@@ -58,12 +63,12 @@ function FaqItem({ q, a }: { q: string; a: string }) {
 }
 
 const RELATED_TOOLS = [
-  { title: "Word Counter", slug: "word-counter", icon: <AlignLeft className="w-5 h-5" />, color: 217 },
-  { title: "JSON Formatter", slug: "json-formatter", icon: <Braces className="w-5 h-5" />, color: 152 },
-  { title: "Base64 Encoder/Decoder", slug: "base64-encoder-decoder", icon: <Code className="w-5 h-5" />, color: 340 },
-  { title: "Password Generator", slug: "password-generator", icon: <Hash className="w-5 h-5" />, color: 25 },
-  { title: "Meta Tag Generator", slug: "meta-tag-generator", icon: <FileText className="w-5 h-5" />, color: 265 },
-  { title: "CSS Gradient Generator", slug: "css-gradient-generator", icon: <Type className="w-5 h-5" />, color: 45 },
+  { title: "Word Counter", path: "/productivity/online-word-counter", icon: <AlignLeft className="w-5 h-5" />, color: 217 },
+  { title: "JSON Formatter", path: "/developer/online-json-formatter", icon: <Braces className="w-5 h-5" />, color: 152 },
+  { title: "Base64 Encoder/Decoder", path: "/productivity/base64-encoder-decoder", icon: <Code className="w-5 h-5" />, color: 340 },
+  { title: "Password Generator", path: "/security/online-password-generator", icon: <Hash className="w-5 h-5" />, color: 25 },
+  { title: "Meta Tag Generator", path: "/seo/meta-tag-generator", icon: <FileText className="w-5 h-5" />, color: 265 },
+  { title: "CSS Gradient Generator", path: "/css-design/css-gradient-generator", icon: <Type className="w-5 h-5" />, color: 45 },
 ];
 
 export default function LoremIpsumGenerator() {
@@ -72,17 +77,21 @@ export default function LoremIpsumGenerator() {
   const [output, setOutput] = useState("");
   const [copied, setCopied] = useState(false);
   const [copiedResult, setCopiedResult] = useState(false);
+  const [htmlWrap, setHtmlWrap] = useState(false);
 
   const handleGenerate = () => {
-    const n = parseInt(count) || 1;
+    const n = Math.floor(Number(count)) || 1;
     const clamped = Math.min(Math.max(n, 1), 100);
     if (type === "paragraphs") setOutput(generateParagraphs(clamped));
     else if (type === "sentences") setOutput(generateSentences(clamped));
     else setOutput(generateWords(clamped));
   };
 
-  const copyResult = () => { navigator.clipboard.writeText(output); setCopiedResult(true); setTimeout(() => setCopiedResult(false), 2000); };
-  const copyLink = () => { navigator.clipboard.writeText(window.location.href); setCopied(true); setTimeout(() => setCopied(false), 2000); };
+  const displayOutput = htmlWrap && output
+    ? output.split(/\n\n+/).map(par => `<p>${par.trim()}</p>`).join("\n")
+    : output;
+  const copyResult = () => { navigator.clipboard.writeText(displayOutput).catch(() => {}); setCopiedResult(true); setTimeout(() => setCopiedResult(false), 2000); };
+  const copyLink = () => { navigator.clipboard.writeText(window.location.href).catch(() => {}); setCopied(true); setTimeout(() => setCopied(false), 2000); };
 
   const wordCount = output ? output.split(/\s+/).filter(Boolean).length : 0;
   const charCount = output.length;
@@ -141,6 +150,10 @@ export default function LoremIpsumGenerator() {
                     <input type="number" min="1" max="100" className="tool-calc-input w-20 text-center" value={count} onChange={e => setCount(e.target.value)} />
                   </div>
                   <button onClick={handleGenerate} className="px-6 py-2 bg-primary text-primary-foreground font-bold rounded-xl hover:-translate-y-0.5 active:translate-y-0 transition-transform">Generate</button>
+                  <label className="flex items-center gap-2 text-sm font-semibold text-muted-foreground cursor-pointer">
+                    <input type="checkbox" checked={htmlWrap} onChange={e => setHtmlWrap(e.target.checked)} className="w-4 h-4 accent-primary" />
+                    {"Wrap in HTML <p> tags"}
+                  </label>
                 </div>
 
                 {output && (
@@ -155,7 +168,7 @@ export default function LoremIpsumGenerator() {
                         {copiedResult ? <><Check className="w-3 h-3" /> Copied</> : <><Copy className="w-3 h-3" /> Copy</>}
                       </button>
                     </div>
-                    <textarea readOnly rows={10} className="tool-calc-input w-full resize-y text-sm bg-muted/30 leading-relaxed" value={output} />
+                    <textarea readOnly rows={10} className="tool-calc-input w-full resize-y text-sm bg-muted/30 leading-relaxed" value={displayOutput} />
 
                     <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-4 p-4 rounded-xl bg-primary/5 border border-primary/20">
                       <div className="flex gap-2 items-start">
@@ -245,7 +258,7 @@ export default function LoremIpsumGenerator() {
                 <h3 className="text-lg font-black text-foreground tracking-tight mb-4">Related Tools</h3>
                 <div className="space-y-2">
                   {RELATED_TOOLS.map((tool) => (
-                    <Link key={tool.slug} href={getToolPath(tool.slug)} className="group flex items-center gap-3 p-3 rounded-xl hover:bg-muted transition-all">
+                    <Link key={tool.path} href={tool.path} className="group flex items-center gap-3 p-3 rounded-xl hover:bg-muted transition-all">
                       <div className="w-9 h-9 rounded-lg flex items-center justify-center text-white flex-shrink-0" style={{ background: `linear-gradient(135deg, hsl(${tool.color} 70% 55%), hsl(${tool.color} 75% 42%))` }}>{tool.icon}</div>
                       <span className="text-sm font-semibold text-muted-foreground group-hover:text-foreground transition-colors leading-snug">{tool.title}</span>
                       <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary ml-auto opacity-0 group-hover:opacity-100 transition-all" />

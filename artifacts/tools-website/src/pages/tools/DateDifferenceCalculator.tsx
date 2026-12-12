@@ -5,11 +5,10 @@ import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ChevronRight, ChevronDown, ArrowRight,
-  Zap, CheckCircle2, Smartphone, Shield, Clock, TrendingUp,
+  Zap, CheckCircle2, Smartphone, Shield, Clock,
   Calendar, Calculator, Lightbulb, Copy, Check,
   Baby, Target, Cake, PartyPopper,
 } from "lucide-react";
-import { getToolPath } from "@/data/tools";
 
 // ── Calculator Logic ──
 interface DateResult {
@@ -25,64 +24,72 @@ interface DateResult {
   endDate: Date;
 }
 
+// Business-day convention used everywhere below: count Monday-Friday days in
+// the half-open interval (start, end] — the start date is EXCLUDED and the end
+// date is INCLUDED. So Mon -> Fri of the same week = 4 business days, and a
+// same-day range = 0. Public holidays are not excluded.
+// All day math uses UTC midnights, so daylight-saving changes never add or
+// drop a day (hours/minutes are nominal: totalDays x 24 / x 60).
+interface DateParts { y: number; m: number; d: number }
+const isLeapYear = (y: number) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+const daysInMonth = (y: number, m: number) => [31, isLeapYear(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];
+function parseDateParts(value: string): DateParts | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) return null;
+  const parts = { y: Number(match[1]), m: Number(match[2]), d: Number(match[3]) };
+  if (parts.m < 1 || parts.m > 12 || parts.d < 1 || parts.d > daysInMonth(parts.y, parts.m)) return null;
+  return parts;
+}
+
 function useDateDiffCalc() {
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
 
-  const result = useMemo<DateResult | null>(() => {
-    if (!startDate || !endDate) return null;
-    const start = new Date(startDate + "T00:00:00");
-    const end = new Date(endDate + "T00:00:00");
-    if (isNaN(start.getTime()) || isNaN(end.getTime())) return null;
+  const { result, error } = useMemo<{ result: DateResult | null; error: string }>(() => {
+    if (!startDate && !endDate) return { result: null, error: "" };
+    if (!startDate || !endDate) return { result: null, error: "Pick both a start date and an end date." };
+    const start = parseDateParts(startDate);
+    const end = parseDateParts(endDate);
+    if (!start || !end) return { result: null, error: "Please enter valid calendar dates." };
 
-    const earlier = start <= end ? start : end;
-    const later = start <= end ? end : start;
+    const startMs = Date.UTC(start.y, start.m - 1, start.d);
+    const endMs = Date.UTC(end.y, end.m - 1, end.d);
+    const earlier = startMs <= endMs ? start : end;
+    const later = startMs <= endMs ? end : start;
+    const earlierMs = Math.min(startMs, endMs);
+    const laterMs = Math.max(startMs, endMs);
 
-    const diffMs = later.getTime() - earlier.getTime();
-    const totalDays = Math.round(diffMs / (1000 * 60 * 60 * 24));
+    const totalDays = Math.round((laterMs - earlierMs) / 86400000); // DST-safe
     const weeks = Math.floor(totalDays / 7);
     const remainderDays = totalDays % 7;
     const hours = totalDays * 24;
     const minutes = hours * 60;
 
-    // Calculate months and years
-    let years = later.getFullYear() - earlier.getFullYear();
-    let months = later.getMonth() - earlier.getMonth();
-    if (later.getDate() < earlier.getDate()) {
-      months -= 1;
-    }
-    if (months < 0) {
-      years -= 1;
-      months += 12;
-    }
+    let years = later.y - earlier.y;
+    let months = later.m - earlier.m;
+    if (later.d < earlier.d) months -= 1;
+    if (months < 0) { years -= 1; months += 12; }
     const totalMonths = years * 12 + months;
 
-    // Calculate business days (exclude Saturday & Sunday)
-    let businessDays = 0;
-    const current = new Date(earlier);
-    while (current < later) {
-      const day = current.getDay();
-      if (day !== 0 && day !== 6) {
-        businessDays++;
-      }
-      current.setDate(current.getDate() + 1);
+    // Business days: Mon-Fri in (earlier, later] — start excluded, end included.
+    // Whole weeks contribute 5 each; only the remainder (<7 days) is walked.
+    let businessDays = Math.floor(totalDays / 7) * 5;
+    for (let i = 1; i <= totalDays % 7; i++) {
+      const day = new Date(laterMs - (totalDays % 7 - i) * 86400000).getUTCDay();
+      if (day !== 0 && day !== 6) businessDays++;
     }
 
     return {
-      totalDays,
-      weeks,
-      remainderDays,
-      months: totalMonths,
-      years,
-      hours,
-      minutes,
-      businessDays,
-      startDate: earlier,
-      endDate: later,
+      result: {
+        totalDays, weeks, remainderDays, months: totalMonths, years, hours, minutes, businessDays,
+        startDate: new Date(earlier.y, earlier.m - 1, earlier.d),
+        endDate: new Date(later.y, later.m - 1, later.d),
+      },
+      error: "",
     };
   }, [startDate, endDate]);
 
-  return { startDate, setStartDate, endDate, setEndDate, result };
+  return { startDate, setStartDate, endDate, setEndDate, result, error };
 }
 
 // ── Result Insight Component ──
@@ -92,7 +99,7 @@ function ResultInsight({ result }: { result: DateResult | null }) {
   const fmt = (n: number) => n.toLocaleString("en-US");
   const weekendDays = result.totalDays - result.businessDays;
 
-  const message = `There are ${fmt(result.totalDays)} days between your two dates, which is ${fmt(result.weeks)} weeks and ${result.remainderDays} day${result.remainderDays !== 1 ? "s" : ""}. Of those, ${fmt(result.businessDays)} are business days and ${fmt(weekendDays)} fall on weekends. That's ${fmt(result.hours)} hours or ${fmt(result.minutes)} minutes in total.`;
+  const message = `There are ${fmt(result.totalDays)} days between your two dates, which is ${fmt(result.weeks)} weeks and ${result.remainderDays} day${result.remainderDays !== 1 ? "s" : ""}. Counting Monday-Friday days after the start date through the end date (start excluded, end included), ${fmt(result.businessDays)} are business days and ${fmt(weekendDays)} fall on weekends. That's a nominal ${fmt(result.hours)} hours or ${fmt(result.minutes)} minutes in total.`;
 
   return (
     <motion.div
@@ -142,23 +149,25 @@ function FaqItem({ q, a }: { q: string; a: string }) {
 
 // ── Related Tools ──
 const RELATED_TOOLS = [
-  { title: "Age Calculator", slug: "age-calculator", icon: <Cake className="w-5 h-5" />, color: 340 },
-  { title: "GPA Calculator", slug: "gpa-calculator", icon: <Calculator className="w-5 h-5" />, color: 217 },
-  { title: "Word Counter", slug: "word-counter", icon: <CheckCircle2 className="w-5 h-5" />, color: 152 },
-  { title: "Compound Interest Calculator", slug: "compound-interest-calculator", icon: <TrendingUp className="w-5 h-5" />, color: 25 },
-  { title: "Salary Calculator", slug: "salary-calculator", icon: <Calculator className="w-5 h-5" />, color: 265 },
-  { title: "Percentage Calculator", slug: "percentage-calculator", icon: <Calculator className="w-5 h-5" />, color: 45 },
+  { title: "Age Calculator", path: "/time-date/online-age-calculator", icon: <Cake className="w-5 h-5" />, color: 340 },
+  { title: "Ovulation Calculator", path: "/calculators/ovulation-calculator/", icon: <Calendar className="w-5 h-5" />, color: 152 },
+  { title: "GPA Calculator", path: "/education/online-gpa-calculator", icon: <Calculator className="w-5 h-5" />, color: 217 },
+  { title: "Word Counter", path: "/productivity/online-word-counter", icon: <CheckCircle2 className="w-5 h-5" />, color: 265 },
+  { title: "Salary Calculator", path: "/finance/online-salary-calculator", icon: <Calculator className="w-5 h-5" />, color: 25 },
+  { title: "Percentage Calculator", path: "/math/online-percentage-calculator", icon: <Calculator className="w-5 h-5" />, color: 45 },
 ];
 
 // ── Main Component ──
 export default function DateDifferenceCalculator() {
   const calc = useDateDiffCalc();
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState("");
 
   const copyLink = () => {
-    navigator.clipboard.writeText(window.location.href);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    setCopyError("");
+    navigator.clipboard.writeText(window.location.href)
+      .then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); })
+      .catch(() => setCopyError("Copy failed — your browser blocked clipboard access."));
   };
 
   const fmt = (n: number | null) => {
@@ -281,6 +290,13 @@ export default function DateDifferenceCalculator() {
                   </div>
                 </div>
 
+                {calc.error && (
+                  <div className="mt-4 p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-center" role="alert">
+                    <p className="font-bold text-red-500 text-sm">{calc.error}</p>
+                  </div>
+                )}
+                <p className="mt-3 text-xs text-muted-foreground">Business days count Monday-Friday after the start date through the end date (start excluded, end included); holidays are not excluded. Hours are nominal (days × 24).</p>
+
                 <ResultInsight result={calc.result} />
               </div>
             </section>
@@ -300,7 +316,7 @@ export default function DateDifferenceCalculator() {
                   <div className="w-8 h-8 rounded-lg bg-orange-500/10 text-orange-600 dark:text-orange-400 flex items-center justify-center flex-shrink-0 font-bold text-sm">2</div>
                   <div>
                     <h4 className="font-bold text-foreground mb-1">Instant Calculation</h4>
-                    <p className="text-muted-foreground text-sm leading-relaxed">The tool calculates the difference in multiple units: total days, weeks and remaining days, months, years, hours, and minutes. It also counts business days by excluding all Saturdays and Sundays.</p>
+                    <p className="text-muted-foreground text-sm leading-relaxed">The tool calculates the difference in multiple units: total days, weeks and remaining days, months, years, hours, and minutes. It also counts business days (Monday-Friday, start date excluded, end date included) by excluding Saturdays and Sundays.</p>
                   </div>
                 </div>
                 <div className="flex gap-4">
@@ -417,7 +433,7 @@ export default function DateDifferenceCalculator() {
                 />
                 <FaqItem
                   q="What are business days and how are they calculated?"
-                  a="Business days are weekdays (Monday through Friday) excluding Saturdays and Sundays. The calculator counts each weekday between your two dates. Note that public holidays are not excluded as they vary by country and region."
+                  a="Business days are weekdays (Monday through Friday). This calculator counts them after the start date through the end date — the start date is excluded and the end date is included, so Monday to Friday of the same week is 4 business days and the same day twice is 0. Public holidays are not excluded, as they vary by country and region."
                 />
                 <FaqItem
                   q="Can I calculate how many days until a future event?"
@@ -462,8 +478,8 @@ export default function DateDifferenceCalculator() {
                 <div className="space-y-2">
                   {RELATED_TOOLS.map((tool) => (
                     <Link
-                      key={tool.slug}
-                      href={getToolPath(tool.slug)}
+                      key={tool.path}
+                      href={tool.path}
                       className="group flex items-center gap-3 p-3 rounded-xl hover:bg-muted transition-all"
                     >
                       <div
@@ -491,6 +507,7 @@ export default function DateDifferenceCalculator() {
                 >
                   {copied ? <><Check className="w-4 h-4" /> Copied!</> : <><Copy className="w-4 h-4" /> Copy Link</>}
                 </button>
+                {copyError && <p className="text-sm font-medium text-red-500 mt-2">{copyError}</p>}
               </div>
 
               {/* Quick Links */}

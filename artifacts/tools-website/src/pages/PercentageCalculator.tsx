@@ -15,7 +15,7 @@ function useCalc1() {
   const [y, setY] = useState("");
   const result = useMemo(() => {
     const px = parseFloat(x), py = parseFloat(y);
-    if (isNaN(px) || isNaN(py)) return null;
+    if (!Number.isFinite(px) || !Number.isFinite(py)) return null;
     return (px / 100) * py;
   }, [x, y]);
   return { x, setX, y, setY, result };
@@ -26,7 +26,7 @@ function useCalc2() {
   const [y, setY] = useState("");
   const result = useMemo(() => {
     const px = parseFloat(x), py = parseFloat(y);
-    if (isNaN(px) || isNaN(py) || py === 0) return null;
+    if (!Number.isFinite(px) || !Number.isFinite(py) || py === 0) return null;
     return (px / py) * 100;
   }, [x, y]);
   return { x, setX, y, setY, result };
@@ -37,14 +37,28 @@ function useCalc3() {
   const [y, setY] = useState("");
   const result = useMemo(() => {
     const px = parseFloat(x), py = parseFloat(y);
-    if (isNaN(px) || isNaN(py) || px === 0) return null;
+    if (!Number.isFinite(px) || !Number.isFinite(py) || px === 0) return null;
     return ((py - px) / Math.abs(px)) * 100;
   }, [x, y]);
   return { x, setX, y, setY, result };
 }
 
+function useCalc4() {
+  const [x, setX] = useState("");
+  const [y, setY] = useState("");
+  const result = useMemo(() => {
+    const px = parseFloat(x), py = parseFloat(y);
+    if (!Number.isFinite(px) || !Number.isFinite(py)) return null;
+    const avg = (Math.abs(px) + Math.abs(py)) / 2;
+    if (avg === 0) return 0; // both values are 0 — no difference
+    const diff = (Math.abs(px - py) / avg) * 100;
+    return Number.isFinite(diff) ? diff : null;
+  }, [x, y]);
+  return { x, setX, y, setY, result };
+}
+
 // ── Result Insight Component ──
-function ResultInsight({ type, result, inputs }: { type: 1 | 2 | 3; result: number | null; inputs: { x: string; y: string } }) {
+function ResultInsight({ type, result, inputs }: { type: 1 | 2 | 3 | 4; result: number | null; inputs: { x: string; y: string } }) {
   if (result === null) return null;
 
   const fmt = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 4 });
@@ -54,6 +68,8 @@ function ResultInsight({ type, result, inputs }: { type: 1 | 2 | 3; result: numb
     message = `${inputs.x}% of ${inputs.y} is ${fmt(result)}. This means if you take ${inputs.x} out of every 100 parts of ${inputs.y}, you get ${fmt(result)}.`;
   } else if (type === 2) {
     message = `${inputs.x} is ${fmt(result)}% of ${inputs.y}. This means ${inputs.x} represents about ${fmt(result)} out of every 100 units of ${inputs.y}.`;
+  } else if (type === 4) {
+    message = `The percentage difference between ${inputs.x} and ${inputs.y} is ${fmt(result)}%. Unlike percentage change, it compares the gap to the average of the two values, so the order of the values does not matter.`;
   } else {
     const direction = result > 0 ? "increase" : result < 0 ? "decrease" : "no change";
     message = `There is a ${fmt(Math.abs(result))}% ${direction} from ${inputs.x} to ${inputs.y}. ${result > 0 ? "The value went up." : result < 0 ? "The value went down." : "The value stayed the same."}`;
@@ -107,12 +123,12 @@ function FaqItem({ q, a }: { q: string; a: string }) {
 
 // ── Related Tool Card ──
 const RELATED_TOOLS = [
-  { title: "Percentage Increase Calculator", slug: "percentage-increase-calculator", icon: <TrendingUp className="w-5 h-5" />, color: 152 },
-  { title: "Percentage Decrease Calculator", slug: "percentage-decrease-calculator", icon: <TrendingUp className="w-5 h-5 rotate-180" />, color: 340 },
-  { title: "Discount Calculator", slug: "discount-calculator", icon: <DollarSign className="w-5 h-5" />, color: 25 },
-  { title: "Ratio Calculator", slug: "ratio-calculator", icon: <Scale className="w-5 h-5" />, color: 265 },
-  { title: "Average Calculator", slug: "average-calculator", icon: <BarChart3 className="w-5 h-5" />, color: 217 },
-  { title: "Percentage Difference Calculator", slug: "percentage-difference-calculator", icon: <Percent className="w-5 h-5" />, color: 45 },
+  { title: "Discount Calculator", path: "/finance/discount-calculator", icon: <DollarSign className="w-5 h-5" />, color: 25 },
+  { title: "Tip Calculator", path: "/finance/tip-calculator", icon: <Percent className="w-5 h-5" />, color: 152 },
+  { title: "Salary Calculator", path: "/finance/online-salary-calculator", icon: <BarChart3 className="w-5 h-5" />, color: 217 },
+  { title: "ROI Calculator", path: "/finance/online-roi-calculator", icon: <TrendingUp className="w-5 h-5" />, color: 340 },
+  { title: "Loan Payment Calculator", path: "/finance/online-loan-emi-calculator", icon: <Scale className="w-5 h-5" />, color: 265 },
+  { title: "Simple Interest Calculator", path: "/finance/online-simple-interest-calculator", icon: <Calculator className="w-5 h-5" />, color: 45 },
 ];
 
 // ── Main Component ──
@@ -120,16 +136,17 @@ export default function PercentageCalculator() {
   const calc1 = useCalc1();
   const calc2 = useCalc2();
   const calc3 = useCalc3();
+  const calc4 = useCalc4();
   const [copied, setCopied] = useState(false);
 
   const copyLink = () => {
-    navigator.clipboard.writeText(window.location.href);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    navigator.clipboard.writeText(window.location.href)
+      .then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); })
+      .catch(() => {});
   };
 
   const fmt = (n: number | null) => {
-    if (n === null) return "--";
+    if (n === null || !Number.isFinite(n)) return "--";
     return n.toLocaleString("en-US", { maximumFractionDigits: 4 });
   };
 
@@ -137,7 +154,7 @@ export default function PercentageCalculator() {
     <Layout>
       <SEO
         title="Percentage Calculator - Free Online Tool | US Online Tools"
-        description="Free online percentage calculator. Calculate what percent X is of Y, find percentage change, increase and decrease. Instant results, no signup required."
+        description="Free online percentage calculator. Calculate what percent X is of Y, percentage change, increase, decrease, and percentage difference. Instant results, no signup required."
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
@@ -165,7 +182,7 @@ export default function PercentageCalculator() {
                 Percentage Calculator
               </h1>
               <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">
-                Calculate percentages instantly — find what percent X is of Y, determine percentage change, and more. Free, accurate, and no signup needed.
+                Calculate percentages instantly — find what percent X is of Y, determine percentage change and percentage difference, and more. Free, accurate, and no signup needed.
               </p>
             </section>
 
@@ -276,6 +293,38 @@ export default function PercentageCalculator() {
                 </div>
                 <ResultInsight type={3} result={calc3.result} inputs={{ x: calc3.x, y: calc3.y }} />
               </div>
+
+              {/* Calculator 4: Percentage Difference */}
+              <div className="tool-calc-card" style={{ "--calc-hue": 45 } as React.CSSProperties}>
+                <div className="flex items-center gap-3 mb-5">
+                  <div className="tool-calc-number">4</div>
+                  <h3 className="text-lg font-bold text-foreground">Percentage Difference Between X and Y</h3>
+                </div>
+                <div className="flex flex-col sm:flex-row items-center gap-3">
+                  <span className="text-sm font-semibold text-muted-foreground">Between</span>
+                  <input
+                    type="number"
+                    placeholder="80"
+                    className="tool-calc-input w-32"
+                    value={calc4.x}
+                    onChange={e => calc4.setX(e.target.value)}
+                  />
+                  <span className="text-sm font-semibold text-muted-foreground">and</span>
+                  <input
+                    type="number"
+                    placeholder="100"
+                    className="tool-calc-input w-32"
+                    value={calc4.y}
+                    onChange={e => calc4.setY(e.target.value)}
+                  />
+                  <span className="text-lg font-black text-muted-foreground">=</span>
+                  <div className="tool-calc-result flex-1 w-full text-amber-600 dark:text-amber-400">
+                    {calc4.result !== null ? `${fmt(calc4.result)}%` : "--"}
+                  </div>
+                </div>
+                <p className="text-xs text-muted-foreground mt-3">Percentage difference = |X − Y| ÷ ((|X| + |Y|) ÷ 2) × 100. Use it when neither value is the "original" — order doesn't matter.</p>
+                <ResultInsight type={4} result={calc4.result} inputs={{ x: calc4.x, y: calc4.y }} />
+              </div>
             </section>
 
             {/* ── 5. HOW IT WORKS ── */}
@@ -301,6 +350,13 @@ export default function PercentageCalculator() {
                   <div>
                     <h4 className="font-bold text-foreground mb-1">Percentage Change</h4>
                     <p className="text-muted-foreground text-sm leading-relaxed">Uses the formula: <code className="px-1.5 py-0.5 bg-muted rounded text-xs font-mono">Change = ((Y - X) / |X|) × 100</code>. For example, from 80 to 100 → ((100-80)/80) × 100 = 25% increase.</p>
+                  </div>
+                </div>
+                <div className="flex gap-4">
+                  <div className="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center flex-shrink-0 font-bold text-sm">4</div>
+                  <div>
+                    <h4 className="font-bold text-foreground mb-1">Percentage Difference</h4>
+                    <p className="text-muted-foreground text-sm leading-relaxed">Uses the formula: <code className="px-1.5 py-0.5 bg-muted rounded text-xs font-mono">Difference = |X − Y| / ((|X| + |Y|) / 2) × 100</code>. For example, between 80 and 100 → 20 / 90 × 100 = 22.22%. Use this when neither value is the starting point.</p>
                   </div>
                 </div>
               </div>
@@ -351,7 +407,7 @@ export default function PercentageCalculator() {
                   { icon: <Shield className="w-4 h-4" />, text: "No data collection or tracking" },
                   { icon: <Smartphone className="w-4 h-4" />, text: "Works perfectly on mobile" },
                   { icon: <Clock className="w-4 h-4" />, text: "No signup or downloads needed" },
-                  { icon: <Calculator className="w-4 h-4" />, text: "Three calculators in one tool" },
+                  { icon: <Calculator className="w-4 h-4" />, text: "Four calculators in one tool" },
                 ].map((item, i) => (
                   <div key={i} className="flex items-center gap-3 p-3 rounded-lg bg-muted/50">
                     <div className="text-primary">{item.icon}</div>
@@ -412,6 +468,10 @@ export default function PercentageCalculator() {
                   a="Percentage change shows how much a value increased or decreased relative to its original amount. Formula: ((New Value - Old Value) / |Old Value|) × 100. A positive result means increase, negative means decrease."
                 />
                 <FaqItem
+                  q="What is percentage difference?"
+                  a="Percentage difference compares two values against their average: |X − Y| ÷ ((|X| + |Y|) ÷ 2) × 100. Between 80 and 100 it is 22.22%. Unlike percentage change, it does not treat either value as the original, so swapping X and Y gives the same answer."
+                />
+                <FaqItem
                   q="Is this percentage calculator accurate?"
                   a="Yes, it calculates results accurate to 4 decimal places using standard mathematical formulas. Results update in real-time as you type."
                 />
@@ -458,8 +518,8 @@ export default function PercentageCalculator() {
                 <div className="space-y-2">
                   {RELATED_TOOLS.map((tool) => (
                     <Link
-                      key={tool.slug}
-                      href={`/tools/${tool.slug}`}
+                      key={tool.path}
+                      href={tool.path}
                       className="group flex items-center gap-3 p-3 rounded-xl hover:bg-muted transition-all"
                     >
                       <div

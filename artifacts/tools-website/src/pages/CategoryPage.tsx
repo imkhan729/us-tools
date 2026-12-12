@@ -3,7 +3,7 @@ import { Layout } from "@/components/Layout";
 import { SEO } from "@/components/SEO";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { TOOL_CATEGORIES, getToolPath, type Tool } from "@/data/tools";
+import { KEEP_CATEGORIES as TOOL_CATEGORIES, getToolPath, type Tool } from "@/data/tools";
 import { ChevronRight, ArrowRight,
   Calculator, DollarSign, Ruler, Clock, Heart, HardHat, Type, BookOpen, Gamepad2,
   Percent, TrendingUp, CreditCard, PiggyBank, ReceiptText, Landmark, BarChart3, Scale, Hash,
@@ -199,7 +199,6 @@ const TOOL_ICON_MAP: Record<string, React.ReactNode> = {
   "calorie-deficit-calculator": <Apple className="w-4 h-4" />,
   "cat-age-calculator": <Heart className="w-4 h-4" />,
   "dog-age-calculator": <Heart className="w-4 h-4" />,
-  "concrete-volume-calculator": <Building2 className="w-4 h-4" />,
   "cement-calculator": <Building2 className="w-4 h-4" />,
   "steel-weight-calculator": <Scale className="w-4 h-4" />,
   "room-area-calculator": <Grid3x3 className="w-4 h-4" />,
@@ -287,7 +286,6 @@ const TOOL_ICON_MAP: Record<string, React.ReactNode> = {
   "shoe-size-converter": <Footprints className="w-4 h-4" />,
   "cooking-converter": <Apple className="w-4 h-4" />,
   "era-calculator": <CalendarDays className="w-4 h-4" />,
-  "unix-timestamp-converter": <Timer className="w-4 h-4" />,
   "zodiac-sign-calculator": <Star className="w-4 h-4" />,
   "chinese-zodiac-calculator": <Star className="w-4 h-4" />,
   "age-in-days-calculator": <CalendarDays className="w-4 h-4" />,
@@ -305,12 +303,6 @@ const TOOL_ICON_MAP: Record<string, React.ReactNode> = {
   "soil-calculator": <Grid3x3 className="w-4 h-4" />,
   "solar-panel-calculator": <Sun className="w-4 h-4" />,
   "electrical-load-calculator": <Plug className="w-4 h-4" />,
-  "lorem-ipsum-generator": <AlignLeft className="w-4 h-4" />,
-  "qr-code-generator": <QrCode className="w-4 h-4" />,
-  "uuid-generator": <Hash className="w-4 h-4" />,
-  "json-formatter": <Code className="w-4 h-4" />,
-  "base64-encoder-decoder": <Binary className="w-4 h-4" />,
-  "url-encoder-decoder": <Link2 className="w-4 h-4" />,
   "color-picker": <Palette className="w-4 h-4" />,
   "emoji-picker": <Smile className="w-4 h-4" />,
   "markdown-previewer": <FileText className="w-4 h-4" />,
@@ -342,7 +334,6 @@ const TOOL_ICON_MAP: Record<string, React.ReactNode> = {
   "svg-to-png": <FileImage className="w-4 h-4" />,
   "image-background-remover": <Sparkles className="w-4 h-4" />,
   "image-collage-maker": <Layers className="w-4 h-4" />,
-  "qr-code-generator": <QrCode className="w-4 h-4" />,
   "meme-generator": <Smile className="w-4 h-4" />,
   "favicon-generator": <ImageIcon className="w-4 h-4" />,
   "image-pixel-counter": <ScanLine className="w-4 h-4" />,
@@ -364,7 +355,6 @@ const TOOL_ICON_MAP: Record<string, React.ReactNode> = {
   "jpg-to-pdf": <FileUp className="w-4 h-4" />,
   "pdf-sign": <FileSignature className="w-4 h-4" />,
   // Developer Tools
-  "json-formatter": <Braces className="w-4 h-4" />,
   "json-validator": <Braces className="w-4 h-4" />,
   "json-to-csv": <FileCode className="w-4 h-4" />,
   "csv-to-json": <FileCode className="w-4 h-4" />,
@@ -376,19 +366,12 @@ const TOOL_ICON_MAP: Record<string, React.ReactNode> = {
   "javascript-minifier": <FileCode className="w-4 h-4" />,
   "javascript-formatter": <FileCode className="w-4 h-4" />,
   "regex-tester": <Bug className="w-4 h-4" />,
-  "base64-encoder-decoder": <Binary className="w-4 h-4" />,
-  "url-encoder-decoder": <Link2 className="w-4 h-4" />,
   "html-entity-encoder": <FileCode className="w-4 h-4" />,
   "jwt-decoder": <KeyRound className="w-4 h-4" />,
-  "uuid-generator": <Hash className="w-4 h-4" />,
   "xml-formatter": <FileCode className="w-4 h-4" />,
   "sql-formatter": <TerminalSquare className="w-4 h-4" />,
-  "markdown-previewer": <FileText className="w-4 h-4" />,
   "diff-checker": <FileCode className="w-4 h-4" />,
-  "lorem-ipsum-generator": <AlignLeft className="w-4 h-4" />,
-  "slug-generator": <Link2 className="w-4 h-4" />,
   "cron-expression-generator": <Timer className="w-4 h-4" />,
-  "unix-timestamp-converter": <Clock className="w-4 h-4" />,
   "color-code-converter": <Palette className="w-4 h-4" />,
   "hash-generator": <Hash className="w-4 h-4" />,
   "html-to-markdown": <FileCode className="w-4 h-4" />,
@@ -409,7 +392,6 @@ const TOOL_ICON_MAP: Record<string, React.ReactNode> = {
   "css-filter-generator": <Paintbrush className="w-4 h-4" />,
   "color-palette-generator": <Palette className="w-4 h-4" />,
   "color-contrast-checker": <Eye className="w-4 h-4" />,
-  "color-picker": <Pipette className="w-4 h-4" />,
   "hex-to-rgb-converter": <Hexagon className="w-4 h-4" />,
   "rgb-to-hex-converter": <Hexagon className="w-4 h-4" />,
   "tailwind-color-generator": <Palette className="w-4 h-4" />,
@@ -432,7 +414,6 @@ const TOOL_ICON_MAP: Record<string, React.ReactNode> = {
   "heading-tag-checker": <FileCode className="w-4 h-4" />,
   "favicon-checker": <ImageIcon className="w-4 h-4" />,
   // Security & Encryption
-  "password-strength-checker": <ShieldAlert className="w-4 h-4" />,
   "md5-hash-generator": <Fingerprint className="w-4 h-4" />,
   "sha256-hash-generator": <Fingerprint className="w-4 h-4" />,
   "sha1-hash-generator": <Fingerprint className="w-4 h-4" />,
@@ -449,10 +430,8 @@ const TOOL_ICON_MAP: Record<string, React.ReactNode> = {
   // Social Media Tools
   "twitter-character-counter": <MessageCircle className="w-4 h-4" />,
   "instagram-caption-counter": <MessageCircle className="w-4 h-4" />,
-  "hashtag-generator": <Hash className="w-4 h-4" />,
   "social-media-image-resizer": <ImageIcon className="w-4 h-4" />,
   "youtube-thumbnail-checker": <Film className="w-4 h-4" />,
-  "emoji-picker": <Smile className="w-4 h-4" />,
   "text-to-emoji": <Smile className="w-4 h-4" />,
   "linkedin-post-formatter": <FileText className="w-4 h-4" />,
   "bio-generator": <AtSign className="w-4 h-4" />,
@@ -467,12 +446,7 @@ const CARD_HUES = [
   355, 195, 310, 60, 230, 15, 165, 275, 85,
 ];
 
-const CARD_BADGES = [
-  "FREE", "\u26A1 POPULAR", "\u2713 VERIFIED", "FREE",
-  "\uD83D\uDD25 HOT", "NEW", "PRO", "\u2605 4.9", "\uD83D\uDEE1 SECURE",
-  "\u2728 TOP", "FAST", "\u2764 LOVED", "EASY", "\u26A1 QUICK",
-  "TRUSTED", "\u2B50 5.0", "BEST", "SMART",
-];
+const CARD_BADGES = ["FREE"];
 
 function splitToolTitle(title: string): [string, string] {
   const subtitleWords = ["Calculator", "Converter", "Generator", "Checker", "Planner", "Counter", "Timer", "Tool", "Tracker", "Analyzer", "Estimator", "Remover", "Roller"];

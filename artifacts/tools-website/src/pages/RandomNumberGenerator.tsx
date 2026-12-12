@@ -14,34 +14,55 @@ export default function RandomNumberGenerator() {
 
   const generate = useCallback(() => {
     setError("");
-    const lo = parseInt(min);
-    const hi = parseInt(max);
-    const n = Math.max(1, Math.min(parseInt(count) || 1, 1000));
+    const lo = Number(min);
+    const hi = Number(max);
+    const n = Number(count);
 
-    if (isNaN(lo) || isNaN(hi)) { setError("Please enter valid min and max values."); return; }
-    if (lo >= hi) { setError("Min must be less than Max."); return; }
-    if (unique && n > hi - lo + 1) { setError(`Cannot generate ${n} unique numbers in range [${lo}, ${hi}].`); return; }
+    if (min.trim() === "" || max.trim() === "" || !Number.isSafeInteger(lo) || !Number.isSafeInteger(hi)) {
+      setError("Please enter valid whole-number min and max values."); return;
+    }
+    if (lo > hi) { setError("Min must be less than or equal to Max."); return; }
+    if (!Number.isInteger(n) || n < 1 || n > 10000) {
+      setError("How many must be a whole number between 1 and 10,000."); return;
+    }
+    const rangeSize = hi - lo + 1;
+    if (!Number.isFinite(rangeSize) || rangeSize > Number.MAX_SAFE_INTEGER) {
+      setError("That range is too large. Narrow the min/max range."); return;
+    }
+    if (unique && n > rangeSize) {
+      setError(`Cannot generate ${n.toLocaleString()} unique numbers in range [${lo}, ${hi}] — only ${rangeSize.toLocaleString()} available.`); return;
+    }
 
     const pool: number[] = [];
     if (unique) {
-      const range = Array.from({ length: hi - lo + 1 }, (_, i) => lo + i);
-      for (let i = range.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [range[i], range[j]] = [range[j], range[i]];
+      if (rangeSize <= 100000) {
+        // Partial Fisher-Yates: only n swaps, array bounded by the cap above.
+        const range = Array.from({ length: rangeSize }, (_, i) => lo + i);
+        for (let i = 0; i < n; i++) {
+          const j = i + Math.floor(Math.random() * (rangeSize - i));
+          [range[i], range[j]] = [range[j], range[i]];
+          pool.push(range[i]);
+        }
+      } else {
+        // Large range: rejection-sample into a Set (n <= 10,000, no huge array).
+        const seen = new Set<number>();
+        while (seen.size < n) {
+          seen.add(lo + Math.floor(Math.random() * rangeSize));
+        }
+        pool.push(...seen);
       }
-      pool.push(...range.slice(0, n));
     } else {
       for (let i = 0; i < n; i++) {
-        pool.push(Math.floor(Math.random() * (hi - lo + 1)) + lo);
+        pool.push(lo + Math.floor(Math.random() * rangeSize));
       }
     }
     setResults(pool);
   }, [min, max, count, unique]);
 
   const copyAll = () => {
-    navigator.clipboard.writeText(results.join(", "));
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    navigator.clipboard.writeText(results.join(", "))
+      .then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); })
+      .catch(() => setError("Copy failed — your browser blocked clipboard access."));
   };
 
   const inputCls = "w-full px-4 py-3 rounded-xl border-2 border-border bg-background text-foreground font-bold text-lg focus:outline-none focus:border-primary transition-colors";
@@ -62,7 +83,7 @@ export default function RandomNumberGenerator() {
       <div className="grid grid-cols-2 gap-4 items-end">
         <div>
           <label className="block text-sm font-black uppercase tracking-wider text-foreground mb-2">How many numbers?</label>
-          <input type="number" min="1" max="1000" className={inputCls} value={count} onChange={e => setCount(e.target.value)} />
+          <input type="number" min="1" max="10000" step="1" className={inputCls} value={count} onChange={e => setCount(e.target.value)} />
         </div>
         <label className="flex items-center gap-3 cursor-pointer p-3 rounded-xl border-2 border-border hover:border-primary transition-colors h-[52px]">
           <div
@@ -84,7 +105,7 @@ export default function RandomNumberGenerator() {
         className="w-full py-4 bg-primary text-primary-foreground font-black uppercase tracking-wider rounded-xl border-2 border-foreground hard-shadow hover:-translate-y-0.5 active:translate-y-0.5 transition-all flex items-center justify-center gap-2 text-lg"
       >
         <Dices className="w-5 h-5" />
-        Generate {parseInt(count) > 1 ? `${count} Numbers` : "Number"}
+        Generate {Number(count) > 1 ? `${count} Numbers` : "Number"}
       </button>
 
       <AnimatePresence>
@@ -123,7 +144,7 @@ export default function RandomNumberGenerator() {
                     key={i}
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: i * 0.02 }}
+                    transition={{ delay: Math.min(i, 50) * 0.02 }}
                     className="px-3 py-1 bg-primary/10 text-primary border border-primary/20 rounded-lg font-mono font-bold text-sm"
                   >
                     {n}
@@ -147,7 +168,7 @@ export default function RandomNumberGenerator() {
           <p>Generate random numbers in three simple steps:</p>
           <ol>
             <li><strong>Set your range</strong> — enter the minimum and maximum values (e.g., 1 to 100).</li>
-            <li><strong>Choose how many</strong> — generate 1 number or up to 1,000 at once.</li>
+            <li><strong>Choose how many</strong> — generate 1 number or up to 10,000 at once.</li>
             <li><strong>Toggle unique mode</strong> — enable "No duplicates" to ensure all results are distinct.</li>
             <li><strong>Click Generate</strong> — results appear instantly and can be copied to clipboard.</li>
           </ol>
@@ -155,14 +176,14 @@ export default function RandomNumberGenerator() {
       }
       faq={[
         { q: "Is this truly random?", a: "This tool uses JavaScript's Math.random(), which is a pseudo-random number generator (PRNG). It's suitable for games, decisions, and sampling, but not for cryptographic use." },
-        { q: "What is the maximum number I can generate?", a: "You can generate up to 1,000 numbers at once. The range can be any integer value your browser can handle." },
+        { q: "What is the maximum number I can generate?", a: "You can generate up to 10,000 numbers at once. Min can equal max (that always returns that one number), and unique mode is limited to the size of the range." },
         { q: "What does 'No duplicates' mean?", a: "With 'No duplicates' enabled, each generated number appears only once in the results — like drawing from a hat without replacement." },
         { q: "Can I generate negative numbers?", a: "Yes! Simply set a negative minimum value (e.g., Min: -50, Max: 50) to include negative numbers in your range." },
       ]}
       related={[
-        { title: "Dice Roller", path: "/tools/dnd-dice-roller", icon: <Dices className="w-5 h-5" /> },
-        { title: "Password Generator", path: "/tools/password-generator", icon: <Hash className="w-5 h-5" /> },
-        { title: "UUID Generator", path: "/tools/uuid-generator", icon: <Hash className="w-5 h-5" /> },
+        { title: "Password Generator", path: "/security/online-password-generator", icon: <Hash className="w-5 h-5" /> },
+        { title: "Percentage Calculator", path: "/math/online-percentage-calculator", icon: <Dices className="w-5 h-5" /> },
+        { title: "Word Counter", path: "/productivity/online-word-counter", icon: <Hash className="w-5 h-5" /> },
       ]}
     />
   );

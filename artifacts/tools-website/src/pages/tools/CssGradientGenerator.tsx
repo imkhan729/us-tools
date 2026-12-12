@@ -9,7 +9,16 @@ import {
   Palette, Lightbulb, Copy, Check, Code,
   Pipette, Eye, Paintbrush, Layers,
 } from "lucide-react";
-import { getToolPath } from "@/data/tools";
+
+
+// Only validated hex colors may reach the CSS output, so typed input can
+// never inject arbitrary CSS. Returns normalized #rrggbb or null.
+function sanitizeHexColor(value: string): string | null {
+  const m = value.trim().match(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/);
+  if (!m) return null;
+  const hex = m[1].toLowerCase();
+  return hex.length === 3 ? `#${hex[0]}${hex[0]}${hex[1]}${hex[1]}${hex[2]}${hex[2]}` : `#${hex}`;
+}
 
 function FaqItem({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false);
@@ -42,12 +51,13 @@ const PRESETS = [
 ];
 
 const RELATED_TOOLS = [
-  { title: "Color Converter", slug: "color-converter", icon: <Pipette className="w-5 h-5" />, color: 340 },
-  { title: "Meta Tag Generator", slug: "meta-tag-generator", icon: <Code className="w-5 h-5" />, color: 217 },
-  { title: "Password Generator", slug: "password-generator", icon: <Layers className="w-5 h-5" />, color: 152 },
-  { title: "JSON Formatter", slug: "json-formatter", icon: <Code className="w-5 h-5" />, color: 25 },
-  { title: "Lorem Ipsum Generator", slug: "lorem-ipsum-generator", icon: <Paintbrush className="w-5 h-5" />, color: 265 },
-  { title: "Base64 Encoder/Decoder", slug: "base64-encoder-decoder", icon: <Eye className="w-5 h-5" />, color: 45 },
+  { title: "Color Converter", path: "/conversion/color-converter", icon: <Pipette className="w-5 h-5" />, color: 340 },
+  { title: "HEX to RGB Converter", path: "/css-design/hex-to-rgb-converter", icon: <Palette className="w-5 h-5" />, color: 280 },
+  { title: "Meta Tag Generator", path: "/seo/meta-tag-generator", icon: <Code className="w-5 h-5" />, color: 217 },
+  { title: "Password Generator", path: "/security/online-password-generator", icon: <Layers className="w-5 h-5" />, color: 152 },
+  { title: "JSON Formatter", path: "/developer/online-json-formatter", icon: <Code className="w-5 h-5" />, color: 25 },
+  { title: "Lorem Ipsum Generator", path: "/developer/online-lorem-ipsum-generator", icon: <Paintbrush className="w-5 h-5" />, color: 265 },
+  { title: "Base64 Encoder/Decoder", path: "/productivity/base64-encoder-decoder", icon: <Eye className="w-5 h-5" />, color: 45 },
 ];
 
 type GradientType = "linear" | "radial" | "conic";
@@ -60,16 +70,23 @@ export default function CssGradientGenerator() {
   const [copied, setCopied] = useState(false);
   const [copiedCss, setCopiedCss] = useState(false);
 
+  const safeColor1 = sanitizeHexColor(color1);
+  const safeColor2 = sanitizeHexColor(color2);
+  const colorsValid = safeColor1 !== null && safeColor2 !== null;
+  const safeAngle = Number.isFinite(angle) ? Math.min(360, Math.max(0, Math.round(angle))) : 135;
+
   const gradientCSS = useMemo(() => {
-    if (gradientType === "linear") return `linear-gradient(${angle}deg, ${color1}, ${color2})`;
-    if (gradientType === "radial") return `radial-gradient(circle, ${color1}, ${color2})`;
-    return `conic-gradient(from ${angle}deg, ${color1}, ${color2})`;
-  }, [color1, color2, angle, gradientType]);
+    const c1 = safeColor1 ?? "#667eea";
+    const c2 = safeColor2 ?? "#764ba2";
+    if (gradientType === "linear") return `linear-gradient(${safeAngle}deg, ${c1}, ${c2})`;
+    if (gradientType === "radial") return `radial-gradient(circle, ${c1}, ${c2})`;
+    return `conic-gradient(from ${safeAngle}deg, ${c1}, ${c2})`;
+  }, [safeColor1, safeColor2, safeAngle, gradientType]);
 
   const fullCSS = `background: ${gradientCSS};`;
 
-  const copyCss = () => { navigator.clipboard.writeText(fullCSS); setCopiedCss(true); setTimeout(() => setCopiedCss(false), 2000); };
-  const copyLink = () => { navigator.clipboard.writeText(window.location.href); setCopied(true); setTimeout(() => setCopied(false), 2000); };
+  const copyCss = () => { navigator.clipboard.writeText(fullCSS).catch(() => {}); setCopiedCss(true); setTimeout(() => setCopiedCss(false), 2000); };
+  const copyLink = () => { navigator.clipboard.writeText(window.location.href).catch(() => {}); setCopied(true); setTimeout(() => setCopied(false), 2000); };
 
   return (
     <Layout>
@@ -122,14 +139,14 @@ export default function CssGradientGenerator() {
                   <div>
                     <label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Color 1</label>
                     <div className="flex items-center gap-2">
-                      <input type="color" value={color1} onChange={e => setColor1(e.target.value)} className="w-10 h-10 rounded-lg cursor-pointer border-0" />
+                      <input type="color" value={safeColor1 ?? "#667eea"} onChange={e => setColor1(e.target.value)} className="w-10 h-10 rounded-lg cursor-pointer border-0" />
                       <input type="text" value={color1} onChange={e => setColor1(e.target.value)} className="tool-calc-input w-full font-mono text-sm" />
                     </div>
                   </div>
                   <div>
                     <label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Color 2</label>
                     <div className="flex items-center gap-2">
-                      <input type="color" value={color2} onChange={e => setColor2(e.target.value)} className="w-10 h-10 rounded-lg cursor-pointer border-0" />
+                      <input type="color" value={safeColor2 ?? "#764ba2"} onChange={e => setColor2(e.target.value)} className="w-10 h-10 rounded-lg cursor-pointer border-0" />
                       <input type="text" value={color2} onChange={e => setColor2(e.target.value)} className="tool-calc-input w-full font-mono text-sm" />
                     </div>
                   </div>
@@ -138,6 +155,10 @@ export default function CssGradientGenerator() {
                     <input type="range" min="0" max="360" value={angle} onChange={e => setAngle(parseInt(e.target.value))} className="w-full mt-2" />
                   </div>
                 </div>
+
+                {!colorsValid && (
+                  <p className="text-xs text-red-500 mb-4">Enter valid hex colors (e.g. #667eea or #abc). Invalid values are not included in the CSS output.</p>
+                )}
 
                 {/* Type selector */}
                 <div className="flex items-center gap-2 mb-5">
@@ -168,7 +189,7 @@ export default function CssGradientGenerator() {
                   <div className="flex gap-2 items-start">
                     <Lightbulb className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
                     <p className="text-sm text-foreground/80 leading-relaxed">
-                      Your {gradientType} gradient uses colors {color1} and {color2}{gradientType === "linear" ? ` at ${angle}°` : ""}. Copy the CSS code above and paste it into your stylesheet.
+                      Your {gradientType} gradient uses colors {safeColor1 ?? "#667eea"} and {safeColor2 ?? "#764ba2"}{gradientType === "linear" ? ` at ${safeAngle}°` : ""}. Copy the CSS code above and paste it into your stylesheet.
                     </p>
                   </div>
                 </motion.div>
@@ -271,7 +292,7 @@ export default function CssGradientGenerator() {
                 <h3 className="text-lg font-black text-foreground tracking-tight mb-4">Related Tools</h3>
                 <div className="space-y-2">
                   {RELATED_TOOLS.map((tool) => (
-                    <Link key={tool.slug} href={getToolPath(tool.slug)} className="group flex items-center gap-3 p-3 rounded-xl hover:bg-muted transition-all">
+                    <Link key={tool.path} href={tool.path} className="group flex items-center gap-3 p-3 rounded-xl hover:bg-muted transition-all">
                       <div className="w-9 h-9 rounded-lg flex items-center justify-center text-white flex-shrink-0" style={{ background: `linear-gradient(135deg, hsl(${tool.color} 70% 55%), hsl(${tool.color} 75% 42%))` }}>{tool.icon}</div>
                       <span className="text-sm font-semibold text-muted-foreground group-hover:text-foreground transition-colors leading-snug">{tool.title}</span>
                       <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary ml-auto opacity-0 group-hover:opacity-100 transition-all" />

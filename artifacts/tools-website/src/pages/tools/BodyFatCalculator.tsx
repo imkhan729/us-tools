@@ -7,9 +7,8 @@ import {
   ChevronRight, ChevronDown, ArrowRight,
   Zap, CheckCircle2, Smartphone, Shield, Clock, Heart,
   Lightbulb, Copy, Check, Activity, Calculator, Scale,
-  Ruler, Users, Apple,
+  Ruler, Users,
 } from "lucide-react";
-import { getToolPath } from "@/data/tools";
 
 // ── Calculator Logic ──
 type Gender = "male" | "female";
@@ -59,17 +58,23 @@ function useBodyFatCalc() {
   const [hip, setHip] = useState("");
   const [weight, setWeight] = useState("");
 
-  const result = useMemo<BodyFatResult | null>(() => {
+  const { result, error } = useMemo<{ result: BodyFatResult | null; error: string }>(() => {
+    const fields: Array<[string, string]> = [["Height", height], ["Neck", neck], ["Waist", waist], ["Weight", weight]];
+    if (gender === "female") fields.push(["Hip", hip]);
+    const anyInput = fields.some(([, v]) => v !== "");
+    if (!anyInput) return { result: null, error: "" };
+    for (const [label, value] of fields) {
+      if (value === "") return { result: null, error: `Enter your ${label.toLowerCase()} measurement to calculate body fat.` };
+      const n = parseFloat(value);
+      if (!Number.isFinite(n) || n <= 0) return { result: null, error: `${label} must be greater than zero.` };
+    }
     let h = parseFloat(height);
     let n = parseFloat(neck);
     let w = parseFloat(waist);
     let hp = parseFloat(hip);
     const wt = parseFloat(weight);
 
-    if (isNaN(h) || isNaN(n) || isNaN(w) || isNaN(wt) || h <= 0 || n <= 0 || w <= 0 || wt <= 0) return null;
-    if (gender === "female" && (isNaN(hp) || hp <= 0)) return null;
-
-    // Convert metric (cm/kg) to imperial (inches/lbs) for the formula
+    // Convert metric (cm) to imperial (inches) — the Navy formula is in inches.
     if (units === "metric") {
       h = h / 2.54;
       n = n / 2.54;
@@ -79,32 +84,46 @@ function useBodyFatCalc() {
 
     let bf: number;
     if (gender === "male") {
-      if (w - n <= 0) return null;
+      if (w - n <= 0) return { result: null, error: "Waist must be larger than neck for the Navy formula — please re-check those measurements." };
       bf = 86.010 * Math.log10(w - n) - 70.041 * Math.log10(h) + 36.76;
     } else {
-      if (w + hp - n <= 0) return null;
+      if (w + hp - n <= 0) return { result: null, error: "Waist + hip must be larger than neck for the Navy formula — please re-check those measurements." };
       bf = 163.205 * Math.log10(w + hp - n) - 97.684 * Math.log10(h) - 78.387;
     }
 
-    if (bf < 0 || bf > 80) return null;
+    if (!Number.isFinite(bf) || bf < 2 || bf > 70)
+      return { result: null, error: "Those measurements give an implausible body fat percentage — please re-check height, neck, and waist (measure at the navel, tape snug but not tight)." };
 
-    const weightLbs = units === "metric" ? wt * 2.20462 : wt;
+    const weightLbs = units === "metric" ? wt / 0.45359237 : wt;
     const fatMassLbs = (bf / 100) * weightLbs;
     const leanMassLbs = weightLbs - fatMassLbs;
-
-    const fatMass = units === "metric" ? fatMassLbs / 2.20462 : fatMassLbs;
-    const leanMass = units === "metric" ? leanMassLbs / 2.20462 : leanMassLbs;
+    const fatMass = units === "metric" ? fatMassLbs * 0.45359237 : fatMassLbs;
+    const leanMass = units === "metric" ? leanMassLbs * 0.45359237 : leanMassLbs;
 
     return {
-      bodyFatPercent: bf,
-      fatMass,
-      leanMass,
-      category: getCategory(bf, gender),
-      gender,
+      result: { bodyFatPercent: bf, fatMass, leanMass, category: getCategory(bf, gender), gender },
+      error: "",
     };
   }, [gender, units, height, neck, waist, hip, weight]);
 
-  return { gender, setGender, units, setUnits, height, setHeight, neck, setNeck, waist, setWaist, hip, setHip, weight, setWeight, result };
+  // Switching units CONVERTS every entered measurement (in/lb <-> cm/kg).
+  const switchUnits = (next: UnitSystem) => {
+    if (next === units) return;
+    const round1 = (v: number) => String(Math.round(v * 10) / 10);
+    const convertLength = (value: string, setter: (v: string) => void) => {
+      const v = parseFloat(value);
+      if (Number.isFinite(v) && v > 0) setter(round1(next === "metric" ? v * 2.54 : v / 2.54));
+    };
+    convertLength(height, setHeight);
+    convertLength(neck, setNeck);
+    convertLength(waist, setWaist);
+    convertLength(hip, setHip);
+    const wt = parseFloat(weight);
+    if (Number.isFinite(wt) && wt > 0) setWeight(round1(next === "metric" ? wt * 0.45359237 : wt / 0.45359237));
+    setUnits(next);
+  };
+
+  return { gender, setGender, units, setUnits: switchUnits, error, height, setHeight, neck, setNeck, waist, setWaist, hip, setHip, weight, setWeight, result };
 }
 
 // ── Result Insight Component ──
@@ -164,23 +183,25 @@ function FaqItem({ q, a }: { q: string; a: string }) {
 
 // ── Related Tools ──
 const RELATED_TOOLS = [
-  { title: "BMI Calculator", slug: "bmi-calculator", icon: <Scale className="w-5 h-5" />, color: 340 },
-  { title: "BMR Calculator", slug: "bmr-calculator", icon: <Activity className="w-5 h-5" />, color: 25 },
-  { title: "Calorie Calculator", slug: "calorie-calculator", icon: <Apple className="w-5 h-5" />, color: 120 },
-  { title: "GPA Calculator", slug: "gpa-calculator", icon: <Calculator className="w-5 h-5" />, color: 217 },
-  { title: "Age Calculator", slug: "age-calculator", icon: <Clock className="w-5 h-5" />, color: 265 },
-  { title: "Percentage Calculator", slug: "percentage-calculator", icon: <Calculator className="w-5 h-5" />, color: 45 },
+  { title: "BMI Calculator", path: "/health/online-bmi-calculator", icon: <Scale className="w-5 h-5" />, color: 340 },
+  { title: "BMR Calculator", path: "/health/online-bmr-calculator", icon: <Activity className="w-5 h-5" />, color: 25 },
+  { title: "Ovulation Calculator", path: "/calculators/ovulation-calculator/", icon: <Heart className="w-5 h-5" />, color: 120 },
+  { title: "GPA Calculator", path: "/education/online-gpa-calculator", icon: <Calculator className="w-5 h-5" />, color: 217 },
+  { title: "Age Calculator", path: "/time-date/online-age-calculator", icon: <Clock className="w-5 h-5" />, color: 265 },
+  { title: "Percentage Calculator", path: "/math/online-percentage-calculator", icon: <Calculator className="w-5 h-5" />, color: 45 },
 ];
 
 // ── Main Component ──
 export default function BodyFatCalculator() {
   const calc = useBodyFatCalc();
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState("");
 
   const copyLink = () => {
-    navigator.clipboard.writeText(window.location.href);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    setCopyError("");
+    navigator.clipboard.writeText(window.location.href)
+      .then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); })
+      .catch(() => setCopyError("Copy failed — your browser blocked clipboard access."));
   };
 
   const fmt = (n: number | null) => {
@@ -204,7 +225,7 @@ export default function BodyFatCalculator() {
         <nav className="flex items-center text-sm font-bold uppercase tracking-wider mb-8">
           <Link href="/" className="text-muted-foreground hover:text-foreground transition-colors">Home</Link>
           <ChevronRight className="w-4 h-4 mx-2 text-primary" strokeWidth={3} />
-          <Link href="/category/health-fitness" className="text-muted-foreground hover:text-foreground transition-colors">Health & Fitness</Link>
+          <Link href="/category/health" className="text-muted-foreground hover:text-foreground transition-colors">Health & Fitness</Link>
           <ChevronRight className="w-4 h-4 mx-2 text-primary" strokeWidth={3} />
           <span className="text-foreground">Body Fat Calculator</span>
         </nav>
@@ -367,6 +388,12 @@ export default function BodyFatCalculator() {
                     </div>
                   </div>
                 </div>
+
+                {calc.error && (
+                  <div className="mt-4 p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-center" role="alert">
+                    <p className="font-bold text-red-500 text-sm">{calc.error}</p>
+                  </div>
+                )}
 
                 <ResultInsight result={calc.result} />
               </div>
@@ -549,8 +576,8 @@ export default function BodyFatCalculator() {
                 <div className="space-y-2">
                   {RELATED_TOOLS.map((tool) => (
                     <Link
-                      key={tool.slug}
-                      href={getToolPath(tool.slug)}
+                      key={tool.path}
+                      href={tool.path}
                       className="group flex items-center gap-3 p-3 rounded-xl hover:bg-muted transition-all"
                     >
                       <div
@@ -578,6 +605,7 @@ export default function BodyFatCalculator() {
                 >
                   {copied ? <><Check className="w-4 h-4" /> Copied!</> : <><Copy className="w-4 h-4" /> Copy Link</>}
                 </button>
+                {copyError && <p className="text-sm font-medium text-red-500 mt-2">{copyError}</p>}
               </div>
 
               {/* Quick Links */}

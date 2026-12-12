@@ -9,7 +9,6 @@ import {
   Lightbulb, Copy, Check, Palette, Hash, Pipette,
   Eye, RefreshCw, Code2, Lock, Globe, Type,
 } from "lucide-react";
-import { getToolPath } from "@/data/tools";
 
 // ── Converter Logic ──
 type Mode = "hex-to-rgb" | "rgb-to-hex";
@@ -27,7 +26,8 @@ interface HslColor {
 }
 
 function hexToRgb(hex: string): RgbColor | null {
-  let cleaned = hex.replace(/^#/, "").trim();
+  // Accept pasted values with surrounding whitespace and/or a leading #.
+  let cleaned = hex.trim().replace(/^#/, "").trim();
   if (/^[0-9A-Fa-f]{3}$/.test(cleaned)) {
     cleaned = cleaned[0] + cleaned[0] + cleaned[1] + cleaned[1] + cleaned[2] + cleaned[2];
   }
@@ -65,7 +65,7 @@ function rgbToHsl(r: number, g: number, b: number): HslColor {
   }
 
   return {
-    h: Math.round(h * 360),
+    h: Math.round(h * 360) % 360,
     s: Math.round(s * 100),
     l: Math.round(l * 100),
   };
@@ -86,11 +86,16 @@ function useColorConverter() {
       const hex = rgbToHex(rgb.r, rgb.g, rgb.b);
       return { rgb, hsl, hex };
     } else {
-      const r = parseInt(rInput);
-      const g = parseInt(gInput);
-      const b = parseInt(bInput);
-      if (isNaN(r) || isNaN(g) || isNaN(b)) return null;
-      if (r < 0 || r > 255 || g < 0 || g > 255 || b < 0 || b > 255) return null;
+      const parseChannel = (v: string): number | null => {
+        const t = v.trim();
+        if (!/^\d{1,3}$/.test(t)) return null;
+        const n = Number(t);
+        return n >= 0 && n <= 255 ? n : null;
+      };
+      const r = parseChannel(rInput);
+      const g = parseChannel(gInput);
+      const b = parseChannel(bInput);
+      if (r === null || g === null || b === null) return null;
       const hsl = rgbToHsl(r, g, b);
       const hex = rgbToHex(r, g, b);
       return { rgb: { r, g, b }, hsl, hex };
@@ -159,12 +164,12 @@ function FaqItem({ q, a }: { q: string; a: string }) {
 
 // ── Related Tools ──
 const RELATED_TOOLS = [
-  { title: "Color Converter", slug: "color-converter", icon: <Palette className="w-5 h-5" />, color: 280 },
-  { title: "CSS Gradient Generator", slug: "css-gradient-generator", icon: <Pipette className="w-5 h-5" />, color: 320 },
-  { title: "Password Generator", slug: "password-generator", icon: <Lock className="w-5 h-5" />, color: 217 },
-  { title: "Base64 Encoder Decoder", slug: "base64-encoder-decoder", icon: <Code2 className="w-5 h-5" />, color: 152 },
-  { title: "Lorem Ipsum Generator", slug: "lorem-ipsum-generator", icon: <Type className="w-5 h-5" />, color: 25 },
-  { title: "Meta Tag Generator", slug: "meta-tag-generator", icon: <Globe className="w-5 h-5" />, color: 45 },
+  { title: "Color Converter", path: "/conversion/color-converter", icon: <Palette className="w-5 h-5" />, color: 280 },
+  { title: "CSS Gradient Generator", path: "/css-design/css-gradient-generator", icon: <Pipette className="w-5 h-5" />, color: 320 },
+  { title: "Password Generator", path: "/security/online-password-generator", icon: <Lock className="w-5 h-5" />, color: 217 },
+  { title: "Base64 Encoder/Decoder", path: "/productivity/base64-encoder-decoder", icon: <Code2 className="w-5 h-5" />, color: 152 },
+  { title: "Lorem Ipsum Generator", path: "/developer/online-lorem-ipsum-generator", icon: <Type className="w-5 h-5" />, color: 25 },
+  { title: "Meta Tag Generator", path: "/seo/meta-tag-generator", icon: <Globe className="w-5 h-5" />, color: 45 },
 ];
 
 // ── Main Component ──
@@ -174,13 +179,13 @@ export default function HexToRgbConverter() {
   const [copiedFormat, setCopiedFormat] = useState<string | null>(null);
 
   const copyLink = () => {
-    navigator.clipboard.writeText(window.location.href);
+    navigator.clipboard.writeText(window.location.href).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   const copyValue = (value: string, format: string) => {
-    navigator.clipboard.writeText(value);
+    navigator.clipboard.writeText(value).catch(() => {});
     setCopiedFormat(format);
     setTimeout(() => setCopiedFormat(null), 2000);
   };
@@ -279,13 +284,15 @@ export default function HexToRgbConverter() {
                       <input
                         type="text"
                         placeholder="FF5733"
-                        maxLength={7}
                         className="tool-calc-input w-full pl-8 font-mono uppercase"
                         value={conv.hexInput}
-                        onChange={e => conv.setHexInput(e.target.value.replace(/^#/, ""))}
+                        onChange={e => conv.setHexInput(e.target.value.trim().replace(/^#/, "").trim())}
                       />
                     </div>
                     <p className="text-xs text-muted-foreground mt-1.5">Supports 3-digit (#F00) and 6-digit (#FF0000) hex codes</p>
+                    {conv.hexInput.trim() && !conv.result && (
+                      <p className="text-xs text-red-500 mt-1">Enter a valid 3- or 6-digit hex code (0-9, A-F).</p>
+                    )}
                   </div>
                 ) : (
                   <div className="grid grid-cols-3 gap-3 mb-5">
@@ -596,8 +603,8 @@ export default function HexToRgbConverter() {
                 <div className="space-y-2">
                   {RELATED_TOOLS.map((tool) => (
                     <Link
-                      key={tool.slug}
-                      href={getToolPath(tool.slug)}
+                      key={tool.path}
+                      href={tool.path}
                       className="group flex items-center gap-3 p-3 rounded-xl hover:bg-muted transition-all"
                     >
                       <div

@@ -7,9 +7,8 @@ import {
   ChevronRight, ChevronDown, ArrowRight,
   Zap, CheckCircle2, Smartphone, Shield, Clock, TrendingUp,
   Ruler, Calculator, Lightbulb, Copy, Check,
-  Thermometer, Palette, Heart, Construction, CalendarDays, ArrowLeftRight,
+  Thermometer, Heart, Construction, CalendarDays, ArrowLeftRight,
 } from "lucide-react";
-import { getToolPath } from "@/data/tools";
 
 // ── Conversion Logic ──
 type LengthUnit =
@@ -35,7 +34,8 @@ const UNITS: { value: LengthUnit; label: string; abbr: string }[] = [
   { value: "nautical-mile", label: "Nautical Mile", abbr: "nmi" },
 ];
 
-// Conversion factors: how many meters per 1 unit
+// Conversion factors: how many meters per 1 unit — exact by definition
+// (1 in = 0.0254 m, 1 ft = 0.3048 m, 1 yd = 0.9144 m, 1 mi = 1609.344 m, 1 nmi = 1852 m).
 const TO_METERS: Record<LengthUnit, number> = {
   millimeter: 0.001,
   centimeter: 0.01,
@@ -53,17 +53,20 @@ function useLengthConverter() {
   const [fromUnit, setFromUnit] = useState<LengthUnit>("foot");
   const [toUnit, setToUnit] = useState<LengthUnit>("meter");
 
-  const result = useMemo(() => {
+  const { result, error } = useMemo(() => {
+    if (inputValue.trim() === "") return { result: null, error: "" };
     const val = parseFloat(inputValue);
-    if (isNaN(val)) return null;
+    if (!Number.isFinite(val)) return { result: null, error: "Enter a valid number to convert." };
+    if (val < 0) return { result: null, error: "Length cannot be negative — enter zero or a positive value." };
+    // Zero is a valid length and converts to zero in every unit.
     const meters = val * TO_METERS[fromUnit];
     const converted = meters / TO_METERS[toUnit];
     const fromAbbr = UNITS.find(u => u.value === fromUnit)!.abbr;
     const toAbbr = UNITS.find(u => u.value === toUnit)!.abbr;
-    return { input: val, converted, fromAbbr, toAbbr, fromUnit, toUnit };
+    return { result: { input: val, converted, fromAbbr, toAbbr, fromUnit, toUnit }, error: "" };
   }, [inputValue, fromUnit, toUnit]);
 
-  return { inputValue, setInputValue, fromUnit, setFromUnit, toUnit, setToUnit, result };
+  return { inputValue, setInputValue, fromUnit, setFromUnit, toUnit, setToUnit, result, error };
 }
 
 // ── Result Insight Component ──
@@ -71,11 +74,13 @@ function ResultInsight({ result }: { result: { input: number; converted: number;
   if (!result) return null;
 
   const fmtNum = (n: number) => {
+    if (n === 0) return "0";
     if (Math.abs(n) >= 1) return n.toLocaleString("en-US", { maximumFractionDigits: 6 });
     return n.toPrecision(6);
   };
 
-  const ratio = result.converted / result.input;
+  // Unit ratio from the exact factors — never converted/input, so 0 stays valid (no NaN).
+  const ratio = TO_METERS[result.fromUnit] / TO_METERS[result.toUnit];
   const ratioStr = ratio >= 1
     ? `1 ${result.fromAbbr} equals ${fmtNum(ratio)} ${result.toAbbr}`
     : `${fmtNum(1 / ratio)} ${result.fromAbbr} equals 1 ${result.toAbbr}`;
@@ -130,12 +135,12 @@ function FaqItem({ q, a }: { q: string; a: string }) {
 
 // ── Related Tools ──
 const RELATED_TOOLS = [
-  { title: "Temperature Converter", slug: "temperature-converter", icon: <Thermometer className="w-5 h-5" />, color: 15 },
-  { title: "Color Converter", slug: "color-converter", icon: <Palette className="w-5 h-5" />, color: 290 },
-  { title: "Hex to RGB Converter", slug: "hex-to-rgb", icon: <Palette className="w-5 h-5" />, color: 200 },
-  { title: "BMI Calculator", slug: "bmi-calculator", icon: <Heart className="w-5 h-5" />, color: 340 },
-  { title: "Concrete Calculator", slug: "concrete-calculator", icon: <Construction className="w-5 h-5" />, color: 35 },
-  { title: "Date Difference Calculator", slug: "date-difference-calculator", icon: <CalendarDays className="w-5 h-5" />, color: 152 },
+  { title: "Temperature Converter", path: "/conversion/online-temperature-converter", icon: <Thermometer className="w-5 h-5" />, color: 15 },
+  { title: "BMI Calculator", path: "/health/online-bmi-calculator", icon: <Heart className="w-5 h-5" />, color: 340 },
+  { title: "Concrete Calculator", path: "/construction/concrete-calculator", icon: <Construction className="w-5 h-5" />, color: 35 },
+  { title: "Date Difference Calculator", path: "/time-date/date-difference-calculator", icon: <CalendarDays className="w-5 h-5" />, color: 152 },
+  { title: "Percentage Calculator", path: "/math/online-percentage-calculator", icon: <Calculator className="w-5 h-5" />, color: 290 },
+  { title: "Age Calculator", path: "/time-date/online-age-calculator", icon: <Clock className="w-5 h-5" />, color: 200 },
 ];
 
 // ── Quick Conversion Pairs ──
@@ -154,15 +159,18 @@ const QUICK_PAIRS: { from: LengthUnit; to: LengthUnit; label: string }[] = [
 export default function LengthConverter() {
   const conv = useLengthConverter();
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState("");
 
   const copyLink = () => {
-    navigator.clipboard.writeText(window.location.href);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    setCopyError("");
+    navigator.clipboard.writeText(window.location.href)
+      .then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); })
+      .catch(() => setCopyError("Copy failed — your browser blocked clipboard access."));
   };
 
   const fmtResult = (n: number | null) => {
     if (n === null) return "--";
+    if (n === 0) return "0";
     if (Math.abs(n) >= 1) return n.toLocaleString("en-US", { maximumFractionDigits: 6 });
     return n.toPrecision(6);
   };
@@ -234,6 +242,7 @@ export default function LengthConverter() {
                     <label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Value</label>
                     <input
                       type="number"
+                      min="0"
                       placeholder="100"
                       className="tool-calc-input w-full"
                       value={conv.inputValue}
@@ -313,6 +322,12 @@ export default function LengthConverter() {
                   </div>
                 </div>
 
+                {conv.error && (
+                  <div className="mt-4 p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-center" role="alert">
+                    <p className="font-bold text-red-500 text-sm">{conv.error}</p>
+                  </div>
+                )}
+
                 <ResultInsight result={conv.result} />
               </div>
             </section>
@@ -325,7 +340,7 @@ export default function LengthConverter() {
                   <div className="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center flex-shrink-0 font-bold text-sm">1</div>
                   <div>
                     <h4 className="font-bold text-foreground mb-1">Enter Your Value</h4>
-                    <p className="text-muted-foreground text-sm leading-relaxed">Type any numeric length value in the input field. The converter accepts whole numbers, decimals, and negative values for directional measurements.</p>
+                    <p className="text-muted-foreground text-sm leading-relaxed">Type any numeric length value in the input field. The converter accepts whole numbers and decimals, including zero; negative lengths are rejected.</p>
                   </div>
                 </div>
                 <div className="flex gap-4">
@@ -494,8 +509,8 @@ export default function LengthConverter() {
                 <div className="space-y-2">
                   {RELATED_TOOLS.map((tool) => (
                     <Link
-                      key={tool.slug}
-                      href={getToolPath(tool.slug)}
+                      key={tool.path}
+                      href={tool.path}
                       className="group flex items-center gap-3 p-3 rounded-xl hover:bg-muted transition-all"
                     >
                       <div
@@ -523,6 +538,7 @@ export default function LengthConverter() {
                 >
                   {copied ? <><Check className="w-4 h-4" /> Copied!</> : <><Copy className="w-4 h-4" /> Copy Link</>}
                 </button>
+                {copyError && <p className="text-sm font-medium text-red-500 mt-2">{copyError}</p>}
               </div>
 
               {/* Quick Links */}

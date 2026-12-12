@@ -9,24 +9,33 @@ import {
   DollarSign, Calculator, Lightbulb, Copy, Check,
   PiggyBank, BarChart3, Percent, Landmark,
 } from "lucide-react";
-import { getToolPath } from "@/data/tools";
 
 function useSimpleInterestCalc() {
   const [principal, setPrincipal] = useState("");
   const [rate, setRate] = useState("");
   const [time, setTime] = useState("");
 
+  const error = useMemo(() => {
+    if (principal.trim() !== "" && (!Number.isFinite(Number(principal)) || Number(principal) <= 0))
+      return "Principal must be greater than $0.";
+    if (rate.trim() !== "" && (!Number.isFinite(Number(rate)) || Number(rate) < 0))
+      return "Interest rate cannot be negative. Enter 0% for no interest.";
+    if (time.trim() !== "" && (!Number.isFinite(Number(time)) || Number(time) <= 0))
+      return "Time must be greater than 0 years.";
+    return "";
+  }, [principal, rate, time]);
+
   const result = useMemo(() => {
     const P = parseFloat(principal);
     const R = parseFloat(rate);
     const T = parseFloat(time);
-    if (isNaN(P) || isNaN(R) || isNaN(T) || P <= 0 || T <= 0) return null;
+    if (error || !Number.isFinite(P) || !Number.isFinite(R) || !Number.isFinite(T) || P <= 0 || R < 0 || T <= 0) return null;
     const interest = (P * R * T) / 100;
     const total = P + interest;
     return { interest, total, principal: P, rate: R, time: T };
-  }, [principal, rate, time]);
+  }, [principal, rate, time, error]);
 
-  return { principal, setPrincipal, rate, setRate, time, setTime, result };
+  return { principal, setPrincipal, rate, setRate, time, setTime, result, error };
 }
 
 function ResultInsight({ result }: { result: { interest: number; total: number; principal: number; rate: number; time: number } | null }) {
@@ -66,19 +75,19 @@ function FaqItem({ q, a }: { q: string; a: string }) {
 }
 
 const RELATED_TOOLS = [
-  { title: "Compound Interest Calculator", slug: "compound-interest-calculator", icon: <TrendingUp className="w-5 h-5" />, color: 152 },
-  { title: "Loan EMI Calculator", slug: "loan-emi-calculator", icon: <Landmark className="w-5 h-5" />, color: 340 },
-  { title: "Percentage Calculator", slug: "percentage-calculator", icon: <Percent className="w-5 h-5" />, color: 217 },
-  { title: "Discount Calculator", slug: "discount-calculator", icon: <DollarSign className="w-5 h-5" />, color: 25 },
-  { title: "Tip Calculator", slug: "tip-calculator", icon: <PiggyBank className="w-5 h-5" />, color: 265 },
-  { title: "ROI Calculator", slug: "roi-calculator", icon: <BarChart3 className="w-5 h-5" />, color: 45 },
+  { title: "Loan Payment Calculator", path: "/finance/online-loan-emi-calculator", icon: <Landmark className="w-5 h-5" />, color: 340 },
+  { title: "Mortgage Payment Calculator", path: "/finance/online-mortgage-payment-calculator", icon: <TrendingUp className="w-5 h-5" />, color: 152 },
+  { title: "Percentage Calculator", path: "/math/online-percentage-calculator", icon: <Percent className="w-5 h-5" />, color: 217 },
+  { title: "Discount Calculator", path: "/finance/discount-calculator", icon: <DollarSign className="w-5 h-5" />, color: 25 },
+  { title: "Tip Calculator", path: "/finance/tip-calculator", icon: <PiggyBank className="w-5 h-5" />, color: 265 },
+  { title: "ROI Calculator", path: "/finance/online-roi-calculator", icon: <BarChart3 className="w-5 h-5" />, color: 45 },
 ];
 
 export default function SimpleInterestCalculator() {
   const calc = useSimpleInterestCalc();
   const [copied, setCopied] = useState(false);
-  const copyLink = () => { navigator.clipboard.writeText(window.location.href); setCopied(true); setTimeout(() => setCopied(false), 2000); };
-  const fmt = (n: number | null) => n === null ? "--" : n.toLocaleString("en-US", { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+  const copyLink = () => { navigator.clipboard.writeText(window.location.href).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); }).catch(() => {}); };
+  const fmt = (n: number | null) => n === null || !Number.isFinite(n) ? "--" : n.toLocaleString("en-US", { maximumFractionDigits: 2, minimumFractionDigits: 2 });
 
   return (
     <Layout>
@@ -127,18 +136,18 @@ export default function SimpleInterestCalculator() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
                   <div>
                     <label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Principal Amount ($)</label>
-                    <input type="number" placeholder="10000" className="tool-calc-input w-full" value={calc.principal} onChange={e => calc.setPrincipal(e.target.value)} />
+                    <input type="number" min="0" placeholder="10000" className="tool-calc-input w-full" value={calc.principal} onChange={e => calc.setPrincipal(e.target.value)} />
                   </div>
                   <div>
                     <label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Annual Rate (%)</label>
                     <div className="relative">
-                      <input type="number" placeholder="5" className="tool-calc-input w-full" value={calc.rate} onChange={e => calc.setRate(e.target.value)} />
+                      <input type="number" min="0" placeholder="5" className="tool-calc-input w-full" value={calc.rate} onChange={e => calc.setRate(e.target.value)} />
                       <Percent className="w-3.5 h-3.5 text-muted-foreground absolute right-3 top-1/2 -translate-y-1/2" />
                     </div>
                   </div>
                   <div>
                     <label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Time (years)</label>
-                    <input type="number" placeholder="3" className="tool-calc-input w-full" value={calc.time} onChange={e => calc.setTime(e.target.value)} />
+                    <input type="number" min="0" placeholder="3" className="tool-calc-input w-full" value={calc.time} onChange={e => calc.setTime(e.target.value)} />
                   </div>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -152,9 +161,12 @@ export default function SimpleInterestCalculator() {
                   </div>
                   <div className="tool-calc-result text-center">
                     <div className="text-xs font-semibold text-muted-foreground mb-1 uppercase tracking-wider">Principal</div>
-                    <div className="text-lg font-black text-purple-600 dark:text-purple-400">${calc.principal ? fmt(parseFloat(calc.principal)) : "--"}</div>
+                    <div className="text-lg font-black text-purple-600 dark:text-purple-400">${calc.principal && Number.isFinite(Number(calc.principal)) && Number(calc.principal) > 0 ? fmt(Number(calc.principal)) : "--"}</div>
                   </div>
                 </div>
+                {calc.error && (
+                  <div role="alert" className="mt-4 bg-red-500/10 border-2 border-red-500/30 text-red-600 dark:text-red-400 rounded-xl px-4 py-3 text-sm font-bold">{calc.error}</div>
+                )}
                 <ResultInsight result={calc.result} />
               </div>
             </section>
@@ -281,7 +293,7 @@ export default function SimpleInterestCalculator() {
               <div className="absolute top-0 right-0 w-48 h-48 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2" />
               <div className="relative z-10">
                 <h2 className="text-2xl font-black tracking-tight mb-2">Explore More Financial Calculators</h2>
-                <p className="text-primary-foreground/80 mb-6 max-w-lg">Try our compound interest calculator, loan EMI calculator, ROI calculator, and 400+ more free tools.</p>
+                <p className="text-primary-foreground/80 mb-6 max-w-lg">Try our loan payment calculator, mortgage calculator, ROI calculator, and 400+ more free tools.</p>
                 <Link href="/" className="inline-flex items-center gap-2 px-6 py-3 bg-white text-primary font-bold rounded-xl hover:-translate-y-0.5 transition-transform">
                   Explore All Tools <ArrowRight className="w-4 h-4" />
                 </Link>
@@ -295,7 +307,7 @@ export default function SimpleInterestCalculator() {
                 <h3 className="text-lg font-black text-foreground tracking-tight mb-4">Related Tools</h3>
                 <div className="space-y-2">
                   {RELATED_TOOLS.map((tool) => (
-                    <Link key={tool.slug} href={getToolPath(tool.slug)} className="group flex items-center gap-3 p-3 rounded-xl hover:bg-muted transition-all">
+                    <Link key={tool.path} href={tool.path} className="group flex items-center gap-3 p-3 rounded-xl hover:bg-muted transition-all">
                       <div className="w-9 h-9 rounded-lg flex items-center justify-center text-white flex-shrink-0" style={{ background: `linear-gradient(135deg, hsl(${tool.color} 70% 55%), hsl(${tool.color} 75% 42%))` }}>{tool.icon}</div>
                       <span className="text-sm font-semibold text-muted-foreground group-hover:text-foreground transition-colors leading-snug">{tool.title}</span>
                       <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary ml-auto opacity-0 group-hover:opacity-100 transition-all" />

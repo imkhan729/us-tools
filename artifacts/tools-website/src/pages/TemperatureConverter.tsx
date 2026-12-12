@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { ToolPageLayout } from "@/components/ToolPageLayout";
-import { Thermometer, Ruler } from "lucide-react";
+import { Thermometer, Ruler, Copy, Check, Calculator } from "lucide-react";
 
 type Unit = "C" | "F" | "K" | "R";
 const UNITS: { key: Unit; label: string; full: string }[] = [
-  { key: "C", label: "°C", full: "Celsius" },
   { key: "F", label: "°F", full: "Fahrenheit" },
+  { key: "C", label: "°C", full: "Celsius" },
   { key: "K", label: "K",  full: "Kelvin" },
   { key: "R", label: "°R", full: "Rankine" },
 ];
@@ -24,6 +24,9 @@ function fromC(c: number, to: Unit): number {
   return (c + 273.15) * 9 / 5;
 }
 
+// Lowest physically possible value in each scale (absolute zero).
+const ABSOLUTE_ZERO: Record<Unit, number> = { C: -273.15, F: -459.67, K: 0, R: 0 };
+
 const REFERENCES = [
   { label: "Absolute zero", C: -273.15 },
   { label: "Water freezes", C: 0 },
@@ -34,10 +37,22 @@ const REFERENCES = [
 
 export default function TemperatureConverter() {
   const [value, setValue] = useState("");
-  const [from, setFrom] = useState<Unit>("C");
+  const [from, setFrom] = useState<Unit>("F"); // US default: Fahrenheit
+  const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState("");
 
   const inputVal = parseFloat(value);
-  const celsius = isNaN(inputVal) ? null : toC(inputVal, from);
+  const belowAbsoluteZero = value !== "" && Number.isFinite(inputVal) && inputVal < ABSOLUTE_ZERO[from] - 1e-9;
+  const celsius = !Number.isFinite(inputVal) || belowAbsoluteZero ? null : toC(inputVal, from);
+
+  // Switching the input unit CONVERTS the entered value into the new scale.
+  const switchFrom = (next: Unit) => {
+    if (next !== from && celsius !== null) {
+      const convertedValue = fromC(celsius, next);
+      setValue(String(Math.round(convertedValue * 10000) / 10000));
+    }
+    setFrom(next);
+  };
 
   const converted = (to: Unit) => celsius !== null ? fromC(celsius, to) : null;
 
@@ -57,7 +72,7 @@ export default function TemperatureConverter() {
           {UNITS.map(u => (
             <button
               key={u.key}
-              onClick={() => setFrom(u.key)}
+              onClick={() => switchFrom(u.key)}
               className={`py-3 rounded-xl border-2 font-black text-sm transition-all ${from === u.key ? "bg-primary text-primary-foreground border-primary shadow-[2px_2px_0px_0px_hsl(var(--foreground))]" : "bg-card text-foreground border-border hover:border-primary"}`}
             >
               <span className="text-lg">{u.label}</span>
@@ -75,7 +90,7 @@ export default function TemperatureConverter() {
         </label>
         <input
           type="number"
-          placeholder="e.g. 100"
+          placeholder={from === "F" ? "e.g. 72" : "e.g. 100"}
           className={inputCls}
           value={value}
           onChange={e => setValue(e.target.value)}
@@ -97,6 +112,30 @@ export default function TemperatureConverter() {
           );
         })}
       </div>
+
+      {belowAbsoluteZero && (
+        <div className="bg-red-500/10 rounded-xl p-5 text-center border-2 border-red-500/30" role="alert">
+          <p className="font-bold text-red-500">That is below absolute zero — the lowest possible temperature is {ABSOLUTE_ZERO[from]}{UNITS.find(u => u.key === from)?.label}.</p>
+        </div>
+      )}
+
+      {celsius !== null && (
+        <div>
+          <button
+            onClick={() => {
+              setCopyError("");
+              const lines = UNITS.map(u => `${fmt(converted(u.key))} ${u.label}`).join(" = ");
+              navigator.clipboard.writeText(lines)
+                .then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); })
+                .catch(() => setCopyError("Copy failed — your browser blocked clipboard access."));
+            }}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-bold hover:opacity-90 transition-opacity"
+          >
+            {copied ? <><Check className="w-4 h-4" /> Copied!</> : <><Copy className="w-4 h-4" /> Copy Result</>}
+          </button>
+          {copyError && <p className="text-sm font-medium text-red-500 mt-2">{copyError}</p>}
+        </div>
+      )}
 
       {/* Reference table */}
       <div className="rounded-xl border-2 border-border overflow-hidden">
@@ -127,7 +166,7 @@ export default function TemperatureConverter() {
         <>
           <p>Converting temperatures is quick and easy:</p>
           <ol>
-            <li><strong>Select your input unit</strong> — choose Celsius, Fahrenheit, Kelvin, or Rankine.</li>
+            <li><strong>Select your input unit</strong> — Fahrenheit is the default; switching units converts your entered value automatically.</li>
             <li><strong>Type your temperature</strong> — the other three units update instantly.</li>
             <li><strong>Use the reference table</strong> — see common temperatures like boiling point and body temperature as a quick guide.</li>
           </ol>
@@ -140,9 +179,9 @@ export default function TemperatureConverter() {
         { q: "What is Rankine?", a: "Rankine is an absolute temperature scale like Kelvin but based on Fahrenheit degrees. It's used primarily in some engineering fields in the United States." },
       ]}
       related={[
-        { title: "Length Converter", path: "/tools/length-converter", icon: <Ruler className="w-5 h-5" /> },
-        { title: "Weight Converter", path: "/tools/weight-converter", icon: <Thermometer className="w-5 h-5" /> },
-        { title: "Speed Converter", path: "/tools/speed-converter", icon: <Ruler className="w-5 h-5" /> },
+        { title: "Length Converter", path: "/conversion/online-length-converter", icon: <Ruler className="w-5 h-5" /> },
+        { title: "Concrete Calculator", path: "/construction/concrete-calculator", icon: <Calculator className="w-5 h-5" /> },
+        { title: "BMI Calculator", path: "/health/online-bmi-calculator", icon: <Thermometer className="w-5 h-5" /> },
       ]}
     />
   );

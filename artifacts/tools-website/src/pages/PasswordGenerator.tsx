@@ -13,22 +13,46 @@ export default function PasswordGenerator() {
   const [copied, setCopied] = useState(false);
 
   const generatePassword = () => {
-    let charset = "";
-    if (uppercase) charset += "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-    if (lowercase) charset += "abcdefghijklmnopqrstuvwxyz";
-    if (numbers) charset += "0123456789";
-    if (symbols) charset += "!@#$%^&*()_+~`|}{[]:;?><,./-=";
+    const classes: string[] = [];
+    if (uppercase) classes.push("ABCDEFGHIJKLMNOPQRSTUVWXYZ");
+    if (lowercase) classes.push("abcdefghijklmnopqrstuvwxyz");
+    if (numbers) classes.push("0123456789");
+    if (symbols) classes.push("!@#$%^&*()_+~`|}{[]:;?><,./-=");
 
-    if (charset === "") {
+    if (classes.length === 0) {
       setPassword("Please select at least one character type");
       return;
     }
 
-    let newPassword = "";
-    for (let i = 0; i < length; i++) {
-      newPassword += charset.charAt(Math.floor(Math.random() * charset.length));
+    // Length bounds: slider is 6-64; clamp defensively and never go
+    // below the number of selected classes (each must appear at least once).
+    const targetLength = Math.min(64, Math.max(classes.length, Math.floor(length) || 16));
+    const charset = classes.join("");
+
+    // Cryptographically secure index in [0, max) via rejection sampling,
+    // so there is no modulo bias.
+    const secureIndex = (max: number): number => {
+      const limit = Math.floor(0x100000000 / max) * max;
+      const buf = new Uint32Array(1);
+      let value: number;
+      do {
+        crypto.getRandomValues(buf);
+        value = buf[0];
+      } while (value >= limit);
+      return value % max;
+    };
+    const pick = (chars: string) => chars.charAt(secureIndex(chars.length));
+
+    // Guarantee at least one character from each selected class.
+    const chars: string[] = classes.map(pick);
+    while (chars.length < targetLength) chars.push(pick(charset));
+    // Fisher-Yates shuffle with the same secure source, so the guaranteed
+    // characters are not in predictable positions.
+    for (let i = chars.length - 1; i > 0; i--) {
+      const j = secureIndex(i + 1);
+      [chars[i], chars[j]] = [chars[j], chars[i]];
     }
-    setPassword(newPassword);
+    setPassword(chars.join(""));
     setCopied(false);
   };
 
@@ -38,9 +62,12 @@ export default function PasswordGenerator() {
 
   const copyToClipboard = () => {
     if (password && !password.includes("Please select")) {
-      navigator.clipboard.writeText(password);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      navigator.clipboard.writeText(password)
+        .then(() => {
+          setCopied(true);
+          setTimeout(() => setCopied(false), 2000);
+        })
+        .catch(() => {});
     }
   };
 
@@ -123,7 +150,7 @@ export default function PasswordGenerator() {
             type="range" 
             min="6" max="64" 
             value={length}
-            onChange={(e) => setLength(parseInt(e.target.value))}
+            onChange={(e) => setLength(Math.min(64, Math.max(6, parseInt(e.target.value, 10) || 6)))}
             className="w-full h-2 bg-black/40 rounded-lg appearance-none cursor-pointer accent-primary"
             style={{
               background: `linear-gradient(to right, hsl(var(--primary)) ${(length - 6) / (64 - 6) * 100}%, rgba(0,0,0,0.4) ${(length - 6) / (64 - 6) * 100}%)`
@@ -219,7 +246,8 @@ export default function PasswordGenerator() {
         { q: "Do you save my generated passwords?", a: "No. This tool runs 100% on your device (client-side). Passwords are never sent over the internet." },
       ]}
       related={[
-        { title: "Word Counter", path: "/tools/word-counter", icon: <Type className="w-5 h-5" /> },
+        { title: "Password Strength Checker", path: "/security/password-strength-checker", icon: <Shield className="w-5 h-5" /> },
+        { title: "Word Counter", path: "/productivity/online-word-counter", icon: <Type className="w-5 h-5" /> },
       ]}
     />
   );

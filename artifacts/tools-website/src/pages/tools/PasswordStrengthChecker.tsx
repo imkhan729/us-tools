@@ -9,7 +9,6 @@ import {
   Lock, Lightbulb, Copy, Check, Eye, EyeOff,
   Key, ShieldCheck, AlertTriangle, Hash,
 } from "lucide-react";
-import { getToolPath } from "@/data/tools";
 
 function FaqItem({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false);
@@ -32,64 +31,96 @@ function FaqItem({ q, a }: { q: string; a: string }) {
 
 type Strength = "very-weak" | "weak" | "fair" | "strong" | "very-strong";
 
-function analyzePassword(pw: string): { strength: Strength; score: number; feedback: string[]; crackTime: string } {
-  if (!pw) return { strength: "very-weak", score: 0, feedback: [], crackTime: "instant" };
+interface PasswordAnalysis {
+  strength: Strength;
+  score: number;
+  feedback: string[];
+  /** Rough entropy estimate in bits, rounded to the nearest 5 to avoid fake precision. */
+  entropyBits: number;
+  /** Coarse, assumption-labelled time-to-guess ranges (not precise predictions). */
+  offlineGuessTime: string;
+  onlineGuessTime: string;
+}
 
-  let score = 0;
+const COMMON_PASSWORDS = ["password", "123456", "123456789", "qwerty", "letmein", "admin", "welcome", "monkey", "dragon", "football", "iloveyou", "abc123", "111111", "sunshine", "princess", "password1"];
+
+// Coarse buckets only: order-of-magnitude ranges, no fake precision.
+function coarseTime(entropyBits: number, guessesPerSecond: number): string {
+  // Average guesses to find it ~= 2^(entropy-1).
+  const log10Seconds = (entropyBits - 1) * Math.log10(2) - Math.log10(guessesPerSecond);
+  if (log10Seconds < 0) return "under a second";
+  if (log10Seconds < Math.log10(3600)) return "minutes to hours";
+  if (log10Seconds < Math.log10(86400 * 30)) return "days to weeks";
+  if (log10Seconds < Math.log10(86400 * 365)) return "months";
+  if (log10Seconds < Math.log10(86400 * 365 * 100)) return "years to decades";
+  if (log10Seconds < Math.log10(86400 * 365 * 100000)) return "centuries to millennia";
+  return "far longer than any practical attack";
+}
+
+function analyzePassword(pw: string): PasswordAnalysis {
+  if (!pw) return { strength: "very-weak", score: 0, feedback: [], entropyBits: 0, offlineGuessTime: "instant", onlineGuessTime: "instant" };
+
   const feedback: string[] = [];
-
-  // Length scoring
-  if (pw.length >= 8) score += 1;
-  if (pw.length >= 12) score += 1;
-  if (pw.length >= 16) score += 1;
-  if (pw.length < 8) feedback.push("Use at least 8 characters");
-
-  // Character diversity
   const hasLower = /[a-z]/.test(pw);
   const hasUpper = /[A-Z]/.test(pw);
   const hasDigit = /[0-9]/.test(pw);
   const hasSpecial = /[^a-zA-Z0-9]/.test(pw);
 
-  if (hasLower) score += 1;
-  if (hasUpper) score += 1;
-  if (hasDigit) score += 1;
-  if (hasSpecial) score += 1;
-
+  if (pw.length < 8) feedback.push("Use at least 8 characters (12+ is better)");
   if (!hasUpper) feedback.push("Add uppercase letters (A-Z)");
   if (!hasLower) feedback.push("Add lowercase letters (a-z)");
   if (!hasDigit) feedback.push("Add numbers (0-9)");
-  if (!hasSpecial) feedback.push("Add special characters (!@#$%)");
+  if (!hasSpecial) feedback.push("Add special characters (!@#$)");
 
-  // Common patterns
-  if (/^[a-zA-Z]+$/.test(pw)) { score -= 1; feedback.push("Don't use only letters"); }
-  if (/^[0-9]+$/.test(pw)) { score -= 1; feedback.push("Don't use only numbers"); }
-  if (/(.)\1{2,}/.test(pw)) { score -= 1; feedback.push("Avoid repeated characters (aaa, 111)"); }
-  if (/^(123|abc|qwerty|password|admin)/i.test(pw)) { score -= 2; feedback.push("Avoid common patterns like '123', 'abc', 'password'"); }
+  // Upper-bound entropy if every character were chosen uniformly at random
+  // from the character classes present. Real, human-chosen passwords have
+  // less, so apply coarse penalties for obvious patterns.
+  const charsetSize = (hasLower ? 26 : 0) + (hasUpper ? 26 : 0) + (hasDigit ? 10 : 0) + (hasSpecial ? 33 : 0) || 26;
+  let entropy = pw.length * Math.log2(charsetSize);
 
-  const clampedScore = Math.max(0, Math.min(score, 7));
+  const lower = pw.toLowerCase();
+  const isCommon = COMMON_PASSWORDS.some((c) => lower === c || lower.startsWith(c));
+  if (isCommon) {
+    entropy = Math.min(entropy, 10);
+    feedback.push("This looks like a common password or starts with one — attackers try these first");
+  }
+  if (/^[a-zA-Z]+$/.test(pw)) feedback.push("Don't use only letters");
+  if (/^[0-9]+$/.test(pw)) feedback.push("Don't use only numbers");
+  const repeatRuns = pw.match(/(.)\1{2,}/g) ?? [];
+  if (repeatRuns.length) {
+    entropy -= repeatRuns.length * 5;
+    feedback.push("Avoid repeated characters (aaa, 111)");
+  }
+  if (/(012|123|234|345|456|567|678|789|abc|bcd|cde|qwerty|asdf)/i.test(pw)) {
+    entropy -= 8;
+    feedback.push("Avoid sequences like '123', 'abc', or 'qwerty'");
+  }
+  if (/^(19|20)\d{2}$/.test(pw) || /(19|20)\d{2}/.test(pw)) {
+    entropy -= 4;
+    feedback.push("Avoid years and dates");
+  }
+  entropy = Math.max(0, entropy);
+  const entropyBits = Math.round(entropy / 5) * 5;
+
   let strength: Strength;
-  if (clampedScore <= 1) strength = "very-weak";
-  else if (clampedScore <= 2) strength = "weak";
-  else if (clampedScore <= 4) strength = "fair";
-  else if (clampedScore <= 5) strength = "strong";
+  if (entropy < 28) strength = "very-weak";
+  else if (entropy < 36) strength = "weak";
+  else if (entropy < 60) strength = "fair";
+  else if (entropy < 80) strength = "strong";
   else strength = "very-strong";
 
-  // Estimated crack time
-  const charsetSize = (hasLower ? 26 : 0) + (hasUpper ? 26 : 0) + (hasDigit ? 10 : 0) + (hasSpecial ? 33 : 0) || 26;
-  const combinations = Math.pow(charsetSize, pw.length);
-  const guessesPerSecond = 1e10; // 10 billion guesses/sec
-  const seconds = combinations / guessesPerSecond / 2;
-  let crackTime: string;
-  if (seconds < 1) crackTime = "instant";
-  else if (seconds < 60) crackTime = `${Math.round(seconds)} seconds`;
-  else if (seconds < 3600) crackTime = `${Math.round(seconds / 60)} minutes`;
-  else if (seconds < 86400) crackTime = `${Math.round(seconds / 3600)} hours`;
-  else if (seconds < 31536000) crackTime = `${Math.round(seconds / 86400)} days`;
-  else if (seconds < 31536000 * 1000) crackTime = `${Math.round(seconds / 31536000)} years`;
-  else if (seconds < 31536000 * 1e6) crackTime = `${Math.round(seconds / 31536000 / 1000)}K years`;
-  else crackTime = "centuries+";
+  const score = strength === "very-weak" ? 1 : strength === "weak" ? 2 : strength === "fair" ? 4 : strength === "strong" ? 5 : 7;
 
-  return { strength, score: clampedScore, feedback, crackTime };
+  return {
+    strength,
+    score,
+    feedback,
+    entropyBits,
+    // Assumptions, stated in the UI: offline = fast unsalted hash at
+    // ~10^10 guesses/sec; online = throttled login at ~100 guesses/hour.
+    offlineGuessTime: coarseTime(entropy, 1e10),
+    onlineGuessTime: coarseTime(entropy, 100 / 3600),
+  };
 }
 
 const STRENGTH_CONFIG: Record<Strength, { label: string; color: string; bg: string; percent: number }> = {
@@ -101,19 +132,18 @@ const STRENGTH_CONFIG: Record<Strength, { label: string; color: string; bg: stri
 };
 
 const RELATED_TOOLS = [
-  { title: "Password Generator", slug: "password-generator", icon: <Key className="w-5 h-5" />, color: 340 },
-  { title: "Base64 Encoder/Decoder", slug: "base64-encoder-decoder", icon: <Hash className="w-5 h-5" />, color: 265 },
-  { title: "Word Counter", slug: "word-counter", icon: <CheckCircle2 className="w-5 h-5" />, color: 217 },
-  { title: "JSON Formatter", slug: "json-formatter", icon: <Lock className="w-5 h-5" />, color: 152 },
-  { title: "Random Number Generator", slug: "random-number-generator", icon: <ShieldCheck className="w-5 h-5" />, color: 25 },
-  { title: "Meta Tag Generator", slug: "meta-tag-generator", icon: <AlertTriangle className="w-5 h-5" />, color: 45 },
+  { title: "Password Generator", path: "/security/online-password-generator", icon: <Key className="w-5 h-5" />, color: 340 },
+  { title: "Base64 Encoder/Decoder", path: "/productivity/base64-encoder-decoder", icon: <Hash className="w-5 h-5" />, color: 265 },
+  { title: "Word Counter", path: "/productivity/online-word-counter", icon: <CheckCircle2 className="w-5 h-5" />, color: 217 },
+  { title: "JSON Formatter", path: "/developer/online-json-formatter", icon: <Lock className="w-5 h-5" />, color: 152 },
+  { title: "Meta Tag Generator", path: "/seo/meta-tag-generator", icon: <AlertTriangle className="w-5 h-5" />, color: 45 },
 ];
 
 export default function PasswordStrengthChecker() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [copied, setCopied] = useState(false);
-  const copyLink = () => { navigator.clipboard.writeText(window.location.href); setCopied(true); setTimeout(() => setCopied(false), 2000); };
+  const copyLink = () => { navigator.clipboard.writeText(window.location.href).catch(() => {}); setCopied(true); setTimeout(() => setCopied(false), 2000); };
 
   const analysis = useMemo(() => analyzePassword(password), [password]);
   const config = STRENGTH_CONFIG[analysis.strength];
@@ -142,7 +172,7 @@ export default function PasswordStrengthChecker() {
               </div>
               <h1 className="text-4xl md:text-5xl font-black text-foreground tracking-tight leading-[1.1] mb-3">Password Strength Checker</h1>
               <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">
-                Test how strong your password is instantly. Get real-time feedback, estimated crack time, and improvement suggestions — 100% private, runs entirely in your browser.
+                Test how strong your password is instantly. Get real-time feedback, a rough entropy estimate, and improvement suggestions — 100% private, runs entirely in your browser.
               </p>
             </section>
 
@@ -183,7 +213,7 @@ export default function PasswordStrengthChecker() {
                     <div>
                       <div className="flex items-center justify-between mb-2">
                         <span className={`text-sm font-bold ${config.color}`}>{config.label}</span>
-                        <span className="text-xs text-muted-foreground font-semibold">Crack time: {analysis.crackTime}</span>
+                        <span className="text-xs text-muted-foreground font-semibold">Entropy: ≈{analysis.entropyBits} bits (rough estimate)</span>
                       </div>
                       <div className="w-full h-3 rounded-full bg-muted overflow-hidden">
                         <motion.div
@@ -215,6 +245,11 @@ export default function PasswordStrengthChecker() {
                       </div>
                     </div>
 
+                    <div className="p-4 rounded-xl bg-muted/50 border border-border text-sm text-muted-foreground leading-relaxed">
+                      <p><strong className="text-foreground">How to read this:</strong> ≈{analysis.entropyBits} bits is a rough upper-bound estimate assuming characters were chosen at random from the types present, reduced for obvious patterns. Human-chosen passwords are usually weaker than this number suggests.</p>
+                      <p className="mt-2">Time to guess, very roughly: <strong className="text-foreground">{analysis.offlineGuessTime}</strong> in an offline attack against a fast, unsalted hash (~10 billion guesses/second), versus <strong className="text-foreground">{analysis.onlineGuessTime}</strong> against a throttled online login (~100 guesses/hour). Slow password hashing (bcrypt/argon2) makes offline attacks far slower; a leaked or reused password can be tried instantly regardless.</p>
+                    </div>
+
                     {/* Feedback */}
                     {analysis.feedback.length > 0 && (
                       <div className="p-4 rounded-xl bg-amber-500/5 border border-amber-500/20">
@@ -235,7 +270,7 @@ export default function PasswordStrengthChecker() {
                       <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="p-4 rounded-xl bg-emerald-500/5 border border-emerald-500/20">
                         <div className="flex gap-2 items-start">
                           <ShieldCheck className="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0" />
-                          <p className="text-sm text-foreground/80 leading-relaxed">Excellent! Your password is very strong with {password.length} characters, mixed case, numbers, and special characters. Estimated crack time: {analysis.crackTime}.</p>
+                          <p className="text-sm text-foreground/80 leading-relaxed">Excellent! Your password looks very strong on length and variety (≈{analysis.entropyBits} bits, rough estimate). Keep it unique to this account and store it in a password manager.</p>
                         </div>
                       </motion.div>
                     )}
@@ -277,7 +312,7 @@ export default function PasswordStrengthChecker() {
                 {[
                   { icon: <Zap className="w-4 h-4" />, text: "Real-time strength analysis as you type" },
                   { icon: <Shield className="w-4 h-4" />, text: "100% client-side — zero data transmission" },
-                  { icon: <CheckCircle2 className="w-4 h-4" />, text: "Estimated crack time calculation" },
+                  { icon: <CheckCircle2 className="w-4 h-4" />, text: "Rough entropy estimate with stated assumptions" },
                   { icon: <Smartphone className="w-4 h-4" />, text: "Works on all devices and browsers" },
                   { icon: <Clock className="w-4 h-4" />, text: "No signup, no downloads required" },
                   { icon: <Lock className="w-4 h-4" />, text: "Actionable improvement suggestions" },
@@ -315,7 +350,7 @@ export default function PasswordStrengthChecker() {
               <div className="space-y-3">
                 <FaqItem q="Is my password sent to any server?" a="Absolutely not. This password strength checker runs 100% in your browser. Your password never leaves your device — no network requests, no data storage, no tracking." />
                 <FaqItem q="What makes a password strong?" a="A strong password has 12+ characters, uses uppercase and lowercase letters, numbers, and special characters, avoids dictionary words and common patterns, and is unique to each account." />
-                <FaqItem q="How is crack time estimated?" a="We estimate based on a brute-force attack at 10 billion guesses per second (modern GPU capability). The calculation considers password length and character set size to determine total possible combinations." />
+                <FaqItem q="How is the entropy estimate calculated?" a="We estimate an upper bound from password length and the character types present, then reduce it for common passwords, repeats, sequences, and dates. The result is rounded and approximate: a password a person invented is usually easier to guess than the number suggests, while a randomly generated one is close to it. Any time-to-guess range states its assumption — a fast offline hash attack is billions of times quicker than a throttled online login." />
                 <FaqItem q="Should I use a password manager?" a="Yes. Password managers generate, store, and auto-fill unique strong passwords for every account. This eliminates password reuse — the most common security vulnerability. Popular options include 1Password, Bitwarden, and LastPass." />
                 <FaqItem q="Is this tool free?" a="100% free with no ads, no signup, and complete privacy. Your passwords are never stored or transmitted anywhere." />
               </div>
@@ -339,7 +374,7 @@ export default function PasswordStrengthChecker() {
                 <h3 className="text-lg font-black text-foreground tracking-tight mb-4">Related Tools</h3>
                 <div className="space-y-2">
                   {RELATED_TOOLS.map((tool) => (
-                    <Link key={tool.slug} href={getToolPath(tool.slug)} className="group flex items-center gap-3 p-3 rounded-xl hover:bg-muted transition-all">
+                    <Link key={tool.path} href={tool.path} className="group flex items-center gap-3 p-3 rounded-xl hover:bg-muted transition-all">
                       <div className="w-9 h-9 rounded-lg flex items-center justify-center text-white flex-shrink-0" style={{ background: `linear-gradient(135deg, hsl(${tool.color} 70% 55%), hsl(${tool.color} 75% 42%))` }}>{tool.icon}</div>
                       <span className="text-sm font-semibold text-muted-foreground group-hover:text-foreground transition-colors leading-snug">{tool.title}</span>
                       <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary ml-auto opacity-0 group-hover:opacity-100 transition-all" />

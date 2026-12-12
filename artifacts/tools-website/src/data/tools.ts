@@ -569,29 +569,77 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
   },
 ];
 
-export const ALL_TOOLS: Tool[] = TOOL_CATEGORIES.flatMap(cat => cat.tools);
 
+// ---- Keep registry (2026-12-12 rebuild): only real, working tools are listed/linked.
+// Placeholder entries above remain as a future-build backlog but are NOT exported,
+// linked, or counted. Live canonical paths (online- prefix) are authoritative.
+export const KEEP_TOOL_PATHS: Record<string, string> = {
+  "concrete-calculator": "/construction/concrete-calculator",
+  "color-converter": "/conversion/color-converter",
+  "temperature-converter": "/conversion/online-temperature-converter",
+  "length-converter": "/conversion/online-length-converter",
+  "css-gradient-generator": "/css-design/css-gradient-generator",
+  "hex-to-rgb-converter": "/css-design/hex-to-rgb-converter",
+  "json-formatter": "/developer/online-json-formatter",
+  "lorem-ipsum-generator": "/developer/online-lorem-ipsum-generator",
+  "gpa-calculator": "/education/online-gpa-calculator",
+  "tip-calculator": "/finance/tip-calculator",
+  "discount-calculator": "/finance/discount-calculator",
+  "loan-emi-calculator": "/finance/online-loan-emi-calculator",
+  "simple-interest-calculator": "/finance/online-simple-interest-calculator",
+  "mortgage-payment-calculator": "/finance/online-mortgage-payment-calculator",
+  "salary-calculator": "/finance/online-salary-calculator",
+  "roi-calculator": "/finance/online-roi-calculator",
+  "bmi-calculator": "/health/online-bmi-calculator",
+  "bmr-calculator": "/health/online-bmr-calculator",
+  "body-fat-calculator": "/health/body-fat-calculator",
+  "ovulation-calculator": "/calculators/ovulation-calculator/",
+  "percentage-calculator": "/math/online-percentage-calculator",
+  "random-number-generator": "/math/random-number-generator",
+  "word-counter": "/productivity/online-word-counter",
+  "base64-encoder-decoder": "/productivity/base64-encoder-decoder",
+  "password-generator": "/security/online-password-generator",
+  "password-strength-checker": "/security/password-strength-checker",
+  "meta-tag-generator": "/seo/meta-tag-generator",
+  "twitter-character-counter": "/social-media/twitter-character-counter",
+  "age-calculator": "/time-date/online-age-calculator",
+  "date-difference-calculator": "/time-date/date-difference-calculator",
+};
+const OVULATION_TOOL: Tool = { slug: "ovulation-calculator", title: "Ovulation Calculator", description: "Estimate your ovulation date and fertile window from your last period and cycle length.", metaDescription: "Free ovulation calculator: estimate ovulation date, fertile window and next period from your last menstrual period and cycle length.", category: "Health & Fitness", implemented: true };
+const RAW_CATEGORIES = TOOL_CATEGORIES;
+const seen = new Set<string>();
+export const KEEP_CATEGORIES: ToolCategory[] = RAW_CATEGORIES.map(cat => ({
+  ...cat,
+  tools: cat.tools.filter(t => {
+    if (!(t.slug in KEEP_TOOL_PATHS) || seen.has(t.slug)) return false;
+    // base64 canonical category is productivity; password-generator is security
+    if (t.slug === "base64-encoder-decoder" && cat.id !== "productivity") return false;
+    if (t.slug === "password-generator" && cat.id !== "security") return false;
+    if (t.slug === "word-counter" && cat.id !== "productivity") return false;
+    seen.add(t.slug);
+    return true;
+  }).map(t => ({ ...t, implemented: true })),
+})).map(cat => cat.id === "health" ? { ...cat, tools: [...cat.tools, OVULATION_TOOL] } : cat)
+  .filter(cat => cat.tools.length > 0);
+
+export const ALL_TOOLS: Tool[] = KEEP_CATEGORIES.flatMap(cat => cat.tools);
 export function getToolBySlug(slug: string): Tool | undefined {
   return ALL_TOOLS.find(t => t.slug === slug);
 }
-
 export function getRelatedTools(slug: string, category: string, limit = 4): Tool[] {
-  return ALL_TOOLS
-    .filter(t => t.slug !== slug && t.category === category)
-    .slice(0, limit);
+  const same = ALL_TOOLS.filter(t => t.slug !== slug && t.category === category);
+  const rest = ALL_TOOLS.filter(t => t.slug !== slug && t.category !== category);
+  return [...same, ...rest].slice(0, limit);
 }
-
 export function getCategoryById(id: string): ToolCategory | undefined {
-  return TOOL_CATEGORIES.find(c => c.id === id);
+  return KEEP_CATEGORIES.find(c => c.id === id);
 }
-
 export function getCategoryIdBySlug(slug: string): string {
-  for (const cat of TOOL_CATEGORIES) {
+  for (const cat of KEEP_CATEGORIES) {
     if (cat.tools.some(t => t.slug === slug)) return cat.id;
   }
   return "tools";
 }
-
 export function getToolPath(slug: string): string {
-  return `/${getCategoryIdBySlug(slug)}/${slug}`;
+  return KEEP_TOOL_PATHS[slug] ?? `/${getCategoryIdBySlug(slug)}/${slug}`;
 }

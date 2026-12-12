@@ -3,8 +3,7 @@ import { Layout } from "@/components/Layout";
 import { SEO } from "@/components/SEO";
 import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronRight, ChevronDown, ArrowRight, Zap, CheckCircle2, Smartphone, Shield, Clock, Heart, Lightbulb, Copy, Check, Activity, Calculator, Apple, Scale, Droplets, BicepsFlexed } from "lucide-react";
-import { getToolPath } from "@/data/tools";
+import { ChevronRight, ChevronDown, ArrowRight, Zap, CheckCircle2, Smartphone, Shield, Clock, Heart, Lightbulb, Copy, Check, Activity, Calculator, Scale } from "lucide-react";
 
 function FaqItem({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false);
@@ -12,12 +11,12 @@ function FaqItem({ q, a }: { q: string; a: string }) {
 }
 
 const RELATED_TOOLS = [
-  { title: "BMI Calculator", slug: "bmi-calculator", icon: <Scale className="w-5 h-5" />, color: 340 },
-  { title: "TDEE Calculator", slug: "tdee-calculator", icon: <BicepsFlexed className="w-5 h-5" />, color: 217 },
-  { title: "Calorie Intake Calculator", slug: "calorie-intake-calculator", icon: <Apple className="w-5 h-5" />, color: 152 },
-  { title: "Body Fat Calculator", slug: "body-fat-calculator", icon: <Activity className="w-5 h-5" />, color: 25 },
-  { title: "Macro Calculator", slug: "macro-calculator", icon: <Apple className="w-5 h-5" />, color: 265 },
-  { title: "Water Intake Calculator", slug: "water-intake-calculator", icon: <Droplets className="w-5 h-5" />, color: 45 },
+  { title: "BMI Calculator", path: "/health/online-bmi-calculator", icon: <Scale className="w-5 h-5" />, color: 340 },
+  { title: "Body Fat Calculator", path: "/health/body-fat-calculator", icon: <Activity className="w-5 h-5" />, color: 25 },
+  { title: "Ovulation Calculator", path: "/calculators/ovulation-calculator/", icon: <Heart className="w-5 h-5" />, color: 152 },
+  { title: "Age Calculator", path: "/time-date/online-age-calculator", icon: <Clock className="w-5 h-5" />, color: 217 },
+  { title: "Percentage Calculator", path: "/math/online-percentage-calculator", icon: <Calculator className="w-5 h-5" />, color: 265 },
+  { title: "GPA Calculator", path: "/education/online-gpa-calculator", icon: <Calculator className="w-5 h-5" />, color: 45 },
 ];
 
 type Gender = "male" | "female";
@@ -31,19 +30,48 @@ export default function BmrCalculator() {
   const [height, setHeight] = useState("70");
   const [activityLevel, setActivityLevel] = useState("1.55");
   const [copied, setCopied] = useState(false);
-  const copyLink = () => { navigator.clipboard.writeText(window.location.href); setCopied(true); setTimeout(() => setCopied(false), 2000); };
+  const [copyError, setCopyError] = useState("");
+  const copyLink = () => {
+    setCopyError("");
+    navigator.clipboard.writeText(window.location.href)
+      .then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); })
+      .catch(() => setCopyError("Copy failed — your browser blocked clipboard access."));
+  };
 
-  const result = useMemo(() => {
+  // Switching units CONVERTS weight/height (lb/in <-> kg/cm), never reinterprets them.
+  const switchUnit = (next: Unit) => {
+    if (next === unit) return;
+    const round1 = (n: number) => String(Math.round(n * 10) / 10);
+    const w = parseFloat(weight), h = parseFloat(height);
+    if (next === "metric") {
+      if (Number.isFinite(w) && w > 0) setWeight(round1(w * 0.45359237));
+      if (Number.isFinite(h) && h > 0) setHeight(round1(h * 2.54));
+    } else {
+      if (Number.isFinite(w) && w > 0) setWeight(round1(w / 0.45359237));
+      if (Number.isFinite(h) && h > 0) setHeight(round1(h / 2.54));
+    }
+    setUnit(next);
+  };
+
+  const { result, error } = useMemo(() => {
     const a = parseFloat(age), w = parseFloat(weight), h = parseFloat(height);
-    if (isNaN(a) || isNaN(w) || isNaN(h) || a <= 0 || w <= 0 || h <= 0) return null;
-    const wKg = unit === "imperial" ? w * 0.453592 : w;
+    if (age === "" || weight === "" || height === "") return { result: null, error: "" };
+    if (!Number.isFinite(a) || a <= 0 || a > 120) return { result: null, error: "Age must be between 1 and 120 years." };
+    if (!Number.isFinite(w) || w <= 0) return { result: null, error: "Weight must be greater than zero." };
+    if (!Number.isFinite(h) || h <= 0) return { result: null, error: "Height must be greater than zero." };
+    const wKg = unit === "imperial" ? w * 0.45359237 : w;
     const hCm = unit === "imperial" ? h * 2.54 : h;
     // Mifflin-St Jeor equation
-    const bmr = gender === "male"
+    const bmrRaw = gender === "male"
       ? 10 * wKg + 6.25 * hCm - 5 * a + 5
       : 10 * wKg + 6.25 * hCm - 5 * a - 161;
-    const tdee = bmr * parseFloat(activityLevel);
-    return { bmr: Math.round(bmr), tdee: Math.round(tdee) };
+    if (!Number.isFinite(bmrRaw) || bmrRaw <= 0)
+      return { result: null, error: "Those values produce an impossible BMR — please check your age, weight, and height." };
+    const bmr = Math.round(bmrRaw);
+    const tdee = Math.round(bmrRaw * parseFloat(activityLevel));
+    // Calorie targets are floored at a sane minimum — never zero or negative.
+    const lose = Math.max(1200, tdee - 500);
+    return { result: { bmr, tdee, lose, loseFloored: tdee - 500 < 1200 }, error: "" };
   }, [gender, unit, age, weight, height, activityLevel]);
 
   return (
@@ -69,14 +97,14 @@ export default function BmrCalculator() {
                 <div className="flex items-center gap-2 mb-4">
                   {(["male", "female"] as const).map(g => (<button key={g} onClick={() => setGender(g)} className={`px-4 py-2 rounded-lg text-sm font-bold capitalize transition-all ${gender === g ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:text-foreground"}`}>{g}</button>))}
                   <div className="ml-auto flex items-center gap-2">
-                    {(["imperial", "metric"] as const).map(u => (<button key={u} onClick={() => setUnit(u)} className={`px-3 py-1.5 rounded-lg text-xs font-bold capitalize transition-all ${unit === u ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:text-foreground"}`}>{u}</button>))}
+                    {(["imperial", "metric"] as const).map(u => (<button key={u} onClick={() => switchUnit(u)} className={`px-3 py-1.5 rounded-lg text-xs font-bold capitalize transition-all ${unit === u ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:text-foreground"}`}>{u}</button>))}
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
-                  <div><label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Age (years)</label><input type="number" className="tool-calc-input w-full" value={age} onChange={e => setAge(e.target.value)} /></div>
-                  <div><label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Weight ({unit === "imperial" ? "lbs" : "kg"})</label><input type="number" className="tool-calc-input w-full" value={weight} onChange={e => setWeight(e.target.value)} /></div>
-                  <div><label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Height ({unit === "imperial" ? "inches" : "cm"})</label><input type="number" className="tool-calc-input w-full" value={height} onChange={e => setHeight(e.target.value)} /></div>
+                  <div><label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Age (years)</label><input type="number" min="0" className="tool-calc-input w-full" value={age} onChange={e => setAge(e.target.value)} /></div>
+                  <div><label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Weight ({unit === "imperial" ? "lbs" : "kg"})</label><input type="number" min="0" className="tool-calc-input w-full" value={weight} onChange={e => setWeight(e.target.value)} /></div>
+                  <div><label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Height ({unit === "imperial" ? "inches" : "cm"})</label><input type="number" min="0" className="tool-calc-input w-full" value={height} onChange={e => setHeight(e.target.value)} /></div>
                 </div>
 
                 <div className="mb-5"><label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Activity Level</label>
@@ -88,6 +116,12 @@ export default function BmrCalculator() {
                     <option value="1.9">Extra Active (intense daily exercise)</option>
                   </select>
                 </div>
+
+                {error && (
+                  <div className="mb-4 p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-center" role="alert">
+                    <p className="font-bold text-red-500 text-sm">{error}</p>
+                  </div>
+                )}
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="tool-calc-result text-center"><div className="text-xs font-semibold text-muted-foreground mb-1 uppercase tracking-wider">BMR (Calories/Day)</div><div className="text-2xl font-black text-emerald-600 dark:text-emerald-400">{result ? result.bmr.toLocaleString() : "--"}</div></div>
@@ -102,7 +136,7 @@ export default function BmrCalculator() {
 
                 {result && (
                   <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div className="p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/15 text-center"><div className="text-xs font-semibold text-muted-foreground mb-1">Lose Weight</div><div className="text-lg font-black text-emerald-600 dark:text-emerald-400">{(result.tdee - 500).toLocaleString()}</div><div className="text-[10px] text-muted-foreground">cal/day (-500)</div></div>
+                    <div className="p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/15 text-center"><div className="text-xs font-semibold text-muted-foreground mb-1">Lose Weight</div><div className="text-lg font-black text-emerald-600 dark:text-emerald-400">{result.lose.toLocaleString()}</div><div className="text-[10px] text-muted-foreground">{result.loseFloored ? "cal/day (1,200 minimum floor)" : "cal/day (-500)"}</div></div>
                     <div className="p-3 rounded-xl bg-blue-500/5 border border-blue-500/15 text-center"><div className="text-xs font-semibold text-muted-foreground mb-1">Maintain</div><div className="text-lg font-black text-blue-600 dark:text-blue-400">{result.tdee.toLocaleString()}</div><div className="text-[10px] text-muted-foreground">cal/day</div></div>
                     <div className="p-3 rounded-xl bg-amber-500/5 border border-amber-500/15 text-center"><div className="text-xs font-semibold text-muted-foreground mb-1">Gain Weight</div><div className="text-lg font-black text-amber-600 dark:text-amber-400">{(result.tdee + 500).toLocaleString()}</div><div className="text-[10px] text-muted-foreground">cal/day (+500)</div></div>
                   </div>
@@ -155,13 +189,13 @@ export default function BmrCalculator() {
 
             <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary to-primary/80 p-8 text-primary-foreground">
               <div className="absolute top-0 right-0 w-48 h-48 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2" />
-              <div className="relative z-10"><h2 className="text-2xl font-black tracking-tight mb-2">More Health & Fitness Tools</h2><p className="text-primary-foreground/80 mb-6 max-w-lg">Try our BMI calculator, TDEE calculator, calorie counter, and 400+ more free health tools.</p><Link href="/" className="inline-flex items-center gap-2 px-6 py-3 bg-white text-primary font-bold rounded-xl hover:-translate-y-0.5 transition-transform">Explore All Tools <ArrowRight className="w-4 h-4" /></Link></div>
+              <div className="relative z-10"><h2 className="text-2xl font-black tracking-tight mb-2">More Health & Fitness Tools</h2><p className="text-primary-foreground/80 mb-6 max-w-lg">Try our BMI calculator, body fat calculator, ovulation calculator, and more free health tools.</p><Link href="/" className="inline-flex items-center gap-2 px-6 py-3 bg-white text-primary font-bold rounded-xl hover:-translate-y-0.5 transition-transform">Explore All Tools <ArrowRight className="w-4 h-4" /></Link></div>
             </section>
           </div>
 
           <div className="space-y-6"><div className="sticky top-28 space-y-6">
-            <div className="bg-card border border-border rounded-2xl p-5"><h3 className="text-lg font-black text-foreground tracking-tight mb-4">Related Tools</h3><div className="space-y-2">{RELATED_TOOLS.map((tool) => (<Link key={tool.slug} href={getToolPath(tool.slug)} className="group flex items-center gap-3 p-3 rounded-xl hover:bg-muted transition-all"><div className="w-9 h-9 rounded-lg flex items-center justify-center text-white flex-shrink-0" style={{ background: `linear-gradient(135deg, hsl(${tool.color} 70% 55%), hsl(${tool.color} 75% 42%))` }}>{tool.icon}</div><span className="text-sm font-semibold text-muted-foreground group-hover:text-foreground transition-colors leading-snug">{tool.title}</span><ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary ml-auto opacity-0 group-hover:opacity-100 transition-all" /></Link>))}</div></div>
-            <div className="bg-card border border-border rounded-2xl p-5"><h3 className="text-lg font-black text-foreground tracking-tight mb-2">Share This Tool</h3><p className="text-sm text-muted-foreground mb-4">Help others calculate their BMR.</p><button onClick={copyLink} className="w-full flex items-center justify-center gap-2 py-3 bg-primary text-primary-foreground font-bold rounded-xl hover:-translate-y-0.5 active:translate-y-0 transition-transform">{copied ? <><Check className="w-4 h-4" /> Copied!</> : <><Copy className="w-4 h-4" /> Copy Link</>}</button></div>
+            <div className="bg-card border border-border rounded-2xl p-5"><h3 className="text-lg font-black text-foreground tracking-tight mb-4">Related Tools</h3><div className="space-y-2">{RELATED_TOOLS.map((tool) => (<Link key={tool.path} href={tool.path} className="group flex items-center gap-3 p-3 rounded-xl hover:bg-muted transition-all"><div className="w-9 h-9 rounded-lg flex items-center justify-center text-white flex-shrink-0" style={{ background: `linear-gradient(135deg, hsl(${tool.color} 70% 55%), hsl(${tool.color} 75% 42%))` }}>{tool.icon}</div><span className="text-sm font-semibold text-muted-foreground group-hover:text-foreground transition-colors leading-snug">{tool.title}</span><ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary ml-auto opacity-0 group-hover:opacity-100 transition-all" /></Link>))}</div></div>
+            <div className="bg-card border border-border rounded-2xl p-5"><h3 className="text-lg font-black text-foreground tracking-tight mb-2">Share This Tool</h3><p className="text-sm text-muted-foreground mb-4">Help others calculate their BMR.</p><button onClick={copyLink} className="w-full flex items-center justify-center gap-2 py-3 bg-primary text-primary-foreground font-bold rounded-xl hover:-translate-y-0.5 active:translate-y-0 transition-transform">{copied ? <><Check className="w-4 h-4" /> Copied!</> : <><Copy className="w-4 h-4" /> Copy Link</>}</button>{copyError && <p className="text-sm font-medium text-red-500 mt-2">{copyError}</p>}</div>
           </div></div>
         </div>
       </div>

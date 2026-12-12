@@ -1,20 +1,37 @@
 import { useState } from "react";
 import { ToolPageLayout } from "@/components/ToolPageLayout";
-import { Type, AlignLeft, Hash, Clock, FileText } from "lucide-react";
+import { Type, AlignLeft, Hash, Clock, FileText, Copy, Check } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function WordCounter() {
   const [text, setText] = useState("");
+  const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState("");
 
   // Calculations
   const characters = text.length;
   const charactersNoSpaces = text.replace(/\s/g, "").length;
   const words = text.trim() === "" ? 0 : text.trim().split(/\s+/).length;
-  const paragraphs = text.trim() === "" ? 0 : text.replace(/\n$/gm, '').split(/\n/).filter(line => line.trim().length > 0).length;
-  const sentences = text.trim() === "" ? 0 : text.split(/[.!?]+/).filter(Boolean).length;
+  // Paragraphs are blocks separated by one or more BLANK lines; a single
+  // line break inside a block does not start a new paragraph.
+  const paragraphs = text.trim() === "" ? 0 : text.trim().split(/\n\s*\n+/).filter(block => block.trim().length > 0).length;
+  // Sentences: protect decimals (3.14), common abbreviations (Dr., U.S., e.g.),
+  // initials (J. R. R.), and ellipses so their periods are not counted as endings.
+  const sentences = (() => {
+    if (text.trim() === "") return 0;
+    const DOT = "\u0001";
+    const protectedText = text
+      .replace(/(\d)\.(\d)/g, `$1${DOT}$2`)
+      .replace(/\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|etc|approx|Fig|No|Dept|Est|Inc|Ltd|Corp|Gen|Sen|Rep|Gov)\./gi, m => m.replace(".", DOT))
+      .replace(/\b(?:e\.g|i\.e|a\.m|p\.m|U\.S\.A|U\.S|U\.K)\.?/gi, m => m.replace(/\./g, DOT))
+      .replace(/\b([A-Z])\.(?=\s*[A-Z])/g, `$1${DOT}`)
+      .replace(/\.\.\./g, `${DOT}${DOT}${DOT}`);
+    const parts = protectedText.split(/[.!?]+/).filter(part => /[A-Za-z0-9]/.test(part));
+    return Math.max(parts.length, 1);
+  })();
   
   // Avg reading speed is 225 words per minute
-  const readingTimeMinutes = Math.max(1, Math.ceil(words / 225));
+  const readingTimeMinutes = words === 0 ? 0 : Math.max(1, Math.ceil(words / 225));
 
   const StatCard = ({ icon, label, value, colorClass }: { icon: React.ReactNode, label: string, value: number, colorClass: string }) => (
     <motion.div 
@@ -72,7 +89,18 @@ export default function WordCounter() {
           <div className="p-4 border-b border-white/5 bg-black/20 flex justify-between items-center">
             <span className="text-sm font-medium text-muted-foreground">Type or paste your text below</span>
             <div className="flex space-x-2">
-              <button 
+              <button
+                onClick={() => {
+                  setCopyError("");
+                  navigator.clipboard.writeText(`Words: ${words}\nCharacters: ${characters} (${charactersNoSpaces} without spaces)\nSentences: ${sentences}\nParagraphs: ${paragraphs}\nReading time: ~${readingTimeMinutes} min`)
+                    .then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); })
+                    .catch(() => setCopyError("Copy failed — your browser blocked clipboard access."));
+                }}
+                className="text-xs font-medium px-3 py-1.5 rounded-lg bg-white/5 hover:bg-emerald-500/20 hover:text-emerald-400 text-muted-foreground transition-colors inline-flex items-center gap-1.5"
+              >
+                {copied ? <><Check className="w-3.5 h-3.5" /> Copied!</> : <><Copy className="w-3.5 h-3.5" /> Copy Stats</>}
+              </button>
+              <button
                 onClick={() => setText("")}
                 className="text-xs font-medium px-3 py-1.5 rounded-lg bg-white/5 hover:bg-red-500/20 hover:text-red-400 text-muted-foreground transition-colors"
               >
@@ -90,6 +118,7 @@ export default function WordCounter() {
       </div>
       
       <div className="flex justify-between items-center px-4">
+        {copyError && <span className="text-sm font-medium text-red-400">{copyError}</span>}
         <span className="text-sm text-muted-foreground">
           Characters without spaces: <strong className="text-white">{charactersNoSpaces.toLocaleString()}</strong>
         </span>
@@ -115,9 +144,13 @@ export default function WordCounter() {
       faq={[
         { q: "How is reading time calculated?", a: "Reading time is estimated based on an average adult reading speed of 225 words per minute. It rounds up to the nearest minute." },
         { q: "Does this save my text?", a: "No. The word counting happens directly in your browser. If you refresh the page, your text will be lost. We do not transmit or save any text." },
+        { q: "How are paragraphs counted?", a: "A paragraph is a block of text separated by a blank line. Pressing Enter once starts a new line, not a new paragraph — add an empty line between blocks to count them separately." },
+        { q: "How are sentences counted?", a: "Sentences end with a period, question mark, or exclamation point. Decimals like 3.14 and abbreviations like Dr., U.S., and e.g. are not mistaken for sentence endings." },
       ]}
       related={[
-        { title: "Password Generator", path: "/tools/password-generator", icon: <Type className="w-5 h-5" /> },
+        { title: "Twitter Character Counter", path: "/social-media/twitter-character-counter", icon: <Type className="w-5 h-5" /> },
+        { title: "Password Generator", path: "/security/online-password-generator", icon: <Hash className="w-5 h-5" /> },
+        { title: "Percentage Calculator", path: "/math/online-percentage-calculator", icon: <AlignLeft className="w-5 h-5" /> },
       ]}
     />
   );

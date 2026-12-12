@@ -10,7 +10,6 @@ import {
   Ruler, Box, Circle, ToggleLeft,
   BarChart3, Percent, Heart,
 } from "lucide-react";
-import { getToolPath } from "@/data/tools";
 
 // ── Calculator Logic ──
 type Shape = "slab" | "column" | "tube";
@@ -27,13 +26,41 @@ function useConcreteCalc() {
   const [depthIn, setDepthIn] = useState("");
   const [diameterFt, setDiameterFt] = useState("");
   const [diameterIn, setDiameterIn] = useState("");
+  const [innerDiameterFt, setInnerDiameterFt] = useState("");
+  const [innerDiameterIn, setInnerDiameterIn] = useState("");
   const [lengthM, setLengthM] = useState("");
   const [widthM, setWidthM] = useState("");
   const [depthM, setDepthM] = useState("");
   const [diameterM, setDiameterM] = useState("");
+  const [innerDiameterM, setInnerDiameterM] = useState("");
   const [includeWaste, setIncludeWaste] = useState(true);
 
+  const error = useMemo(() => {
+    const fields = unit === "imperial"
+      ? [lengthFt, lengthIn, widthFt, widthIn, depthFt, depthIn, diameterFt, diameterIn, innerDiameterFt, innerDiameterIn]
+      : [lengthM, widthM, depthM, diameterM, innerDiameterM];
+    if (fields.some(f => f.trim() !== "" && (!Number.isFinite(Number(f)) || Number(f) < 0)))
+      return "Dimensions cannot be negative.";
+    if (shape === "tube") {
+      const outer = unit === "imperial"
+        ? (parseFloat(diameterFt) || 0) + (parseFloat(diameterIn) || 0) / 12
+        : parseFloat(diameterM) || 0;
+      const inner = unit === "imperial"
+        ? (parseFloat(innerDiameterFt) || 0) + (parseFloat(innerDiameterIn) || 0) / 12
+        : parseFloat(innerDiameterM) || 0;
+      const touched = unit === "imperial"
+        ? [diameterFt, diameterIn, innerDiameterFt, innerDiameterIn].some(f => f.trim() !== "")
+        : diameterM.trim() !== "" || innerDiameterM.trim() !== "";
+      if (touched && outer > 0 && (inner <= 0 || inner >= outer))
+        return "A tube is hollow: enter an inner diameter greater than 0 and smaller than the outer diameter.";
+      if (touched && outer <= 0 && inner > 0)
+        return "Enter an outer diameter larger than the inner diameter.";
+    }
+    return "";
+  }, [unit, shape, lengthFt, lengthIn, widthFt, widthIn, depthFt, depthIn, diameterFt, diameterIn, innerDiameterFt, innerDiameterIn, lengthM, widthM, depthM, diameterM, innerDiameterM]);
+
   const result = useMemo(() => {
+    if (error) return null;
     let cubicFeet = 0;
 
     if (unit === "imperial") {
@@ -51,16 +78,21 @@ function useConcreteCalc() {
         if (length <= 0 || width <= 0 || depthTotal <= 0) return null;
         cubicFeet = length * width * depthTotal;
       } else {
-        // column or tube (cylinder)
         const diaFt = parseFloat(diameterFt) || 0;
         const diaIn = parseFloat(diameterIn) || 0;
         const diameter = diaFt + diaIn / 12;
         if (diameter <= 0 || depthTotal <= 0) return null;
         const radius = diameter / 2;
-        cubicFeet = Math.PI * radius * radius * depthTotal;
+        if (shape === "tube") {
+          const innerDiameter = (parseFloat(innerDiameterFt) || 0) + (parseFloat(innerDiameterIn) || 0) / 12;
+          if (innerDiameter <= 0 || innerDiameter >= diameter) return null;
+          const innerRadius = innerDiameter / 2;
+          cubicFeet = Math.PI * (radius * radius - innerRadius * innerRadius) * depthTotal;
+        } else {
+          cubicFeet = Math.PI * radius * radius * depthTotal;
+        }
       }
     } else {
-      // metric
       const depth = parseFloat(depthM) || 0;
 
       if (shape === "slab") {
@@ -72,10 +104,19 @@ function useConcreteCalc() {
         const diameter = parseFloat(diameterM) || 0;
         if (diameter <= 0 || depth <= 0) return null;
         const radius = diameter / 2;
-        const cubicMeters = Math.PI * radius * radius * depth;
+        let cubicMeters: number;
+        if (shape === "tube") {
+          const innerDiameter = parseFloat(innerDiameterM) || 0;
+          if (innerDiameter <= 0 || innerDiameter >= diameter) return null;
+          const innerRadius = innerDiameter / 2;
+          cubicMeters = Math.PI * (radius * radius - innerRadius * innerRadius) * depth;
+        } else {
+          cubicMeters = Math.PI * radius * radius * depth;
+        }
         cubicFeet = cubicMeters * 35.3147;
       }
     }
+    if (!Number.isFinite(cubicFeet) || cubicFeet <= 0) return null;
 
     const wasteFactor = includeWaste ? 1.1 : 1;
     const totalCubicFeet = cubicFeet * wasteFactor;
@@ -92,7 +133,7 @@ function useConcreteCalc() {
       bags80lb,
       wasteApplied: includeWaste,
     };
-  }, [unit, shape, lengthFt, lengthIn, widthFt, widthIn, depthFt, depthIn, diameterFt, diameterIn, lengthM, widthM, depthM, diameterM, includeWaste]);
+  }, [unit, shape, lengthFt, lengthIn, widthFt, widthIn, depthFt, depthIn, diameterFt, diameterIn, innerDiameterFt, innerDiameterIn, lengthM, widthM, depthM, diameterM, innerDiameterM, includeWaste, error]);
 
   return {
     unit, setUnit, shape, setShape,
@@ -100,9 +141,11 @@ function useConcreteCalc() {
     widthFt, setWidthFt, widthIn, setWidthIn,
     depthFt, setDepthFt, depthIn, setDepthIn,
     diameterFt, setDiameterFt, diameterIn, setDiameterIn,
+    innerDiameterFt, setInnerDiameterFt, innerDiameterIn, setInnerDiameterIn,
     lengthM, setLengthM, widthM, setWidthM, depthM, setDepthM, diameterM, setDiameterM,
+    innerDiameterM, setInnerDiameterM,
     includeWaste, setIncludeWaste,
-    result,
+    result, error,
   };
 }
 
@@ -162,12 +205,10 @@ function FaqItem({ q, a }: { q: string; a: string }) {
 
 // ── Related Tools ──
 const RELATED_TOOLS = [
-  { title: "Salary Calculator", slug: "salary-calculator", icon: <DollarSign className="w-5 h-5" />, color: 152 },
-  { title: "ROI Calculator", slug: "roi-calculator", icon: <TrendingUp className="w-5 h-5" />, color: 217 },
-  { title: "Length Converter", slug: "length-converter", icon: <Ruler className="w-5 h-5" />, color: 25 },
-  { title: "Percentage Calculator", slug: "percentage-calculator", icon: <Percent className="w-5 h-5" />, color: 45 },
-  { title: "BMI Calculator", slug: "bmi-calculator", icon: <Heart className="w-5 h-5" />, color: 340 },
-  { title: "Tip Calculator", slug: "tip-calculator", icon: <Calculator className="w-5 h-5" />, color: 265 },
+  { title: "Length Converter", path: "/conversion/online-length-converter", icon: <Ruler className="w-5 h-5" />, color: 25 },
+  { title: "Percentage Calculator", path: "/math/online-percentage-calculator", icon: <Percent className="w-5 h-5" />, color: 45 },
+  { title: "Discount Calculator", path: "/finance/discount-calculator", icon: <Calculator className="w-5 h-5" />, color: 265 },
+  { title: "Salary Calculator", path: "/finance/online-salary-calculator", icon: <DollarSign className="w-5 h-5" />, color: 152 },
 ];
 
 // ── Main Component ──
@@ -176,13 +217,13 @@ export default function ConcreteCalculator() {
   const [copied, setCopied] = useState(false);
 
   const copyLink = () => {
-    navigator.clipboard.writeText(window.location.href);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    navigator.clipboard.writeText(window.location.href)
+      .then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); })
+      .catch(() => {});
   };
 
   const fmt = (n: number | null) => {
-    if (n === null) return "--";
+    if (n === null || !Number.isFinite(n)) return "--";
     return n.toLocaleString("en-US", { maximumFractionDigits: 2, minimumFractionDigits: 2 });
   };
 
@@ -269,7 +310,7 @@ export default function ConcreteCalculator() {
                     >
                       <option value="slab">Rectangular Slab (L x W x D)</option>
                       <option value="column">Column / Cylinder (Dia x D)</option>
-                      <option value="tube">Tube / Sonotube (Dia x D)</option>
+                      <option value="tube">Hollow Tube (Outer + Inner Dia x Depth)</option>
                     </select>
                   </div>
                 </div>
@@ -282,44 +323,58 @@ export default function ConcreteCalculator() {
                         <div className="grid grid-cols-2 gap-3">
                           <div>
                             <label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Length (feet)</label>
-                            <input type="number" placeholder="20" className="tool-calc-input w-full" value={calc.lengthFt} onChange={e => calc.setLengthFt(e.target.value)} />
+                            <input type="number" min="0" placeholder="20" className="tool-calc-input w-full" value={calc.lengthFt} onChange={e => calc.setLengthFt(e.target.value)} />
                           </div>
                           <div>
                             <label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Length (inches)</label>
-                            <input type="number" placeholder="0" className="tool-calc-input w-full" value={calc.lengthIn} onChange={e => calc.setLengthIn(e.target.value)} />
+                            <input type="number" min="0" placeholder="0" className="tool-calc-input w-full" value={calc.lengthIn} onChange={e => calc.setLengthIn(e.target.value)} />
                           </div>
                         </div>
                         <div className="grid grid-cols-2 gap-3">
                           <div>
                             <label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Width (feet)</label>
-                            <input type="number" placeholder="10" className="tool-calc-input w-full" value={calc.widthFt} onChange={e => calc.setWidthFt(e.target.value)} />
+                            <input type="number" min="0" placeholder="10" className="tool-calc-input w-full" value={calc.widthFt} onChange={e => calc.setWidthFt(e.target.value)} />
                           </div>
                           <div>
                             <label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Width (inches)</label>
-                            <input type="number" placeholder="0" className="tool-calc-input w-full" value={calc.widthIn} onChange={e => calc.setWidthIn(e.target.value)} />
+                            <input type="number" min="0" placeholder="0" className="tool-calc-input w-full" value={calc.widthIn} onChange={e => calc.setWidthIn(e.target.value)} />
                           </div>
                         </div>
                       </>
                     ) : (
+                      <>
                       <div className="grid grid-cols-2 gap-3">
                         <div>
-                          <label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Diameter (feet)</label>
-                          <input type="number" placeholder="2" className="tool-calc-input w-full" value={calc.diameterFt} onChange={e => calc.setDiameterFt(e.target.value)} />
+                          <label className="text-sm font-semibold text-muted-foreground mb-1.5 block">{calc.shape === "tube" ? "Outer Diameter (feet)" : "Diameter (feet)"}</label>
+                          <input type="number" min="0" placeholder="2" className="tool-calc-input w-full" value={calc.diameterFt} onChange={e => calc.setDiameterFt(e.target.value)} />
                         </div>
                         <div>
-                          <label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Diameter (inches)</label>
-                          <input type="number" placeholder="0" className="tool-calc-input w-full" value={calc.diameterIn} onChange={e => calc.setDiameterIn(e.target.value)} />
+                          <label className="text-sm font-semibold text-muted-foreground mb-1.5 block">{calc.shape === "tube" ? "Outer Diameter (inches)" : "Diameter (inches)"}</label>
+                          <input type="number" min="0" placeholder="0" className="tool-calc-input w-full" value={calc.diameterIn} onChange={e => calc.setDiameterIn(e.target.value)} />
                         </div>
                       </div>
+                      {calc.shape === "tube" && (
+                        <div className="grid grid-cols-2 gap-3">
+                          <div>
+                            <label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Inner Diameter (feet)</label>
+                            <input type="number" min="0" placeholder="1" className="tool-calc-input w-full" value={calc.innerDiameterFt} onChange={e => calc.setInnerDiameterFt(e.target.value)} />
+                          </div>
+                          <div>
+                            <label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Inner Diameter (inches)</label>
+                            <input type="number" min="0" placeholder="6" className="tool-calc-input w-full" value={calc.innerDiameterIn} onChange={e => calc.setInnerDiameterIn(e.target.value)} />
+                          </div>
+                        </div>
+                      )}
+                      </>
                     )}
                     <div className="grid grid-cols-2 gap-3">
                       <div>
                         <label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Depth (feet)</label>
-                        <input type="number" placeholder="0" className="tool-calc-input w-full" value={calc.depthFt} onChange={e => calc.setDepthFt(e.target.value)} />
+                        <input type="number" min="0" placeholder="0" className="tool-calc-input w-full" value={calc.depthFt} onChange={e => calc.setDepthFt(e.target.value)} />
                       </div>
                       <div>
                         <label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Depth (inches)</label>
-                        <input type="number" placeholder="4" className="tool-calc-input w-full" value={calc.depthIn} onChange={e => calc.setDepthIn(e.target.value)} />
+                        <input type="number" min="0" placeholder="4" className="tool-calc-input w-full" value={calc.depthIn} onChange={e => calc.setDepthIn(e.target.value)} />
                       </div>
                     </div>
                   </div>
@@ -330,23 +385,31 @@ export default function ConcreteCalculator() {
                         <div className="grid grid-cols-2 gap-3">
                           <div>
                             <label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Length (meters)</label>
-                            <input type="number" placeholder="6" className="tool-calc-input w-full" value={calc.lengthM} onChange={e => calc.setLengthM(e.target.value)} />
+                            <input type="number" min="0" placeholder="6" className="tool-calc-input w-full" value={calc.lengthM} onChange={e => calc.setLengthM(e.target.value)} />
                           </div>
                           <div>
                             <label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Width (meters)</label>
-                            <input type="number" placeholder="3" className="tool-calc-input w-full" value={calc.widthM} onChange={e => calc.setWidthM(e.target.value)} />
+                            <input type="number" min="0" placeholder="3" className="tool-calc-input w-full" value={calc.widthM} onChange={e => calc.setWidthM(e.target.value)} />
                           </div>
                         </div>
                       </>
                     ) : (
+                      <>
                       <div>
-                        <label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Diameter (meters)</label>
-                        <input type="number" placeholder="0.6" className="tool-calc-input w-full" value={calc.diameterM} onChange={e => calc.setDiameterM(e.target.value)} />
+                        <label className="text-sm font-semibold text-muted-foreground mb-1.5 block">{calc.shape === "tube" ? "Outer Diameter (meters)" : "Diameter (meters)"}</label>
+                        <input type="number" min="0" placeholder="0.6" className="tool-calc-input w-full" value={calc.diameterM} onChange={e => calc.setDiameterM(e.target.value)} />
                       </div>
+                      {calc.shape === "tube" && (
+                        <div>
+                          <label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Inner Diameter (meters)</label>
+                          <input type="number" min="0" placeholder="0.45" className="tool-calc-input w-full" value={calc.innerDiameterM} onChange={e => calc.setInnerDiameterM(e.target.value)} />
+                        </div>
+                      )}
+                      </>
                     )}
                     <div>
                       <label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Depth (meters)</label>
-                      <input type="number" placeholder="0.1" className="tool-calc-input w-full" value={calc.depthM} onChange={e => calc.setDepthM(e.target.value)} />
+                      <input type="number" min="0" placeholder="0.1" className="tool-calc-input w-full" value={calc.depthM} onChange={e => calc.setDepthM(e.target.value)} />
                     </div>
                   </div>
                 )}
@@ -364,6 +427,10 @@ export default function ConcreteCalculator() {
                     <p className="text-xs text-muted-foreground">Recommended to account for spillage, uneven surfaces, and over-excavation.</p>
                   </div>
                 </div>
+
+                {calc.error && (
+                  <div role="alert" className="mb-4 bg-red-500/10 border-2 border-red-500/30 text-red-600 dark:text-red-400 rounded-xl px-4 py-3 text-sm font-bold">{calc.error}</div>
+                )}
 
                 {/* Results */}
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-3">
@@ -413,14 +480,14 @@ export default function ConcreteCalculator() {
                   <div className="w-8 h-8 rounded-lg bg-orange-500/10 text-orange-600 dark:text-orange-400 flex items-center justify-center flex-shrink-0 font-bold text-sm">1</div>
                   <div>
                     <h4 className="font-bold text-foreground mb-1">Enter Your Dimensions</h4>
-                    <p className="text-muted-foreground text-sm leading-relaxed">Input the length, width, and depth for slabs, or diameter and depth for columns and tubes. Switch between imperial (feet/inches) and metric (meters) units.</p>
+                    <p className="text-muted-foreground text-sm leading-relaxed">Input the length, width, and depth for slabs, diameter and depth for columns, or outer diameter, inner diameter, and depth for hollow tubes. Switch between imperial (feet/inches) and metric (meters) units.</p>
                   </div>
                 </div>
                 <div className="flex gap-4">
                   <div className="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center flex-shrink-0 font-bold text-sm">2</div>
                   <div>
                     <h4 className="font-bold text-foreground mb-1">Volume Calculation</h4>
-                    <p className="text-muted-foreground text-sm leading-relaxed">For slabs: <code className="px-1.5 py-0.5 bg-muted rounded text-xs font-mono">Volume = L x W x D</code>. For cylinders: <code className="px-1.5 py-0.5 bg-muted rounded text-xs font-mono">Volume = pi x r^2 x D</code>. Cubic yards = cubic feet / 27. An optional 10% waste factor is included by default.</p>
+                    <p className="text-muted-foreground text-sm leading-relaxed">For slabs: <code className="px-1.5 py-0.5 bg-muted rounded text-xs font-mono">Volume = L x W x D</code>. For solid columns: <code className="px-1.5 py-0.5 bg-muted rounded text-xs font-mono">Volume = pi x r^2 x D</code>. For hollow tubes: <code className="px-1.5 py-0.5 bg-muted rounded text-xs font-mono">Volume = pi x (R^2 - r^2) x D</code> using outer radius R and inner radius r. Cubic yards = cubic feet / 27. An optional 10% waste factor is included by default.</p>
                   </div>
                 </div>
                 <div className="flex gap-4">
@@ -501,7 +568,7 @@ export default function ConcreteCalculator() {
 
                 <h3 className="text-xl font-bold text-foreground pt-2">Understanding Concrete Volume Calculations</h3>
                 <p>
-                  For rectangular slabs like driveways, patios, sidewalks, and foundation footings, the volume formula is straightforward: multiply length by width by depth. For round columns, sonotubes, and pier footings, the formula uses pi times the radius squared times the depth. In both cases, converting to cubic yards (dividing cubic feet by 27) gives you the standard ordering unit used by concrete suppliers.
+                  For rectangular slabs like driveways, patios, sidewalks, and foundation footings, the volume formula is straightforward: multiply length by width by depth. For round columns and pier footings, the formula uses pi times the radius squared times the depth; for a hollow tube, subtract the inner cylinder: pi × (outer radius² − inner radius²) × depth. In both cases, converting to cubic yards (dividing cubic feet by 27) gives you the standard ordering unit used by concrete suppliers.
                 </p>
 
                 <h3 className="text-xl font-bold text-foreground pt-2">Why Include a Waste Factor?</h3>
@@ -529,7 +596,7 @@ export default function ConcreteCalculator() {
               <div className="space-y-3">
                 <FaqItem
                   q="How do I calculate how much concrete I need?"
-                  a="For rectangular slabs, multiply length x width x depth (all in feet) to get cubic feet, then divide by 27 to convert to cubic yards. For round columns or tubes, use pi x radius squared x depth. Our calculator handles both shapes automatically and includes an optional 10% waste factor."
+                  a="For rectangular slabs, multiply length x width x depth (all in feet) to get cubic feet, then divide by 27 to convert to cubic yards. For round columns, use pi x radius squared x depth; for hollow tubes, use pi x (outer radius squared − inner radius squared) x depth. Our calculator handles both shapes automatically and includes an optional 10% waste factor."
                 />
                 <FaqItem
                   q="How many bags of concrete do I need for a 10x10 slab?"
@@ -582,8 +649,8 @@ export default function ConcreteCalculator() {
                 <div className="space-y-2">
                   {RELATED_TOOLS.map((tool) => (
                     <Link
-                      key={tool.slug}
-                      href={getToolPath(tool.slug)}
+                      key={tool.path}
+                      href={tool.path}
                       className="group flex items-center gap-3 p-3 rounded-xl hover:bg-muted transition-all"
                     >
                       <div

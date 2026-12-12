@@ -116,16 +116,16 @@ export function Layout({ children }: { children: ReactNode }) {
                 </span>
               </div>
               <p className="text-gray-400 mb-6 font-medium">
-                Your ultimate collection of free, blazing fast online tools. No tracking, purely client-side.
+                30 free calculators, converters and generators that run in your browser. No signup required.
               </p>
             </div>
             
             <div>
               <h4 className="font-bold text-primary uppercase tracking-wider mb-6 text-lg">Top Tools</h4>
               <ul className="space-y-3 font-medium">
-                <li><Link href="/tools/percentage-calculator" className="text-gray-300 hover:text-primary transition-colors">Percentage Calculator</Link></li>
-                <li><Link href="/tools/password-generator" className="text-gray-300 hover:text-primary transition-colors">Password Generator</Link></li>
-                <li><Link href="/tools/word-counter" className="text-gray-300 hover:text-primary transition-colors">Word Counter</Link></li>
+                <li><Link href="/math/online-percentage-calculator" className="text-gray-300 hover:text-primary transition-colors">Percentage Calculator</Link></li>
+                <li><Link href="/security/online-password-generator" className="text-gray-300 hover:text-primary transition-colors">Password Generator</Link></li>
+                <li><Link href="/productivity/online-word-counter" className="text-gray-300 hover:text-primary transition-colors">Word Counter</Link></li>
               </ul>
             </div>
 
@@ -137,16 +137,16 @@ export function Layout({ children }: { children: ReactNode }) {
                 <li><Link href="/category/conversion" className="text-gray-300 hover:text-primary transition-colors">Conversion Tools</Link></li>
                 <li><Link href="/category/health" className="text-gray-300 hover:text-primary transition-colors">Health & Fitness</Link></li>
                 <li><Link href="/category/productivity" className="text-gray-300 hover:text-primary transition-colors">Productivity & Text</Link></li>
-                <li><Link href="/category/gaming" className="text-gray-300 hover:text-primary transition-colors">Gaming Calculators</Link></li>
+                <li><Link href="/category/developer" className="text-gray-300 hover:text-primary transition-colors">Developer Tools</Link></li>
               </ul>
             </div>
 
             <div>
               <h4 className="font-bold text-primary uppercase tracking-wider mb-6 text-lg">Legal</h4>
               <ul className="space-y-3 font-medium">
-                <li><a href="#" className="text-gray-300 hover:text-primary transition-colors">Privacy Policy</a></li>
-                <li><a href="#" className="text-gray-300 hover:text-primary transition-colors">Terms of Service</a></li>
-                <li><a href="#" className="text-gray-300 hover:text-primary transition-colors">Contact Us</a></li>
+                <li><Link href="/privacy-policy" className="text-gray-300 hover:text-primary transition-colors">Privacy Policy</Link></li>
+                <li><Link href="/terms-of-service" className="text-gray-300 hover:text-primary transition-colors">Terms of Service</Link></li>
+                <li><Link href="/about" className="text-gray-300 hover:text-primary transition-colors">About</Link></li>
               </ul>
             </div>
           </div>

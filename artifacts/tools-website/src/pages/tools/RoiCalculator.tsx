@@ -9,7 +9,6 @@ import {
   DollarSign, Calculator, Lightbulb, Copy, Check,
   PiggyBank, BarChart3, Percent, Landmark, Building2, Megaphone,
 } from "lucide-react";
-import { getToolPath } from "@/data/tools";
 
 // ── Calculator Logic ──
 function useRoiCalc() {
@@ -17,24 +16,36 @@ function useRoiCalc() {
   const [finalValue, setFinalValue] = useState("");
   const [period, setPeriod] = useState("");
 
+  const error = useMemo(() => {
+    if (initialInvestment.trim() !== "" && (!Number.isFinite(Number(initialInvestment)) || Number(initialInvestment) <= 0))
+      return "Initial investment must be greater than $0.";
+    if (finalValue.trim() !== "" && (!Number.isFinite(Number(finalValue)) || Number(finalValue) < 0))
+      return "Final value cannot be negative. Enter $0 for a total loss.";
+    if (period.trim() !== "" && (!Number.isFinite(Number(period)) || Number(period) <= 0))
+      return "Investment period must be more than 0 years to show annualized ROI.";
+    return "";
+  }, [initialInvestment, finalValue, period]);
+
   const result = useMemo(() => {
     const initial = parseFloat(initialInvestment);
     const final_ = parseFloat(finalValue);
-    if (isNaN(initial) || isNaN(final_) || initial <= 0) return null;
+    if (!Number.isFinite(initial) || !Number.isFinite(final_) || initial <= 0 || final_ < 0) return null;
 
     const netProfit = final_ - initial;
     const roi = ((final_ - initial) / initial) * 100;
+    if (!Number.isFinite(roi) || !Number.isFinite(netProfit)) return null;
 
     const years = parseFloat(period);
     let annualizedRoi: number | null = null;
-    if (!isNaN(years) && years > 0) {
-      annualizedRoi = (Math.pow(final_ / initial, 1 / years) - 1) * 100;
+    if (Number.isFinite(years) && years > 0) {
+      const ann = (Math.pow(final_ / initial, 1 / years) - 1) * 100;
+      annualizedRoi = Number.isFinite(ann) ? ann : null;
     }
 
-    return { roi, netProfit, annualizedRoi, initial, final: final_, years: isNaN(years) ? null : years };
+    return { roi, netProfit, annualizedRoi, initial, final: final_, years: Number.isFinite(years) && years > 0 ? years : null };
   }, [initialInvestment, finalValue, period]);
 
-  return { initialInvestment, setInitialInvestment, finalValue, setFinalValue, period, setPeriod, result };
+  return { initialInvestment, setInitialInvestment, finalValue, setFinalValue, period, setPeriod, result, error };
 }
 
 // ── Result Insight Component ──
@@ -103,12 +114,12 @@ function FaqItem({ q, a }: { q: string; a: string }) {
 
 // ── Related Tools ──
 const RELATED_TOOLS = [
-  { title: "Compound Interest Calculator", slug: "compound-interest-calculator", icon: <PiggyBank className="w-5 h-5" />, color: 152 },
-  { title: "Simple Interest Calculator", slug: "simple-interest-calculator", icon: <Calculator className="w-5 h-5" />, color: 217 },
-  { title: "Loan EMI Calculator", slug: "loan-emi-calculator", icon: <Landmark className="w-5 h-5" />, color: 340 },
-  { title: "Salary Calculator", slug: "salary-calculator", icon: <DollarSign className="w-5 h-5" />, color: 25 },
-  { title: "Mortgage Calculator", slug: "mortgage-calculator", icon: <Building2 className="w-5 h-5" />, color: 265 },
-  { title: "Percentage Calculator", slug: "percentage-calculator", icon: <BarChart3 className="w-5 h-5" />, color: 45 },
+  { title: "Simple Interest Calculator", path: "/finance/online-simple-interest-calculator", icon: <PiggyBank className="w-5 h-5" />, color: 152 },
+  { title: "Loan Payment Calculator", path: "/finance/online-loan-emi-calculator", icon: <Landmark className="w-5 h-5" />, color: 340 },
+  { title: "Salary Calculator", path: "/finance/online-salary-calculator", icon: <DollarSign className="w-5 h-5" />, color: 25 },
+  { title: "Mortgage Payment Calculator", path: "/finance/online-mortgage-payment-calculator", icon: <Building2 className="w-5 h-5" />, color: 265 },
+  { title: "Percentage Calculator", path: "/math/online-percentage-calculator", icon: <BarChart3 className="w-5 h-5" />, color: 45 },
+  { title: "Discount Calculator", path: "/finance/discount-calculator", icon: <Percent className="w-5 h-5" />, color: 217 },
 ];
 
 // ── Main Component ──
@@ -117,13 +128,13 @@ export default function RoiCalculator() {
   const [copied, setCopied] = useState(false);
 
   const copyLink = () => {
-    navigator.clipboard.writeText(window.location.href);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    navigator.clipboard.writeText(window.location.href)
+      .then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); })
+      .catch(() => {});
   };
 
   const fmt = (n: number | null) => {
-    if (n === null) return "--";
+    if (n === null || !Number.isFinite(n)) return "--";
     return n.toLocaleString("en-US", { maximumFractionDigits: 2, minimumFractionDigits: 2 });
   };
 
@@ -204,6 +215,7 @@ export default function RoiCalculator() {
                     <label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Initial Investment ($)</label>
                     <input
                       type="number"
+                      min="0"
                       placeholder="10000"
                       className="tool-calc-input w-full"
                       value={calc.initialInvestment}
@@ -214,6 +226,7 @@ export default function RoiCalculator() {
                     <label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Final Value ($)</label>
                     <input
                       type="number"
+                      min="0"
                       placeholder="15000"
                       className="tool-calc-input w-full"
                       value={calc.finalValue}
@@ -224,6 +237,7 @@ export default function RoiCalculator() {
                     <label className="text-sm font-semibold text-muted-foreground mb-1.5 block">Investment Period (years) — optional, for annualized ROI</label>
                     <input
                       type="number"
+                      min="0"
                       placeholder="5"
                       className="tool-calc-input w-full"
                       value={calc.period}
@@ -254,6 +268,9 @@ export default function RoiCalculator() {
                   </div>
                 </div>
 
+                {calc.error && (
+                  <div role="alert" className="mt-4 bg-red-500/10 border-2 border-red-500/30 text-red-600 dark:text-red-400 rounded-xl px-4 py-3 text-sm font-bold">{calc.error}</div>
+                )}
                 <ResultInsight result={calc.result} />
               </div>
             </section>
@@ -413,7 +430,7 @@ export default function RoiCalculator() {
               <div className="relative z-10">
                 <h2 className="text-2xl font-black tracking-tight mb-2">Need More Financial Calculators?</h2>
                 <p className="text-primary-foreground/80 mb-6 max-w-lg">
-                  Explore 400+ free tools including compound interest calculators, loan EMI tools, salary calculators, and more — all free, all instant.
+                  Explore 400+ free tools including loan payment calculators, mortgage calculators, salary calculators, and more — all free, all instant.
                 </p>
                 <Link
                   href="/"
@@ -435,8 +452,8 @@ export default function RoiCalculator() {
                 <div className="space-y-2">
                   {RELATED_TOOLS.map((tool) => (
                     <Link
-                      key={tool.slug}
-                      href={getToolPath(tool.slug)}
+                      key={tool.path}
+                      href={tool.path}
                       className="group flex items-center gap-3 p-3 rounded-xl hover:bg-muted transition-all"
                     >
                       <div

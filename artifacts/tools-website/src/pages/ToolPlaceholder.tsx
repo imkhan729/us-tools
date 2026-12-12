@@ -43,7 +43,7 @@ export default function ToolPlaceholder() {
       <SEO
         title={`${tool.title} - Free Online Tool`}
         description={tool.metaDescription}
-        structuredData={structuredData}
+        schema={structuredData}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">

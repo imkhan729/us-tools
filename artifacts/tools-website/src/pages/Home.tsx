@@ -24,7 +24,7 @@ import {
   ShieldAlert, KeySquare, Fingerprint, UnlockKeyhole, ScanText,
 } from "lucide-react";
 import { useState, useMemo } from "react";
-import { TOOL_CATEGORIES, ALL_TOOLS, getToolPath, type Tool } from "@/data/tools";
+import { KEEP_CATEGORIES as TOOL_CATEGORIES, ALL_TOOLS, getToolPath, type Tool } from "@/data/tools";
 
 const CATEGORY_ICONS: Record<string, React.ReactNode> = {
   "math": <Calculator className="w-7 h-7" />,
@@ -65,22 +65,6 @@ const CATEGORY_ICON_SM: Record<string, React.ReactNode> = {
 };
 
 const CATEGORY_ICON_BY_ID: Record<string, React.ReactNode> = {
-  "math": <Calculator className="w-3.5 h-3.5" />,
-  "finance": <DollarSign className="w-3.5 h-3.5" />,
-  "conversion": <Ruler className="w-3.5 h-3.5" />,
-  "time-date": <Clock className="w-3.5 h-3.5" />,
-  "health": <Heart className="w-3.5 h-3.5" />,
-  "construction": <HardHat className="w-3.5 h-3.5" />,
-  "productivity": <Type className="w-3.5 h-3.5" />,
-  "education": <BookOpen className="w-3.5 h-3.5" />,
-  "gaming": <Gamepad2 className="w-3.5 h-3.5" />,
-  "image": <ImageIcon className="w-3.5 h-3.5" />,
-  "pdf": <FileImage className="w-3.5 h-3.5" />,
-  "developer": <Braces className="w-3.5 h-3.5" />,
-  "css-design": <PenTool className="w-3.5 h-3.5" />,
-  "seo": <SearchIcon className="w-3.5 h-3.5" />,
-  "security": <ShieldAlert className="w-3.5 h-3.5" />,
-  "social-media": <Share2 className="w-3.5 h-3.5" />,
 };
 
 const TOOL_ICON_MAP: Record<string, React.ReactNode> = {
@@ -252,7 +236,6 @@ const TOOL_ICON_MAP: Record<string, React.ReactNode> = {
   "shift-schedule-calculator": <Clock className="w-4 h-4" />,
   "deadline-calculator": <AlarmClock className="w-4 h-4" />,
   "study-time-calculator": <Timer className="w-4 h-4" />,
-  "reading-time-calculator": <Timer className="w-4 h-4" />,
   "event-countdown-timer": <AlarmClock className="w-4 h-4" />,
   "hourly-time-calculator": <Clock className="w-4 h-4" />,
   "shift-hours-calculator": <Clock className="w-4 h-4" />,
@@ -305,7 +288,6 @@ const TOOL_ICON_MAP: Record<string, React.ReactNode> = {
   "coin-flip": <Dices className="w-4 h-4" />,
   "random-color-generator": <Palette className="w-4 h-4" />,
   "case-converter": <Type className="w-4 h-4" />,
-  "text-reverser": <Shuffle className="w-4 h-4" />,
   "alphabetical-sort": <ListOrdered className="w-4 h-4" />,
   "palindrome-checker": <Type className="w-4 h-4" />,
   "slug-generator": <Link2 className="w-4 h-4" />,
@@ -313,7 +295,6 @@ const TOOL_ICON_MAP: Record<string, React.ReactNode> = {
   "random-letter-generator": <Dices className="w-4 h-4" />,
   "random-picker": <Dices className="w-4 h-4" />,
   "spin-wheel-generator": <Dices className="w-4 h-4" />,
-  "character-counter": <AlignLeft className="w-4 h-4" />,
   "line-counter": <ListOrdered className="w-4 h-4" />,
   "remove-extra-spaces": <Type className="w-4 h-4" />,
   "sort-text-lines": <ListOrdered className="w-4 h-4" />,
@@ -374,7 +355,6 @@ const TOOL_ICON_MAP: Record<string, React.ReactNode> = {
   "cooking-converter": <Apple className="w-4 h-4" />,
   // New time tools (batch 2)
   "era-calculator": <CalendarDays className="w-4 h-4" />,
-  "unix-timestamp-converter": <Timer className="w-4 h-4" />,
   "zodiac-sign-calculator": <Star className="w-4 h-4" />,
   "chinese-zodiac-calculator": <Star className="w-4 h-4" />,
   "age-in-days-calculator": <CalendarDays className="w-4 h-4" />,
@@ -385,25 +365,13 @@ const TOOL_ICON_MAP: Record<string, React.ReactNode> = {
   "waist-to-hip-ratio-calculator": <Activity className="w-4 h-4" />,
   "keto-calculator": <Apple className="w-4 h-4" />,
   "intermittent-fasting-calculator": <Timer className="w-4 h-4" />,
-  "vo2-max-calculator": <Activity className="w-4 h-4" />,
   // New construction tools (batch 2)
   "rebar-calculator": <Building2 className="w-4 h-4" />,
-  "drywall-calculator": <Building2 className="w-4 h-4" />,
-  "wallpaper-calculator": <SquareStack className="w-4 h-4" />,
-  "mulch-calculator": <Grid3x3 className="w-4 h-4" />,
-  "soil-calculator": <Grid3x3 className="w-4 h-4" />,
   "solar-panel-calculator": <Sun className="w-4 h-4" />,
   "electrical-load-calculator": <Plug className="w-4 h-4" />,
   // New productivity tools (batch 2)
-  "lorem-ipsum-generator": <AlignLeft className="w-4 h-4" />,
-  "qr-code-generator": <QrCode className="w-4 h-4" />,
-  "uuid-generator": <Hash className="w-4 h-4" />,
-  "json-formatter": <Code className="w-4 h-4" />,
-  "base64-encoder-decoder": <Binary className="w-4 h-4" />,
-  "url-encoder-decoder": <Link2 className="w-4 h-4" />,
   "color-picker": <Palette className="w-4 h-4" />,
   "emoji-picker": <Smile className="w-4 h-4" />,
-  "markdown-previewer": <FileText className="w-4 h-4" />,
   // New education tools (batch 2)
   "cgpa-calculator": <BookOpen className="w-4 h-4" />,
   "sat-score-calculator": <BookOpen className="w-4 h-4" />,
@@ -414,9 +382,7 @@ const TOOL_ICON_MAP: Record<string, React.ReactNode> = {
   "genshin-impact-calculator": <Swords className="w-4 h-4" />,
   "cs2-sensitivity-calculator": <Swords className="w-4 h-4" />,
   "pokemon-iv-calculator": <Trophy className="w-4 h-4" />,
-  "dnd-dice-roller": <Dices className="w-4 h-4" />,
   "gaming-fps-calculator": <Gamepad2 className="w-4 h-4" />,
-  "esports-earnings-calculator": <Trophy className="w-4 h-4" />,
   // Image Tools
   "image-resizer": <Maximize2 className="w-4 h-4" />,
   "image-compressor": <Minimize2 className="w-4 h-4" />,
@@ -434,7 +400,6 @@ const TOOL_ICON_MAP: Record<string, React.ReactNode> = {
   "svg-to-png": <FileImage className="w-4 h-4" />,
   "image-background-remover": <Sparkles className="w-4 h-4" />,
   "image-collage-maker": <Layers className="w-4 h-4" />,
-  "qr-code-generator": <QrCode className="w-4 h-4" />,
   "meme-generator": <Smile className="w-4 h-4" />,
   "favicon-generator": <ImageIcon className="w-4 h-4" />,
   "image-pixel-counter": <ScanLine className="w-4 h-4" />,
@@ -456,7 +421,6 @@ const TOOL_ICON_MAP: Record<string, React.ReactNode> = {
   "jpg-to-pdf": <FileUp className="w-4 h-4" />,
   "pdf-sign": <FileSignature className="w-4 h-4" />,
   // Developer Tools
-  "json-formatter": <Braces className="w-4 h-4" />,
   "json-validator": <Braces className="w-4 h-4" />,
   "json-to-csv": <FileCode className="w-4 h-4" />,
   "csv-to-json": <FileCode className="w-4 h-4" />,
@@ -468,19 +432,12 @@ const TOOL_ICON_MAP: Record<string, React.ReactNode> = {
   "javascript-minifier": <FileCode className="w-4 h-4" />,
   "javascript-formatter": <FileCode className="w-4 h-4" />,
   "regex-tester": <Bug className="w-4 h-4" />,
-  "base64-encoder-decoder": <Binary className="w-4 h-4" />,
-  "url-encoder-decoder": <Link2 className="w-4 h-4" />,
   "html-entity-encoder": <FileCode className="w-4 h-4" />,
   "jwt-decoder": <KeyRound className="w-4 h-4" />,
-  "uuid-generator": <Hash className="w-4 h-4" />,
   "xml-formatter": <FileCode className="w-4 h-4" />,
   "sql-formatter": <TerminalSquare className="w-4 h-4" />,
-  "markdown-previewer": <FileText className="w-4 h-4" />,
   "diff-checker": <FileCode className="w-4 h-4" />,
-  "lorem-ipsum-generator": <AlignLeft className="w-4 h-4" />,
-  "slug-generator": <Link2 className="w-4 h-4" />,
   "cron-expression-generator": <Timer className="w-4 h-4" />,
-  "unix-timestamp-converter": <Clock className="w-4 h-4" />,
   "color-code-converter": <Palette className="w-4 h-4" />,
   "hash-generator": <Hash className="w-4 h-4" />,
   "html-to-markdown": <FileCode className="w-4 h-4" />,
@@ -501,7 +458,6 @@ const TOOL_ICON_MAP: Record<string, React.ReactNode> = {
   "css-filter-generator": <Paintbrush className="w-4 h-4" />,
   "color-palette-generator": <Palette className="w-4 h-4" />,
   "color-contrast-checker": <Eye className="w-4 h-4" />,
-  "color-picker": <Pipette className="w-4 h-4" />,
   "hex-to-rgb-converter": <Hexagon className="w-4 h-4" />,
   "rgb-to-hex-converter": <Hexagon className="w-4 h-4" />,
   "tailwind-color-generator": <Palette className="w-4 h-4" />,
@@ -520,11 +476,9 @@ const TOOL_ICON_MAP: Record<string, React.ReactNode> = {
   "canonical-tag-generator": <Tag className="w-4 h-4" />,
   "htaccess-redirect-generator": <FileCode className="w-4 h-4" />,
   "readability-checker": <Eye className="w-4 h-4" />,
-  "word-frequency-counter": <BarChart3 className="w-4 h-4" />,
   "heading-tag-checker": <FileCode className="w-4 h-4" />,
   "favicon-checker": <ImageIcon className="w-4 h-4" />,
   // Security & Encryption
-  "password-strength-checker": <ShieldAlert className="w-4 h-4" />,
   "md5-hash-generator": <Fingerprint className="w-4 h-4" />,
   "sha256-hash-generator": <Fingerprint className="w-4 h-4" />,
   "sha1-hash-generator": <Fingerprint className="w-4 h-4" />,
@@ -541,10 +495,8 @@ const TOOL_ICON_MAP: Record<string, React.ReactNode> = {
   // Social Media Tools
   "twitter-character-counter": <MessageCircle className="w-4 h-4" />,
   "instagram-caption-counter": <MessageCircle className="w-4 h-4" />,
-  "hashtag-generator": <Hash className="w-4 h-4" />,
   "social-media-image-resizer": <ImageIcon className="w-4 h-4" />,
   "youtube-thumbnail-checker": <Film className="w-4 h-4" />,
-  "emoji-picker": <Smile className="w-4 h-4" />,
   "text-to-emoji": <Smile className="w-4 h-4" />,
   "linkedin-post-formatter": <FileText className="w-4 h-4" />,
   "bio-generator": <AtSign className="w-4 h-4" />,
@@ -623,12 +575,7 @@ const CARD_HUES = [
 ];
 
 // Badge labels (cycle through)
-const CARD_BADGES = [
-  "FREE", "\u26A1 POPULAR", "\u2713 VERIFIED", "FREE",
-  "\uD83D\uDD25 HOT", "NEW", "PRO", "\u2605 4.9", "\uD83D\uDEE1 SECURE",
-  "\u2728 TOP", "FAST", "\u2764 LOVED", "EASY", "\u26A1 QUICK",
-  "TRUSTED", "\u2B50 5.0", "BEST", "SMART",
-];
+const CARD_BADGES = ["FREE"];
 
 // Extract subtitle from title (e.g., "Simple Interest Calculator" → ["Simple Interest", "Calculator"])
 function splitToolTitle(title: string): [string, string] {
@@ -702,8 +649,8 @@ export default function Home() {
   return (
     <Layout>
       <SEO
-        title="Free Online Tools - US Online Tools"
-        description={`${totalTools}+ free online tools including calculators, converters, generators, and utilities. No signup required. 100% free at usonlinetools.com.`}
+        title="Free Online Calculators & Converters"
+        description={`${totalTools} free online calculators, converters and generators — concrete, BMI, GPA, mortgage, salary, percentage and more. No signup, runs in your browser.`}
       />
 
       {/* ── HERO ── */}
@@ -937,7 +884,7 @@ export default function Home() {
               Browse by Category
             </h2>
             <p className="text-muted-foreground font-medium mt-2 ml-5">
-              {TOOL_CATEGORIES.length} categories · {totalTools}+ tools total
+              {TOOL_CATEGORIES.length} categories · {totalTools} working tools
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -987,7 +934,7 @@ export default function Home() {
               { icon: <Users className="w-7 h-7" />, color: "bg-[#FF6B35] text-white", title: "No Registration", desc: "Start using any tool instantly. We never ask for your email or personal info." },
               { icon: <ShieldCheck className="w-7 h-7" />, color: "bg-[#00D4AA] text-white", title: "Privacy First", desc: "All tools run in your browser. Your data never leaves your device." },
               { icon: <Smartphone className="w-7 h-7" />, color: "bg-indigo-500 text-white", title: "Mobile Friendly", desc: "Fully responsive. Works perfectly on any phone, tablet, or desktop." },
-              { icon: <Ban className="w-7 h-7" />, color: "bg-red-500 text-white", title: "No Annoying Ads", desc: "Clean, distraction-free experience. No pop-ups or interruptions." },
+              { icon: <Ban className="w-7 h-7" />, color: "bg-red-500 text-white", title: "Free, No Signup", desc: "Every tool is free to use with no account. Pages carry a small number of ads to cover hosting." },
               { icon: <Star className="w-7 h-7" />, color: "bg-pink-500 text-white", title: "Always Growing", desc: "New tools added regularly. Bookmark usonlinetools.com and check back often." },
             ].map(({ icon, color, title, desc }) => (
               <div key={title} className="bg-card border-2 border-border rounded-xl p-6 hover:border-primary transition-colors hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
@@ -1040,18 +987,18 @@ export default function Home() {
             </h2>
             <p className="text-muted-foreground font-medium leading-relaxed mb-4">
               <strong className="text-foreground">US Online Tools</strong> (usonlinetools.com) is your go-to source for free, fast, and private online utilities. Whether you need a{" "}
-              <Link href="/tools/percentage-calculator" className="text-primary font-bold hover:underline">Percentage Calculator</Link>,{" "}
-              <Link href="/tools/password-generator" className="text-primary font-bold hover:underline">Password Generator</Link>,{" "}
-              <Link href="/tools/bmi-calculator" className="text-primary font-bold hover:underline">BMI Calculator</Link>,{" "}
-              <Link href="/tools/loan-emi-calculator" className="text-primary font-bold hover:underline">Loan EMI Calculator</Link>,{" "}
-              <Link href="/tools/color-converter" className="text-primary font-bold hover:underline">Color Converter</Link>, or a{" "}
-              <Link href="/tools/gpa-calculator" className="text-primary font-bold hover:underline">GPA Calculator</Link>{" "}
+              <Link href="/math/online-percentage-calculator" className="text-primary font-bold hover:underline">Percentage Calculator</Link>,{" "}
+              <Link href="/security/online-password-generator" className="text-primary font-bold hover:underline">Password Generator</Link>,{" "}
+              <Link href="/health/online-bmi-calculator" className="text-primary font-bold hover:underline">BMI Calculator</Link>,{" "}
+              <Link href="/finance/online-loan-emi-calculator" className="text-primary font-bold hover:underline">Loan EMI Calculator</Link>,{" "}
+              <Link href="/conversion/color-converter" className="text-primary font-bold hover:underline">Color Converter</Link>, or a{" "}
+              <Link href="/education/online-gpa-calculator" className="text-primary font-bold hover:underline">GPA Calculator</Link>{" "}
               — we have everything covered across {TOOL_CATEGORIES.length} categories.
             </p>
             <p className="text-muted-foreground font-medium leading-relaxed">
-              All tools run entirely in your browser with no data collection, no registration, and no hidden fees. From finance calculators like the{" "}
-              <Link href="/tools/compound-interest-calculator" className="text-primary font-bold hover:underline">Compound Interest Calculator</Link> to gaming tools like the{" "}
-              <Link href="/tools/roblox-tax-calculator" className="text-primary font-bold hover:underline">Roblox Tax Calculator</Link>,{" "}
+              Tools run in your browser with no registration and no hidden fees. We use privacy-respecting analytics and ads; your inputs are not uploaded. From finance calculators like the{" "}
+              <Link href="/finance/online-salary-calculator" className="text-primary font-bold hover:underline">Salary Calculator</Link> to everyday tools like the{" "}
+              <Link href="/math/random-number-generator" className="text-primary font-bold hover:underline">Random Number Generator</Link>,{" "}
               usonlinetools.com is built for everyone.
             </p>
           </div>
