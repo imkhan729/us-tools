@@ -97,16 +97,16 @@ for (const h of HUBS) {
 }
 // Home
 {
-  const body = `<p>30 free online calculators, converters and generators that actually work — concrete, BMI, GPA, mortgage, salary, percentage, JSON formatter and more. No signup; tools run in your browser with US units first.</p>
+  const body = `<p>US Online Tools is a free online tools hub: 30 free tools online — calculators, converters and generators that actually work, from concrete and mortgage to BMI, GPA, salary, percentage and JSON formatting. Online tools free to use with no signup; every tool runs in your browser with US units first, its formula and a worked example.</p><nav><h2>Browse free online tools by category</h2><ul>${HUBS.map((h) => `<li><a href="${h.path}">${esc(h.name)}</a></li>`).join("")}</ul></nav>
 ${HUBS.map((h) => `<section><h2><a href="${h.path}">${esc(h.name)}</a></h2><ul>${TOOLS.filter((t) => t.catPath === h.path).map((t) => `<li><a href="${t.path}">${esc(t.name)}</a></li>`).join("")}</ul></section>`).join("")}
 <section><h2>Frequently asked questions</h2>
 <details><summary>Are the tools really free?</summary><p>Yes. All 30 tools are free with no signup; pages carry a small number of ads to cover hosting.</p></details>
 <details><summary>Do tools upload my data?</summary><p>No. Calculations run locally in your browser; inputs are not sent to our server.</p></details>
 <details><summary>Why only 30 tools?</summary><p>We removed hundreds of placeholder pages in December 2026. Every tool listed now works, with its formula and a worked example.</p></details></section>`;
   urls.unshift(page({
-    path: "/", title: "Free Online Calculators & Converters | US Online Tools",
-    meta: "30 free online calculators, converters and generators — concrete, BMI, GPA, mortgage, salary, percentage and more. No signup, runs in your browser.",
-    h1: "Free Online Calculators and Converters", bodyHtml: body,
+    path: "/", title: "Free Online Tools: Calculators & Converters | US Online Tools",
+    meta: "US Online Tools: 30 free online tools — calculators, converters and generators for concrete, BMI, GPA, mortgage, salary and more. No signup, in your browser.",
+    h1: "Free Online Tools: Calculators and Converters", bodyHtml: body,
     schema: [
       { "@context": "https://schema.org", "@type": "WebSite", name: "US Online Tools", url: SITE, inLanguage: "en-US" },
       { "@context": "https://schema.org", "@type": "Organization", name: "US Online Tools", url: SITE, logo: SITE + "/favicon.svg" },

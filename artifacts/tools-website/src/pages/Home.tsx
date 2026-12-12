@@ -649,8 +649,8 @@ export default function Home() {
   return (
     <Layout>
       <SEO
-        title="Free Online Calculators & Converters"
-        description={`${totalTools} free online calculators, converters and generators — concrete, BMI, GPA, mortgage, salary, percentage and more. No signup, runs in your browser.`}
+        title="Free Online Tools: Calculators & Converters"
+        description={`US Online Tools: ${totalTools} free online tools — calculators, converters and generators for concrete, BMI, GPA, mortgage, salary and more. No signup, in your browser.`}
       />
 
       {/* ── HERO ── */}
@@ -660,15 +660,15 @@ export default function Home() {
           {/* Left */}
           <div>
             <div className="inline-flex items-center gap-2 bg-primary/10 text-primary border-2 border-primary font-bold uppercase text-sm px-4 py-2 rounded-full mb-6">
-              <Zap className="w-4 h-4" /> {totalTools}+ Free Tools — No Signup
+              <Zap className="w-4 h-4" /> {totalTools} Free Online Tools — No Signup
             </div>
             <h1 className="text-5xl md:text-6xl font-black text-foreground tracking-tighter leading-[0.9] uppercase mb-4">
-              YOUR #1 SOURCE FOR{" "}
-              <span className="inline-block bg-primary text-primary-foreground px-3 py-1 rotate-[-1deg] mt-1">FREE</span>{" "}
-              ONLINE TOOLS
+              FREE ONLINE TOOLS:{" "}
+              <span className="inline-block bg-primary text-primary-foreground px-3 py-1 rotate-[-1deg] mt-1">CALCULATORS</span>{" "}
+              & CONVERTERS
             </h1>
             <p className="text-lg text-muted-foreground font-medium mb-6 max-w-lg">
-              Stop bookmarking dozens of sites. US Online Tools brings every calculator, converter, and generator you need — all in one place, always free.
+              US Online Tools is a free online tools hub with 30 working calculators, converters and generators — every tool free, no signup, US units first, formulas and examples on each page.
             </p>
             <div className="flex flex-wrap gap-3">
               <a href="#all-tools" className="px-6 py-3 bg-primary text-primary-foreground font-black uppercase tracking-wider rounded-xl border-2 border-foreground hard-shadow hover:-translate-y-1 transition-transform">
@@ -706,8 +706,8 @@ export default function Home() {
       <section className="bg-foreground text-background py-8 border-b-4 border-primary">
         <div className="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 divide-x divide-background/20">
           {[
-            { number: `${totalTools}+`, label: "Tools Available" },
-            { number: "0", label: "Data Collected" },
+            { number: `${totalTools}`, label: "Working Tools" },
+            { number: "0", label: "Inputs Uploaded" },
             { number: "100%", label: "Free Forever" },
             { number: `${liveTools}`, label: "Live Tools" },
           ].map(({ number, label }) => (
@@ -740,7 +740,7 @@ export default function Home() {
             <h2 className="text-4xl md:text-5xl font-black tracking-tighter text-foreground">
               Find the <span className="text-primary">Perfect Tool</span>
             </h2>
-            <p className="text-muted-foreground font-medium mt-3 text-lg">{totalTools}+ free tools at your fingertips</p>
+            <p className="text-muted-foreground font-medium mt-3 text-lg">{totalTools} free online tools at your fingertips</p>
           </div>
 
           {/* Search bar — elevated glass card */}
@@ -751,7 +751,7 @@ export default function Home() {
               </div>
               <input
                 type="search"
-                placeholder={`Search ${totalTools}+ tools — try 'JSON', 'PDF', 'gradient'...`}
+                placeholder={`Search ${totalTools} free tools — try 'concrete', 'BMI', 'GPA'...`}
                 className="flex-1 bg-transparent py-4 pr-4 text-foreground placeholder:text-muted-foreground font-medium focus:outline-none text-base"
                 value={search}
                 onChange={e => setSearch(e.target.value)}
