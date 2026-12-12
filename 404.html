@@ -43,6 +43,22 @@
     <script type="module" crossorigin src="/assets/index-8zsAQXIr.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-T_wBvtF_.js">
     <link rel="stylesheet" crossorigin href="/assets/index-eC-GWSI2.css">
+      <!-- Google tag (gtag.js) GA4 G-6890H2SDJH -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6890H2SDJH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-6890H2SDJH');
+      document.addEventListener('click', function (e) {
+        var b = e.target && e.target.closest ? e.target.closest('button') : null;
+        if (!b) return;
+        var t = (b.textContent || '').trim();
+        if (b.type === 'submit' || /calculate|convert|generate/i.test(t)) {
+          gtag('event', 'tool_calculate', { page_path: location.pathname });
+        }
+      }, true);
+    </script>
   </head>
   <body>
     <div id="root"></div>

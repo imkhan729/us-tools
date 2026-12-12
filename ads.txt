@@ -1,1 +1,1 @@
-# usonlinetools.com ads.txt — AdSense removed 2026-12-12; Adsterra lines added when units are live.
+# usonlinetools.com ads.txt — AdSense removed 2026-12-12. Adsterra (website 6273844) needs no ads.txt line.

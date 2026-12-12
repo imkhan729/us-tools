@@ -43,6 +43,22 @@
     <script type="module" crossorigin src="/assets/index-8zsAQXIr.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-T_wBvtF_.js">
     <link rel="stylesheet" crossorigin href="/assets/index-eC-GWSI2.css">
+      <!-- Google tag (gtag.js) GA4 G-6890H2SDJH -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6890H2SDJH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-6890H2SDJH');
+      document.addEventListener('click', function (e) {
+        var b = e.target && e.target.closest ? e.target.closest('button') : null;
+        if (!b) return;
+        var t = (b.textContent || '').trim();
+        if (b.type === 'submit' || /calculate|convert|generate/i.test(t)) {
+          gtag('event', 'tool_calculate', { page_path: location.pathname });
+        }
+      }, true);
+    </script>
   </head>
   <body>
     <div id="root"><main class="seo-prerender" aria-labelledby="seo-page-title">
@@ -67,5 +83,30 @@
             <li><a href="/productivity/random-color-generator">Random Color Generator</a></li></ul></nav>
     </main></div>
     <noscript>This site works best with JavaScript enabled.</noscript>
+      <!-- Adsterra (website 6273844): lazy banner + native, no popunder/social/smartlink -->
+    <div id="uot-ad-slot" style="max-width:760px;margin:24px auto;padding:8px;text-align:center;min-height:106px">
+      <div id="uot-ad-banner" style="min-height:90px"></div>
+      <div id="container-dd52782e200b12114dfc29b0a0dd53f7"></div>
+    </div>
+    <script defer>
+    (function(){var loaded=false;function load(){if(loaded)return;loaded=true;
+      var slot=document.getElementById('uot-ad-slot');if(!slot)return;
+      var desktop=window.innerWidth>=768;
+      var cfg=desktop?{key:'9f13eb74e3a4fb0c39089694024057e8',src:'https://bauval.org/22/9f13eb74e3a4fb0c39089694024057e8',height:90,width:728}
+                     :{key:'0cee25a0169af7e8f86eeb3505f88d27',src:'https://bauval.org/22/0cee25a0169af7e8f86eeb3505f88d27',height:50,width:320};
+      var banner=document.getElementById('uot-ad-banner');
+      banner.style.minHeight=cfg.height+'px';
+      window.atOptions={key:cfg.key,format:'iframe',height:cfg.height,width:cfg.width,params:{}};
+      var s=document.createElement('script');s.src=cfg.src;banner.appendChild(s);
+      var n=document.createElement('script');n.async=true;n.setAttribute('data-cfasync','false');
+      n.src='https://breathinggeoff.com/dd52782e200b12114dfc29b0a0dd53f7/invoke.js';slot.appendChild(n);
+      setTimeout(function(){if(!banner.querySelector('iframe'))banner.style.minHeight='0';
+        var c=document.getElementById('container-dd52782e200b12114dfc29b0a0dd53f7');
+        if(c&&!c.children.length&&!banner.querySelector('iframe'))slot.style.minHeight='0';},6000);}
+      var slot=document.getElementById('uot-ad-slot');
+      if('IntersectionObserver' in window&&slot){var io=new IntersectionObserver(function(en){
+        en.forEach(function(x){if(x.isIntersecting){io.disconnect();load();}});},{rootMargin:'400px 0px'});
+        io.observe(slot);}else if('requestIdleCallback' in window){requestIdleCallback(load);}else{setTimeout(load,1500);}})();
+    </script>
   </body>
 </html>
