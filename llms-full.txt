@@ -1,65 +1,179 @@
 # US Online Tools
 > 30 free browser-based calculators, converters and generators. No signup; tools run in your browser.
 
-US Online Tools currently offers 30 working tools across 13 categories. More tools are added only when fully working.
+## Construction & DIY Tools
+- [Concrete Calculator](https://usonlinetools.com/construction/concrete-calculator): Concrete calculator for slabs, footings and posts: get cubic yards, cubic feet and 40, 60 or 80 lb bag counts with waste allowance. Free, no signup.
 
-## Construction & DIY
-- [Concrete Calculator](https://usonlinetools.com/construction/concrete-calculator)
+## Conversion Tools
+- [Color Converter](https://usonlinetools.com/conversion/color-converter): Convert colors between HEX, RGB, HSL and CMYK instantly with a live preview. Paste a hex code and copy any format. Free color converter, no signup.
+- [Temperature Converter](https://usonlinetools.com/conversion/online-temperature-converter): Convert Fahrenheit, Celsius, Kelvin and Rankine instantly. US-first °F default with exact formulas and common reference points. Free, no signup.
+- [Length Converter](https://usonlinetools.com/conversion/online-length-converter): Convert length between feet, inches, yards, miles, meters, centimeters and kilometers with exact factors. Free length converter, US units first.
 
-## Conversion
-- [Color Converter](https://usonlinetools.com/conversion/color-converter)
-- [Temperature Converter](https://usonlinetools.com/conversion/online-temperature-converter)
-- [Length Converter](https://usonlinetools.com/conversion/online-length-converter)
+## CSS & Design Tools
+- [CSS Gradient Generator](https://usonlinetools.com/css-design/css-gradient-generator): Build linear and radial CSS gradients visually and copy clean, validated CSS. Pick colors and angle, preview live. Free gradient generator.
+- [HEX to RGB Converter](https://usonlinetools.com/css-design/hex-to-rgb-converter): Convert HEX to RGB and RGB to HEX instantly with preview and copy buttons. Handles shorthand #RGB and pasted values with spaces. Free, no signup.
 
-## CSS & Design
-- [CSS Gradient Generator](https://usonlinetools.com/css-design/css-gradient-generator)
-- [HEX to RGB Converter](https://usonlinetools.com/css-design/hex-to-rgb-converter)
+## Developer Tools
+- [JSON Formatter](https://usonlinetools.com/developer/online-json-formatter): Format, validate and minify JSON in your browser with clear error messages. Large-integer precision warnings included. Free JSON formatter, no upload.
+- [Lorem Ipsum Generator](https://usonlinetools.com/developer/online-lorem-ipsum-generator): Generate lorem ipsum placeholder text by paragraphs, sentences or words, with optional HTML paragraph tags. Randomized each time. Free generator.
 
-## Developer
-- [JSON Formatter](https://usonlinetools.com/developer/online-json-formatter)
-- [Lorem Ipsum Generator](https://usonlinetools.com/developer/online-lorem-ipsum-generator)
+## Student & Education Tools
+- [GPA Calculator](https://usonlinetools.com/education/online-gpa-calculator): High school and college GPA calculator: enter grades and credits for weighted or unweighted GPA on the 4.0 scale, with AP and Honors bonus options.
 
-## Education
-- [GPA Calculator](https://usonlinetools.com/education/online-gpa-calculator)
+## Finance & Cost Tools
+- [Tip Calculator](https://usonlinetools.com/finance/tip-calculator): Tip calculator with custom percentage and bill splitting: enter the check, tip percent and people to get tip and total per person. Free, no signup.
+- [Discount Calculator](https://usonlinetools.com/finance/discount-calculator): Percent off calculator: enter original price and discount to get sale price and savings, or solve for discount percent or original price. Free, instant.
+- [Loan Payment Calculator](https://usonlinetools.com/finance/online-loan-emi-calculator): Loan payment calculator: monthly payment, total interest and total cost for any principal, APR and term in months or years. Free, no signup.
+- [Simple Interest Calculator](https://usonlinetools.com/finance/online-simple-interest-calculator): Simple interest calculator using I = Prt: enter principal, annual rate and time to get interest earned and total amount. Free with worked example.
+- [Mortgage Payment Calculator](https://usonlinetools.com/finance/online-mortgage-payment-calculator): Mortgage calculator for monthly principal and interest from home price, down payment, rate and term, with total interest. Free estimate, no signup.
+- [Salary to Hourly Calculator](https://usonlinetools.com/finance/online-salary-calculator): Convert salary to hourly pay and back: annual, monthly, biweekly, weekly, daily and hourly using a 2,080-hour US work year. Free salary calculator.
+- [ROI Calculator](https://usonlinetools.com/finance/online-roi-calculator): ROI calculator: total return percentage and annualized return from initial investment, final value and years held. Free with formula and example.
 
-## Finance
-- [Tip Calculator](https://usonlinetools.com/finance/tip-calculator)
-- [Discount Calculator](https://usonlinetools.com/finance/discount-calculator)
-- [Loan EMI Calculator](https://usonlinetools.com/finance/online-loan-emi-calculator)
-- [Simple Interest Calculator](https://usonlinetools.com/finance/online-simple-interest-calculator)
-- [Mortgage Payment Calculator](https://usonlinetools.com/finance/online-mortgage-payment-calculator)
-- [Salary Calculator](https://usonlinetools.com/finance/online-salary-calculator)
-- [ROI Calculator](https://usonlinetools.com/finance/online-roi-calculator)
+## Health & Fitness Tools
+- [BMI Calculator](https://usonlinetools.com/health/online-bmi-calculator): BMI calculator in pounds/inches or kg/cm with WHO category ranges. See your body mass index and healthy weight range. Free, private, no signup.
+- [BMR Calculator](https://usonlinetools.com/health/online-bmr-calculator): BMR calculator using Mifflin-St Jeor in pounds/inches or metric, plus daily calorie needs by activity level (TDEE). Free, no signup.
+- [Body Fat Calculator](https://usonlinetools.com/health/body-fat-calculator): Body fat percentage calculator using the US Navy circumference method (neck, waist, height, plus hips for women) with category ranges. Free, private.
+- [Ovulation Calculator](https://usonlinetools.com/calculators/ovulation-calculator/): Ovulation calculator: estimate ovulation date, fertile window and next period from your last menstrual period and cycle length. Free, private, in-browser.
 
-## Health
-- [BMI Calculator](https://usonlinetools.com/health/online-bmi-calculator)
-- [BMR Calculator](https://usonlinetools.com/health/online-bmr-calculator)
-- [Body Fat Calculator](https://usonlinetools.com/health/body-fat-calculator)
-- [Ovulation Calculator](https://usonlinetools.com/calculators/ovulation-calculator/)
+## Math & Calculators
+- [Percentage Calculator](https://usonlinetools.com/math/online-percentage-calculator): Percentage calculator for percent of a number, percentage increase or decrease, and percent difference, with formulas and examples. Free, instant.
+- [Random Number Generator](https://usonlinetools.com/math/random-number-generator): Generate random numbers between any minimum and maximum, with unique (no-repeat) option and count control. Free random number picker, in-browser.
 
-## Math
-- [Percentage Calculator](https://usonlinetools.com/math/online-percentage-calculator)
-- [Random Number Generator](https://usonlinetools.com/math/random-number-generator)
+## Productivity & Text Tools
+- [Word Counter](https://usonlinetools.com/productivity/online-word-counter): Word counter with characters, sentences, paragraphs, reading and speaking time. Paste text and get instant counts. Free, private, nothing uploaded.
+- [Base64 Encoder/Decoder](https://usonlinetools.com/productivity/base64-encoder-decoder): Encode text to Base64 or decode Base64 back, with UTF-8 and Base64URL support. Runs locally in your browser. Free encoder/decoder, no upload.
 
-## Productivity
-- [Word Counter](https://usonlinetools.com/productivity/online-word-counter)
-- [Base64 Encoder/Decoder](https://usonlinetools.com/productivity/base64-encoder-decoder)
+## Security Tools
+- [Password Generator](https://usonlinetools.com/security/online-password-generator): Generate strong random passwords with crypto-grade randomness, custom length and character sets. Created locally, never uploaded. Free generator.
+- [Password Strength Checker](https://usonlinetools.com/security/password-strength-checker): Check password strength with an entropy estimate and improvement tips. Runs locally — your password is never uploaded. Free strength checker.
 
-## Security
-- [Password Generator](https://usonlinetools.com/security/online-password-generator)
-- [Password Strength Checker](https://usonlinetools.com/security/password-strength-checker)
+## SEO Tools
+- [Meta Tag Generator](https://usonlinetools.com/seo/meta-tag-generator): Generate HTML meta tags — title, description, robots, Open Graph and Twitter cards — with proper escaping. Copy ready-to-paste code. Free generator.
 
-## SEO
-- [Meta Tag Generator](https://usonlinetools.com/seo/meta-tag-generator)
+## Social Media Tools
+- [X (Twitter) Character Counter](https://usonlinetools.com/social-media/twitter-character-counter): Count X (Twitter) characters the way X does: URLs count as 23, wide and emoji characters count double. Check posts against the 280 limit free.
 
-## Social Media
-- [Twitter Character Counter](https://usonlinetools.com/social-media/twitter-character-counter)
+## Time & Date Tools
+- [Age Calculator](https://usonlinetools.com/time-date/online-age-calculator): Age calculator by date of birth: exact age in years, months and days, total days lived, and days until your next birthday. Free, private, instant.
+- [Days Between Dates Calculator](https://usonlinetools.com/time-date/date-difference-calculator): Days between dates calculator: total days, weeks, business days and years-months-days between two dates, leap-year and DST safe. Free, instant.
 
-## Time & Date
-- [Age Calculator](https://usonlinetools.com/time-date/online-age-calculator)
-- [Date Difference Calculator](https://usonlinetools.com/time-date/date-difference-calculator)
+## Formulas and examples
+### Concrete Calculator
+Volume = length × width × thickness (same units). Cubic yards = cubic feet ÷ 27. Bags = volume ÷ bag yield (80 lb ≈ 0.60 ft³, 60 lb ≈ 0.45 ft³, 40 lb ≈ 0.30 ft³).
+Example: A 10 ft × 10 ft slab, 4 in thick: 10 × 10 × 0.333 = 33.3 ft³ = 1.23 yd³. In 80 lb bags: 33.3 ÷ 0.60 = 56 bags; add 10% waste and order about 62 bags or 1.4 yd³ ready-mix.
 
-## About
-- [About](https://usonlinetools.com/about)
-- [Privacy Policy](https://usonlinetools.com/privacy-policy)
-- [Terms of Service](https://usonlinetools.com/terms-of-service)
+### Color Converter
+HEX pairs are base-16 red, green, blue (0–255). HSL derives hue from the max/min channels. CMYK: K = 1 − max(R,G,B); C = (1−R−K)/(1−K), likewise M and Y.
+Example: #FF6B35 = RGB(255, 107, 53). Max is red, giving hue ≈ 16°, saturation 100%, lightness ≈ 60% — HSL(16, 100%, 60%). CMYK ≈ (0%, 58%, 79%, 0%).
+
+### Temperature Converter
+°C = (°F − 32) × 5/9. °F = °C × 9/5 + 32. Kelvin = °C + 273.15. Rankine = °F + 459.67.
+Example: 72°F room temperature: (72 − 32) × 5/9 = 22.2°C, which is 295.4 K. A 350°F oven is 176.7°C — most recipes round to 175°C.
+
+### Length Converter
+All conversions use exact definitions: 1 inch = 2.54 cm, 1 foot = 12 inches = 0.3048 m, 1 mile = 5,280 ft = 1.609344 km.
+Example: 6 feet = 72 inches = 1.8288 m. A 5K run is 5 km = 3.107 miles. A 10 ft board is 3.048 m.
+
+### CSS Gradient Generator
+Output is standard CSS: background: linear-gradient(angle, color1, color2); or radial-gradient(circle, color1, color2). Colors are validated hex values only.
+Example: A sunset header: linear-gradient(90deg, #ff6b35, #f7c548) blends orange to yellow left to right. 135deg runs corner to corner.
+
+### HEX to RGB Converter
+Each HEX pair is a base-16 channel: value = first digit × 16 + second digit. Shorthand #RGB expands each digit twice (#F63 = #FF6633).
+Example: #1E90FF → 1E=30, 90=144, FF=255 → rgb(30, 144, 255), dodger blue. Reverse: rgb(30,144,255) → #1E90FF.
+
+### JSON Formatter
+Formatting parses JSON per RFC 8259 and re-serializes with indentation; minify removes insignificant whitespace. Keys keep their original order.
+Example: {"a":1,"b":[2,3]} formats to a readable tree; minified it returns to 15 characters. Invalid trailing commas are reported with position.
+
+### Lorem Ipsum Generator
+Sentences are assembled randomly from the classic Latin word list with varied length; paragraphs group 3–7 sentences. Optional output wraps paragraphs in <p> tags.
+Example: 3 paragraphs gives roughly 150–250 words of placeholder copy — enough to test a blog layout's line height and measure.
+
+### GPA Calculator
+GPA = Σ(grade points × credits) ÷ Σcredits. A=4.0, B=3.0, C=2.0, D=1.0, F=0. Weighted adds +1.0 for AP/IB and +0.5 for Honors where schools apply it.
+Example: A in 4-credit English (16), B in 3-credit Math (9), A in 3-credit History (12): (16+9+12) ÷ 10 = 3.70 GPA.
+
+### Tip Calculator
+Tip = bill × tip%. Total = bill + tip. Per person = total ÷ people. US norms: 15% standard, 18–20% good service, 25% exceptional.
+Example: $86.40 check, 20% tip, 4 people: tip $17.28, total $103.68, $25.92 each. Rounding up to $26 each leaves a slightly larger tip.
+
+### Discount Calculator
+Sale price = original × (1 − discount%). Savings = original × discount%. Discount% = (1 − sale ÷ original) × 100.
+Example: $120 jacket at 35% off: savings $42, sale price $78. With 8% sales tax on the sale price, checkout is $84.24.
+
+### Loan Payment Calculator
+Monthly payment M = P × r(1+r)^n ÷ ((1+r)^n − 1), where r = APR ÷ 12 and n = number of monthly payments. At 0% APR, M = P ÷ n.
+Example: $25,000 auto loan at 7% APR for 60 months: r = 0.005833, M ≈ $495.03. Total interest ≈ $4,701.80 over the term.
+
+### Simple Interest Calculator
+Interest I = P × r × t (principal × annual rate as decimal × years). Total A = P + I. No compounding.
+Example: $5,000 at 6% simple interest for 3 years: I = 5000 × 0.06 × 3 = $900. Total repaid or earned: $5,900.
+
+### Mortgage Payment Calculator
+Loan P = price − down payment. Monthly M = P × r(1+r)^n ÷ ((1+r)^n − 1), r = annual rate ÷ 12, n = years × 12.
+Example: $400,000 home, 20% down ($80,000), 6.5% for 30 years: loan $320,000, M ≈ $2,022.62/month principal and interest.
+
+### Salary to Hourly Calculator
+Hourly = annual ÷ (hours per week × 52). Full-time standard: 40 × 52 = 2,080 hours. Monthly = annual ÷ 12; biweekly = annual ÷ 26.
+Example: $52,000 salary at 40 hrs/week = $25.00/hour, $4,333.33/month, $2,000 biweekly. $30/hour full-time = $62,400/year.
+
+### ROI Calculator
+ROI = (final − initial) ÷ initial × 100. Annualized = ((final ÷ initial)^(1/years) − 1) × 100.
+Example: $10,000 growing to $15,000 in 5 years: ROI = 50%. Annualized = 1.5^(1/5) − 1 ≈ 8.45% per year.
+
+### BMI Calculator
+BMI = 703 × weight(lb) ÷ height(in)², or kg ÷ m². Categories: under 18.5 underweight, 18.5–24.9 healthy, 25–29.9 overweight, 30+ obesity (WHO).
+Example: 160 lb at 5'9" (69 in): 703 × 160 ÷ 4761 ≈ 23.6, in the healthy range. Healthy weight at 69 in is roughly 125–168 lb.
+
+### BMR Calculator
+Men: BMR = 10×kg + 6.25×cm − 5×age + 5. Women: −161 instead of +5 (Mifflin-St Jeor). TDEE = BMR × activity factor (1.2 sedentary to 1.9 athlete).
+Example: Man, 180 lb (81.6 kg), 5'10" (177.8 cm), age 35: BMR ≈ 816 + 1111 − 175 + 5 = 1,757 kcal/day. Moderately active (×1.55) TDEE ≈ 2,723 kcal.
+
+### Body Fat Calculator
+Men: %BF = 86.010×log10(waist−neck) − 70.041×log10(height) + 36.76 (inches). Women add hips: 163.205×log10(waist+hips−neck) − 97.684×log10(height) − 78.387.
+Example: Man, height 70 in, neck 16 in, waist 34 in: 86.01×log10(18) − 70.04×log10(70) + 36.76 ≈ 17.5% body fat, fitness range.
+
+### Ovulation Calculator
+Ovulation ≈ LMP + (cycle length − 14) days, assuming a 14-day luteal phase. A 28-day cycle ovulates around day 14. Fertile window ≈ ovulation − 5 days through ovulation + 1 day.
+Example: LMP January 1 with a 28-day cycle: ovulation ≈ January 14, fertile window ≈ January 9–15, next period ≈ January 29.
+
+### Percentage Calculator
+Percent of: (p ÷ 100) × n. Change: (new − old) ÷ |old| × 100. Percent difference: |a − b| ÷ ((a + b) ÷ 2) × 100.
+Example: 15% of 240 = 36. From 80 to 100 is +25%. Percent difference between 80 and 100 is 20 ÷ 90 ≈ 22.2%.
+
+### Random Number Generator
+Each draw is uniform over the inclusive integer range [min, max]. Unique mode samples without replacement and cannot exceed the range size.
+Example: Picking 5 unique numbers from 1–69 (Powerball-style white balls) gives 5 distinct values; asking for 70 unique from 1–69 is capped at 69.
+
+### Word Counter
+Words are whitespace-separated tokens. Paragraphs are blocks separated by blank lines. Reading time ≈ words ÷ 200 wpm; speaking ≈ words ÷ 130 wpm.
+Example: A 1,000-word essay is about 5 minutes reading, 7–8 minutes speaking, and roughly 2 double-spaced pages.
+
+### Base64 Encoder/Decoder
+Base64 maps 3 bytes to 4 characters from A–Z, a–z, 0–9, + and /, padded with =. Base64URL swaps +/ for -_ and often drops padding.
+Example: "Hello" encodes to SGVsbG8=. UTF-8 text like "café" encodes its bytes, not just ASCII, and decodes back exactly.
+
+### Password Generator
+Characters are drawn with crypto.getRandomValues using rejection sampling (no modulo bias). Entropy ≈ length × log2(charset size); 16 chars from 94 symbols ≈ 105 bits.
+Example: A 16-character password using upper, lower, digits and symbols has about 105 bits of entropy — infeasible to brute force offline with a strong hash.
+
+### Password Strength Checker
+Entropy ≈ length × log2(effective charset), reduced for common patterns, dictionary words, sequences and repeats. Estimates assume an offline attacker against a fast hash unless stated.
+Example: "password123" scores very low despite 11 characters because it is a top common password. A random 16-character mixed password scores over 100 bits.
+
+### Meta Tag Generator
+Output follows standard HTML head markup with attribute values escaped (&amp; &lt; &gt; &quot;), so quotes in your title cannot break the tag.
+Example: A title with a "quote" is emitted as &quot;quote&quot; inside the attribute, keeping the HTML valid.
+
+### X (Twitter) Character Counter
+X weighted counting: most characters count 1, wide (CJK) and most emoji count 2, and any URL counts as 23 regardless of length (t.co wrapping).
+Example: "Check this out https://example.com/a/very/long/path" counts the link as 23, so the post is about 38 weighted characters, not 60+.
+
+### Age Calculator
+Age is calendar arithmetic from date of birth to today: full years, then full months, then remaining days, leap-year aware. Next birthday is the next anniversary date.
+Example: Born June 15, 2000, on December 12, 2026 you are 26 years, 5 months, 27 days; your next birthday is in 185 days.
+
+### Days Between Dates Calculator
+Day count is exact calendar difference computed in UTC, so daylight-saving shifts never add or drop an hour-day. Business days count Mon–Fri in the interval.
+Example: January 1 to December 31, 2026 is 364 days difference (365 including both endpoints), about 52 weeks, with 260 weekdays.

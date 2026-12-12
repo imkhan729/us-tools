@@ -1,65 +1,58 @@
 # US Online Tools
 > 30 free browser-based calculators, converters and generators. No signup; tools run in your browser.
 
-US Online Tools currently offers 30 working tools across 13 categories. More tools are added only when fully working.
+## Construction & DIY Tools
+- [Concrete Calculator](https://usonlinetools.com/construction/concrete-calculator): Concrete calculator for slabs, footings and posts: get cubic yards, cubic feet and 40, 60 or 80 lb bag counts with waste allowance. Free, no signup.
 
-## Construction & DIY
-- [Concrete Calculator](https://usonlinetools.com/construction/concrete-calculator)
+## Conversion Tools
+- [Color Converter](https://usonlinetools.com/conversion/color-converter): Convert colors between HEX, RGB, HSL and CMYK instantly with a live preview. Paste a hex code and copy any format. Free color converter, no signup.
+- [Temperature Converter](https://usonlinetools.com/conversion/online-temperature-converter): Convert Fahrenheit, Celsius, Kelvin and Rankine instantly. US-first °F default with exact formulas and common reference points. Free, no signup.
+- [Length Converter](https://usonlinetools.com/conversion/online-length-converter): Convert length between feet, inches, yards, miles, meters, centimeters and kilometers with exact factors. Free length converter, US units first.
 
-## Conversion
-- [Color Converter](https://usonlinetools.com/conversion/color-converter)
-- [Temperature Converter](https://usonlinetools.com/conversion/online-temperature-converter)
-- [Length Converter](https://usonlinetools.com/conversion/online-length-converter)
+## CSS & Design Tools
+- [CSS Gradient Generator](https://usonlinetools.com/css-design/css-gradient-generator): Build linear and radial CSS gradients visually and copy clean, validated CSS. Pick colors and angle, preview live. Free gradient generator.
+- [HEX to RGB Converter](https://usonlinetools.com/css-design/hex-to-rgb-converter): Convert HEX to RGB and RGB to HEX instantly with preview and copy buttons. Handles shorthand #RGB and pasted values with spaces. Free, no signup.
 
-## CSS & Design
-- [CSS Gradient Generator](https://usonlinetools.com/css-design/css-gradient-generator)
-- [HEX to RGB Converter](https://usonlinetools.com/css-design/hex-to-rgb-converter)
+## Developer Tools
+- [JSON Formatter](https://usonlinetools.com/developer/online-json-formatter): Format, validate and minify JSON in your browser with clear error messages. Large-integer precision warnings included. Free JSON formatter, no upload.
+- [Lorem Ipsum Generator](https://usonlinetools.com/developer/online-lorem-ipsum-generator): Generate lorem ipsum placeholder text by paragraphs, sentences or words, with optional HTML paragraph tags. Randomized each time. Free generator.
 
-## Developer
-- [JSON Formatter](https://usonlinetools.com/developer/online-json-formatter)
-- [Lorem Ipsum Generator](https://usonlinetools.com/developer/online-lorem-ipsum-generator)
+## Student & Education Tools
+- [GPA Calculator](https://usonlinetools.com/education/online-gpa-calculator): High school and college GPA calculator: enter grades and credits for weighted or unweighted GPA on the 4.0 scale, with AP and Honors bonus options.
 
-## Education
-- [GPA Calculator](https://usonlinetools.com/education/online-gpa-calculator)
+## Finance & Cost Tools
+- [Tip Calculator](https://usonlinetools.com/finance/tip-calculator): Tip calculator with custom percentage and bill splitting: enter the check, tip percent and people to get tip and total per person. Free, no signup.
+- [Discount Calculator](https://usonlinetools.com/finance/discount-calculator): Percent off calculator: enter original price and discount to get sale price and savings, or solve for discount percent or original price. Free, instant.
+- [Loan Payment Calculator](https://usonlinetools.com/finance/online-loan-emi-calculator): Loan payment calculator: monthly payment, total interest and total cost for any principal, APR and term in months or years. Free, no signup.
+- [Simple Interest Calculator](https://usonlinetools.com/finance/online-simple-interest-calculator): Simple interest calculator using I = Prt: enter principal, annual rate and time to get interest earned and total amount. Free with worked example.
+- [Mortgage Payment Calculator](https://usonlinetools.com/finance/online-mortgage-payment-calculator): Mortgage calculator for monthly principal and interest from home price, down payment, rate and term, with total interest. Free estimate, no signup.
+- [Salary to Hourly Calculator](https://usonlinetools.com/finance/online-salary-calculator): Convert salary to hourly pay and back: annual, monthly, biweekly, weekly, daily and hourly using a 2,080-hour US work year. Free salary calculator.
+- [ROI Calculator](https://usonlinetools.com/finance/online-roi-calculator): ROI calculator: total return percentage and annualized return from initial investment, final value and years held. Free with formula and example.
 
-## Finance
-- [Tip Calculator](https://usonlinetools.com/finance/tip-calculator)
-- [Discount Calculator](https://usonlinetools.com/finance/discount-calculator)
-- [Loan EMI Calculator](https://usonlinetools.com/finance/online-loan-emi-calculator)
-- [Simple Interest Calculator](https://usonlinetools.com/finance/online-simple-interest-calculator)
-- [Mortgage Payment Calculator](https://usonlinetools.com/finance/online-mortgage-payment-calculator)
-- [Salary Calculator](https://usonlinetools.com/finance/online-salary-calculator)
-- [ROI Calculator](https://usonlinetools.com/finance/online-roi-calculator)
+## Health & Fitness Tools
+- [BMI Calculator](https://usonlinetools.com/health/online-bmi-calculator): BMI calculator in pounds/inches or kg/cm with WHO category ranges. See your body mass index and healthy weight range. Free, private, no signup.
+- [BMR Calculator](https://usonlinetools.com/health/online-bmr-calculator): BMR calculator using Mifflin-St Jeor in pounds/inches or metric, plus daily calorie needs by activity level (TDEE). Free, no signup.
+- [Body Fat Calculator](https://usonlinetools.com/health/body-fat-calculator): Body fat percentage calculator using the US Navy circumference method (neck, waist, height, plus hips for women) with category ranges. Free, private.
+- [Ovulation Calculator](https://usonlinetools.com/calculators/ovulation-calculator/): Ovulation calculator: estimate ovulation date, fertile window and next period from your last menstrual period and cycle length. Free, private, in-browser.
 
-## Health
-- [BMI Calculator](https://usonlinetools.com/health/online-bmi-calculator)
-- [BMR Calculator](https://usonlinetools.com/health/online-bmr-calculator)
-- [Body Fat Calculator](https://usonlinetools.com/health/body-fat-calculator)
-- [Ovulation Calculator](https://usonlinetools.com/calculators/ovulation-calculator/)
+## Math & Calculators
+- [Percentage Calculator](https://usonlinetools.com/math/online-percentage-calculator): Percentage calculator for percent of a number, percentage increase or decrease, and percent difference, with formulas and examples. Free, instant.
+- [Random Number Generator](https://usonlinetools.com/math/random-number-generator): Generate random numbers between any minimum and maximum, with unique (no-repeat) option and count control. Free random number picker, in-browser.
 
-## Math
-- [Percentage Calculator](https://usonlinetools.com/math/online-percentage-calculator)
-- [Random Number Generator](https://usonlinetools.com/math/random-number-generator)
+## Productivity & Text Tools
+- [Word Counter](https://usonlinetools.com/productivity/online-word-counter): Word counter with characters, sentences, paragraphs, reading and speaking time. Paste text and get instant counts. Free, private, nothing uploaded.
+- [Base64 Encoder/Decoder](https://usonlinetools.com/productivity/base64-encoder-decoder): Encode text to Base64 or decode Base64 back, with UTF-8 and Base64URL support. Runs locally in your browser. Free encoder/decoder, no upload.
 
-## Productivity
-- [Word Counter](https://usonlinetools.com/productivity/online-word-counter)
-- [Base64 Encoder/Decoder](https://usonlinetools.com/productivity/base64-encoder-decoder)
+## Security Tools
+- [Password Generator](https://usonlinetools.com/security/online-password-generator): Generate strong random passwords with crypto-grade randomness, custom length and character sets. Created locally, never uploaded. Free generator.
+- [Password Strength Checker](https://usonlinetools.com/security/password-strength-checker): Check password strength with an entropy estimate and improvement tips. Runs locally — your password is never uploaded. Free strength checker.
 
-## Security
-- [Password Generator](https://usonlinetools.com/security/online-password-generator)
-- [Password Strength Checker](https://usonlinetools.com/security/password-strength-checker)
+## SEO Tools
+- [Meta Tag Generator](https://usonlinetools.com/seo/meta-tag-generator): Generate HTML meta tags — title, description, robots, Open Graph and Twitter cards — with proper escaping. Copy ready-to-paste code. Free generator.
 
-## SEO
-- [Meta Tag Generator](https://usonlinetools.com/seo/meta-tag-generator)
+## Social Media Tools
+- [X (Twitter) Character Counter](https://usonlinetools.com/social-media/twitter-character-counter): Count X (Twitter) characters the way X does: URLs count as 23, wide and emoji characters count double. Check posts against the 280 limit free.
 
-## Social Media
-- [Twitter Character Counter](https://usonlinetools.com/social-media/twitter-character-counter)
-
-## Time & Date
-- [Age Calculator](https://usonlinetools.com/time-date/online-age-calculator)
-- [Date Difference Calculator](https://usonlinetools.com/time-date/date-difference-calculator)
-
-## About
-- [About](https://usonlinetools.com/about)
-- [Privacy Policy](https://usonlinetools.com/privacy-policy)
-- [Terms of Service](https://usonlinetools.com/terms-of-service)
+## Time & Date Tools
+- [Age Calculator](https://usonlinetools.com/time-date/online-age-calculator): Age calculator by date of birth: exact age in years, months and days, total days lived, and days until your next birthday. Free, private, instant.
+- [Days Between Dates Calculator](https://usonlinetools.com/time-date/date-difference-calculator): Days between dates calculator: total days, weeks, business days and years-months-days between two dates, leap-year and DST safe. Free, instant.
