@@ -1,5 +1,5 @@
 # US Online Tools
-> 40 free browser-based calculators, converters and generators. No signup; tools run in your browser.
+> 61 free browser-based calculators, converters and generators. No signup; tools run in your browser.
 
 ## Construction & DIY Tools
 - [Concrete Calculator](https://usonlinetools.com/construction/concrete-calculator): Concrete calculator for slabs, footings and posts: get cubic yards, cubic feet and 40, 60 or 80 lb bag counts with waste allowance. Free, no signup.
@@ -9,6 +9,17 @@
 - [Topsoil & Raised Bed Soil Calculator](https://usonlinetools.com/construction/soil-calculator): Soil calculator for raised beds and garden areas: cubic yards, cubic feet and bag counts from bed dimensions, with settling allowance. Free estimate.
 - [Paver Calculator](https://usonlinetools.com/construction/paver-calculator): Paver calculator: patio size and paver dimensions to paver count, base gravel tons, bedding sand and edge restraint, with waste. Free DIY estimate.
 - [Drywall Calculator](https://usonlinetools.com/construction/drywall-calculator): Drywall calculator: sheets of 4x8 or 4x12, joint compound, tape and screws from wall area, with waste allowance and stated assumptions. Free estimate.
+- [Lumber Calculator](https://usonlinetools.com/construction/lumber-calculator): Lumber calculator: pick 2x4, 2x6 or other board sizes, enter length and quantity to get board feet, linear feet and cost at your price per board foot.
+- [Board Foot Calculator](https://usonlinetools.com/construction/board-foot-calculator): Board foot calculator: enter thickness, width and length to get board feet per board, total board feet and cost. Formula and worked example included.
+- [Deck Calculator](https://usonlinetools.com/construction/deck-area-calculator): Deck calculator: enter deck size to estimate deck boards, joists, posts, concrete bags and screws, with waste allowance and stated assumptions. Free.
+- [Stair Calculator](https://usonlinetools.com/construction/stair-calculator): Stair calculator: enter total rise and tread depth to get riser count, actual riser height, total run, stringer length and stair angle. Free tool.
+- [Tile Calculator](https://usonlinetools.com/construction/tile-calculator): Tile calculator: enter floor area and tile size to get tiles needed, boxes, thinset bags and grout pounds, with waste allowance. Free and instant.
+- [Flooring Calculator](https://usonlinetools.com/construction/flooring-calculator): Flooring calculator: enter room size to get square feet needed, boxes of flooring and underlayment rolls, including a waste allowance. Free tool.
+- [Paint Calculator](https://usonlinetools.com/construction/paint-calculator): Paint calculator for rooms and walls: deduct doors and windows, set coats and coverage, and get exact gallons, quarts to buy and primer. Free, no signup.
+- [Insulation Calculator](https://usonlinetools.com/construction/insulation-calculator): Insulation calculator for batts, rolls and blown-in: enter area and R-value or package coverage to get packages or bags with waste. Free, no signup.
+- [Brick Calculator](https://usonlinetools.com/construction/brick-calculator): Brick calculator for walls: enter length, height and brick size to get bricks per square foot, total bricks with waste and mortar bags. Free, no signup.
+- [Concrete Block Calculator](https://usonlinetools.com/construction/concrete-block-calculator): Concrete block calculator: enter wall length and height to get 8x8x16 CMU block count with waste, mortar bags and courses. Free estimate, no signup.
+- [Rebar Calculator](https://usonlinetools.com/construction/rebar-calculator): Rebar calculator for slabs: spacing and bar size to bars each direction, total linear feet, 20 ft pieces and weight in pounds. Free, no signup.
 
 ## Conversion Tools
 - [Color Converter](https://usonlinetools.com/conversion/color-converter): Convert colors between HEX, RGB, HSL and CMYK instantly with a live preview. Paste a hex code and copy any format. Free color converter, no signup.
@@ -28,6 +39,8 @@
 ## Student & Education Tools
 - [GPA Calculator](https://usonlinetools.com/education/online-gpa-calculator): High school and college GPA calculator: enter grades and credits for weighted or unweighted GPA on the 4.0 scale, with AP and Honors bonus options.
 - [Final Grade Calculator](https://usonlinetools.com/education/final-grade-calculator): Final grade calculator: what score you need on the final exam from your current grade, desired grade and final weight. Free, with impossible-case handling.
+- [Weighted Grade Calculator](https://usonlinetools.com/education/weighted-grade-calculator): Weighted grade calculator: enter each category grade and weight to get your overall percentage and letter grade, even if weights do not total 100%.
+- [Grade Calculator](https://usonlinetools.com/education/grade-calculator): Grade calculator: turn points earned out of total points into a percentage and letter grade, add assignments, and see points needed for the next grade.
 
 ## Finance & Cost Tools
 - [Tip Calculator](https://usonlinetools.com/finance/tip-calculator): Tip calculator with custom percentage and bill splitting: enter the check, tip percent and people to get tip and total per person. Free, no signup.
@@ -37,6 +50,9 @@
 - [Mortgage Payment Calculator](https://usonlinetools.com/finance/online-mortgage-payment-calculator): Mortgage calculator for monthly principal and interest from home price, down payment, rate and term, with total interest. Free estimate, no signup.
 - [Salary to Hourly Calculator](https://usonlinetools.com/finance/online-salary-calculator): Convert salary to hourly pay and back: annual, monthly, biweekly, weekly, daily and hourly using a 2,080-hour US work year. Free salary calculator.
 - [ROI Calculator](https://usonlinetools.com/finance/online-roi-calculator): ROI calculator: total return percentage and annualized return from initial investment, final value and years held. Free with formula and example.
+- [Markup Calculator](https://usonlinetools.com/finance/markup-calculator): Markup calculator: enter product cost and markup percentage to get the selling price, profit per item and the equivalent gross margin. Free, no signup.
+- [Profit Margin Calculator](https://usonlinetools.com/finance/profit-margin-calculator): Profit margin calculator: enter revenue and cost to get gross profit, profit margin percentage and markup percentage, with the difference explained.
+- [Break-Even Calculator](https://usonlinetools.com/finance/break-even-calculator): Break-even calculator: enter fixed costs, price per unit and variable cost to find break-even units and revenue needed to cover all your costs. Free.
 
 ## Health & Fitness Tools
 - [BMI Calculator](https://usonlinetools.com/health/online-bmi-calculator): BMI calculator in pounds/inches or kg/cm with WHO category ranges. See your body mass index and healthy weight range. Free, private, no signup.
@@ -47,6 +63,8 @@
 ## Math & Calculators
 - [Percentage Calculator](https://usonlinetools.com/math/online-percentage-calculator): Percentage calculator for percent of a number, percentage increase or decrease, and percent difference, with formulas and examples. Free, instant.
 - [Random Number Generator](https://usonlinetools.com/math/random-number-generator): Generate random numbers between any minimum and maximum, with unique (no-repeat) option and count control. Free random number picker, in-browser.
+- [Percent Error Calculator](https://usonlinetools.com/math/percent-error-calculator): Percent error calculator: compare an experimental value with the accepted value to get percent error, signed error and absolute error instantly, free.
+- [Fraction Calculator](https://usonlinetools.com/math/fraction-calculator): Fraction calculator: add, subtract, multiply and divide fractions and mixed numbers with step-by-step working, simplified result and decimal. Free online.
 
 ## Productivity & Text Tools
 - [Word Counter](https://usonlinetools.com/productivity/online-word-counter): Word counter with characters, sentences, paragraphs, reading and speaking time. Paste text and get instant counts. Free, private, nothing uploaded.
@@ -66,3 +84,8 @@
 - [Age Calculator](https://usonlinetools.com/time-date/online-age-calculator): Age calculator by date of birth: exact age in years, months and days, total days lived, and days until your next birthday. Free, private, instant.
 - [Days Between Dates Calculator](https://usonlinetools.com/time-date/date-difference-calculator): Days between dates calculator: total days, weeks, business days and years-months-days between two dates, leap-year and DST safe. Free, instant.
 - [Business Days Calculator](https://usonlinetools.com/time-date/business-days-calculator): Business days calculator excluding weekends and US federal holidays, with observed-holiday rules and a holiday list for your range. Free, instant.
+- [Work Hours Calculator](https://usonlinetools.com/time-date/work-hours-calculator): Work hours calculator with lunch breaks: enter clock in and out times to get paid hours per day, weekly hours and overtime pay over 40 hours. Free.
+
+## Gaming Calculators
+- [Minecraft Circle Generator](https://usonlinetools.com/gaming/minecraft-circle-calculator): Minecraft circle generator: pick a diameter and get a block-by-block circle pattern with outline and filled block counts. Copy the pattern as text.
+- [Minecraft Nether Portal Calculator](https://usonlinetools.com/gaming/minecraft-nether-portal-calculator): Minecraft Nether portal calculator: convert Overworld X and Z coordinates to Nether coordinates and back using the 8-to-1 ratio. Free, no signup needed.

@@ -1,5 +1,5 @@
 # US Online Tools
-> 40 free browser-based calculators, converters and generators. No signup; tools run in your browser.
+> 61 free browser-based calculators, converters and generators. No signup; tools run in your browser.
 
 ## Construction & DIY Tools
 - [Concrete Calculator](https://usonlinetools.com/construction/concrete-calculator): Concrete calculator for slabs, footings and posts: get cubic yards, cubic feet and 40, 60 or 80 lb bag counts with waste allowance. Free, no signup.
@@ -9,6 +9,17 @@
 - [Topsoil & Raised Bed Soil Calculator](https://usonlinetools.com/construction/soil-calculator): Soil calculator for raised beds and garden areas: cubic yards, cubic feet and bag counts from bed dimensions, with settling allowance. Free estimate.
 - [Paver Calculator](https://usonlinetools.com/construction/paver-calculator): Paver calculator: patio size and paver dimensions to paver count, base gravel tons, bedding sand and edge restraint, with waste. Free DIY estimate.
 - [Drywall Calculator](https://usonlinetools.com/construction/drywall-calculator): Drywall calculator: sheets of 4x8 or 4x12, joint compound, tape and screws from wall area, with waste allowance and stated assumptions. Free estimate.
+- [Lumber Calculator](https://usonlinetools.com/construction/lumber-calculator): Lumber calculator: pick 2x4, 2x6 or other board sizes, enter length and quantity to get board feet, linear feet and cost at your price per board foot.
+- [Board Foot Calculator](https://usonlinetools.com/construction/board-foot-calculator): Board foot calculator: enter thickness, width and length to get board feet per board, total board feet and cost. Formula and worked example included.
+- [Deck Calculator](https://usonlinetools.com/construction/deck-area-calculator): Deck calculator: enter deck size to estimate deck boards, joists, posts, concrete bags and screws, with waste allowance and stated assumptions. Free.
+- [Stair Calculator](https://usonlinetools.com/construction/stair-calculator): Stair calculator: enter total rise and tread depth to get riser count, actual riser height, total run, stringer length and stair angle. Free tool.
+- [Tile Calculator](https://usonlinetools.com/construction/tile-calculator): Tile calculator: enter floor area and tile size to get tiles needed, boxes, thinset bags and grout pounds, with waste allowance. Free and instant.
+- [Flooring Calculator](https://usonlinetools.com/construction/flooring-calculator): Flooring calculator: enter room size to get square feet needed, boxes of flooring and underlayment rolls, including a waste allowance. Free tool.
+- [Paint Calculator](https://usonlinetools.com/construction/paint-calculator): Paint calculator for rooms and walls: deduct doors and windows, set coats and coverage, and get exact gallons, quarts to buy and primer. Free, no signup.
+- [Insulation Calculator](https://usonlinetools.com/construction/insulation-calculator): Insulation calculator for batts, rolls and blown-in: enter area and R-value or package coverage to get packages or bags with waste. Free, no signup.
+- [Brick Calculator](https://usonlinetools.com/construction/brick-calculator): Brick calculator for walls: enter length, height and brick size to get bricks per square foot, total bricks with waste and mortar bags. Free, no signup.
+- [Concrete Block Calculator](https://usonlinetools.com/construction/concrete-block-calculator): Concrete block calculator: enter wall length and height to get 8x8x16 CMU block count with waste, mortar bags and courses. Free estimate, no signup.
+- [Rebar Calculator](https://usonlinetools.com/construction/rebar-calculator): Rebar calculator for slabs: spacing and bar size to bars each direction, total linear feet, 20 ft pieces and weight in pounds. Free, no signup.
 
 ## Conversion Tools
 - [Color Converter](https://usonlinetools.com/conversion/color-converter): Convert colors between HEX, RGB, HSL and CMYK instantly with a live preview. Paste a hex code and copy any format. Free color converter, no signup.
@@ -28,6 +39,8 @@
 ## Student & Education Tools
 - [GPA Calculator](https://usonlinetools.com/education/online-gpa-calculator): High school and college GPA calculator: enter grades and credits for weighted or unweighted GPA on the 4.0 scale, with AP and Honors bonus options.
 - [Final Grade Calculator](https://usonlinetools.com/education/final-grade-calculator): Final grade calculator: what score you need on the final exam from your current grade, desired grade and final weight. Free, with impossible-case handling.
+- [Weighted Grade Calculator](https://usonlinetools.com/education/weighted-grade-calculator): Weighted grade calculator: enter each category grade and weight to get your overall percentage and letter grade, even if weights do not total 100%.
+- [Grade Calculator](https://usonlinetools.com/education/grade-calculator): Grade calculator: turn points earned out of total points into a percentage and letter grade, add assignments, and see points needed for the next grade.
 
 ## Finance & Cost Tools
 - [Tip Calculator](https://usonlinetools.com/finance/tip-calculator): Tip calculator with custom percentage and bill splitting: enter the check, tip percent and people to get tip and total per person. Free, no signup.
@@ -37,6 +50,9 @@
 - [Mortgage Payment Calculator](https://usonlinetools.com/finance/online-mortgage-payment-calculator): Mortgage calculator for monthly principal and interest from home price, down payment, rate and term, with total interest. Free estimate, no signup.
 - [Salary to Hourly Calculator](https://usonlinetools.com/finance/online-salary-calculator): Convert salary to hourly pay and back: annual, monthly, biweekly, weekly, daily and hourly using a 2,080-hour US work year. Free salary calculator.
 - [ROI Calculator](https://usonlinetools.com/finance/online-roi-calculator): ROI calculator: total return percentage and annualized return from initial investment, final value and years held. Free with formula and example.
+- [Markup Calculator](https://usonlinetools.com/finance/markup-calculator): Markup calculator: enter product cost and markup percentage to get the selling price, profit per item and the equivalent gross margin. Free, no signup.
+- [Profit Margin Calculator](https://usonlinetools.com/finance/profit-margin-calculator): Profit margin calculator: enter revenue and cost to get gross profit, profit margin percentage and markup percentage, with the difference explained.
+- [Break-Even Calculator](https://usonlinetools.com/finance/break-even-calculator): Break-even calculator: enter fixed costs, price per unit and variable cost to find break-even units and revenue needed to cover all your costs. Free.
 
 ## Health & Fitness Tools
 - [BMI Calculator](https://usonlinetools.com/health/online-bmi-calculator): BMI calculator in pounds/inches or kg/cm with WHO category ranges. See your body mass index and healthy weight range. Free, private, no signup.
@@ -47,6 +63,8 @@
 ## Math & Calculators
 - [Percentage Calculator](https://usonlinetools.com/math/online-percentage-calculator): Percentage calculator for percent of a number, percentage increase or decrease, and percent difference, with formulas and examples. Free, instant.
 - [Random Number Generator](https://usonlinetools.com/math/random-number-generator): Generate random numbers between any minimum and maximum, with unique (no-repeat) option and count control. Free random number picker, in-browser.
+- [Percent Error Calculator](https://usonlinetools.com/math/percent-error-calculator): Percent error calculator: compare an experimental value with the accepted value to get percent error, signed error and absolute error instantly, free.
+- [Fraction Calculator](https://usonlinetools.com/math/fraction-calculator): Fraction calculator: add, subtract, multiply and divide fractions and mixed numbers with step-by-step working, simplified result and decimal. Free online.
 
 ## Productivity & Text Tools
 - [Word Counter](https://usonlinetools.com/productivity/online-word-counter): Word counter with characters, sentences, paragraphs, reading and speaking time. Paste text and get instant counts. Free, private, nothing uploaded.
@@ -66,6 +84,11 @@
 - [Age Calculator](https://usonlinetools.com/time-date/online-age-calculator): Age calculator by date of birth: exact age in years, months and days, total days lived, and days until your next birthday. Free, private, instant.
 - [Days Between Dates Calculator](https://usonlinetools.com/time-date/date-difference-calculator): Days between dates calculator: total days, weeks, business days and years-months-days between two dates, leap-year and DST safe. Free, instant.
 - [Business Days Calculator](https://usonlinetools.com/time-date/business-days-calculator): Business days calculator excluding weekends and US federal holidays, with observed-holiday rules and a holiday list for your range. Free, instant.
+- [Work Hours Calculator](https://usonlinetools.com/time-date/work-hours-calculator): Work hours calculator with lunch breaks: enter clock in and out times to get paid hours per day, weekly hours and overtime pay over 40 hours. Free.
+
+## Gaming Calculators
+- [Minecraft Circle Generator](https://usonlinetools.com/gaming/minecraft-circle-calculator): Minecraft circle generator: pick a diameter and get a block-by-block circle pattern with outline and filled block counts. Copy the pattern as text.
+- [Minecraft Nether Portal Calculator](https://usonlinetools.com/gaming/minecraft-nether-portal-calculator): Minecraft Nether portal calculator: convert Overworld X and Z coordinates to Nether coordinates and back using the 8-to-1 ratio. Free, no signup needed.
 
 ## Formulas and examples
 ### Concrete Calculator
@@ -227,3 +250,87 @@ Example: Current 88%, want 90%, final worth 25%: needed = (90 − 88×0.75) ÷ 0
 ### Drywall Calculator
 Sheets = wall area × (1 + waste%) ÷ sheet area (4×8 = 32 ft², 4×12 = 48 ft²), rounded up. Mud ≈1 gal per 100 ft²; tape ≈0.5 linear ft per ft²; screws ≈1 per ft².
 Example: One 12 × 8 ft wall (96 ft²), 10% waste, 4×8 sheets: 4 sheets, about 1.1 gal compound, 53 ft tape, 106 screws.
+
+### Lumber Calculator
+Board feet per board = nominal thickness (in) × nominal width (in) × length (ft) ÷ 12. Total = BF per board × quantity. Cost = total BF × price per board foot. Linear feet = length × quantity.
+Example: Twenty 2x6 boards, 8 ft long: each is 2 × 6 × 8 ÷ 12 = 8.00 board feet, totaling 160 board feet and 160 linear feet. At $1.20 per board foot that is $192.00 ($9.60 per board).
+
+### Board Foot Calculator
+Board feet = thickness (in) × width (in) × length (ft) ÷ 12, equivalently thickness × width × length (in) ÷ 144. One board foot = 144 cubic inches. Cost = total BF × price per board foot.
+Example: Five boards, 2 in thick × 8 in wide × 10 ft long: each is 2 × 8 × 10 ÷ 12 = 13.33 board feet, totaling 66.67 board feet. At $3.50 per board foot that is $233.33.
+
+### Deck Calculator
+Board rows = deck width (in) ÷ (board width + gap), rounded up; boards to buy adds waste %. Joists = deck length (in) ÷ spacing + 1. Posts on a grid no wider than 8 ft; 1 × 80 lb concrete bag per post; screws = 2 per board-joist crossing plus waste.
+Example: 16 × 12 ft deck, 5.5 in boards, 1/8 in gap: 144 ÷ 5.625 = 26 board rows (buy 29 with 10% waste, 416 linear ft). Joists at 16 in on center: 192 ÷ 16 + 1 = 13. Posts: 2 × 3 = 6, with 6 concrete bags and about 744 screws including waste.
+
+### Stair Calculator
+Risers = total rise ÷ target riser height, rounded; actual riser = total rise ÷ risers. Treads = risers − 1. Total run = treads × tread depth. Stringer length = √(total rise² + total run²). Angle = atan(rise ÷ run).
+Example: 108 in (9 ft) rise, 7.5 in target riser: 108 ÷ 7.5 = 14.4, so 14 risers at 7.71 in each and 13 treads. At 10.5 in treads the run is 136.5 in (11.38 ft), stringer diagonal 174.06 in (14.50 ft — buy 16 ft boards), angle about 38.4°.
+
+### Tile Calculator
+Tiles = area × (1 + waste %) ÷ tile area (sq ft), rounded up; boxes = tiles ÷ tiles per box, rounded up. Thinset bags = area with waste ÷ 55 sq ft per 50 lb bag. Grout ≈ 0.20–0.30 lb per sq ft depending on tile size.
+Example: 10 × 8 ft floor = 80 sq ft; with 10% waste, 88 sq ft. A 12x24 in tile covers 2 sq ft, so 44 tiles — 9 boxes at 5 per box. Thinset: 2 × 50 lb bags. Grout at ~0.20 lb/sq ft: about 17.6 lb, one 25 lb bag.
+
+### Flooring Calculator
+Square feet needed = room area × (1 + waste %). Boxes = sq ft needed ÷ sq ft per box, rounded up. Underlayment sq ft matches the waste-adjusted area; rolls = underlayment sq ft ÷ 100 sq ft per roll, rounded up.
+Example: 12 × 10 ft room = 120 sq ft; with 10% waste, 132 sq ft needed. At 20 sq ft per box that is 6.6, so 7 boxes covering 140 sq ft. Underlayment: 132 sq ft = 2 rolls at 100 sq ft per roll.
+
+### Paint Calculator
+Wall area = 2 × (length + width) × height, minus 21 sq ft per door and 15 sq ft per window. Gallons = paintable area × coats ÷ coverage (350 or 400 sq ft/gal). Primer ≈ area ÷ 300 sq ft/gal, 1 coat.
+Example: A 12 × 10 ft room with 8 ft ceilings has 2 × (12 + 10) × 8 = 352 sq ft of wall. Deduct 1 door (21) and 2 windows (30) for 301 sq ft paintable. Two coats at 350 sq ft/gal need 301 × 2 ÷ 350 = 1.72 gallons, so buy 1 gallon + 3 quarts (or simply 2 gallons and keep the extra for touch-ups). Primer at ~300 sq ft/gal is about 1.00 gallon.
+
+### Insulation Calculator
+Packages/bags = area × (1 + waste %) ÷ coverage, rounded up. Batts use package coverage (default ~106 sq ft for R-13 15 in). Blown-in estimate: R-19/30/38/49 ≈ 90/60/48/37 sq ft per bag.
+Example: A 20 × 15 ft area is 300 sq ft. With 10% waste that is 330 sq ft; at 106 sq ft per package of R-13 batts you need 330 ÷ 106 = 3.11, so 4 packages. Blown-in instead: a 1,000 sq ft attic at R-30 with 10% waste is 1,100 ÷ 60 ≈ 19 bags by the estimate table — confirm against the bag's coverage chart.
+
+### Brick Calculator
+Bricks = wall area × bricks per sq ft (modular 6.75, queen 6.00, king 4.80, standard ~6.55, joint included) × (1 + waste %). Mortar estimate ≈ bricks ÷ 37 per 80 lb bag for modular, scaled by brick size.
+Example: A 20 × 8 ft wall is 160 sq ft. In modular brick at 6.75 per sq ft that is 1,080 bricks; with 10% waste, order 1,188. Mortar at roughly 37 bricks per 80 lb bag is 1,080 ÷ 37 ≈ 30 bags (estimate). The same wall in king brick (4.80/sq ft) needs 768 bricks, or 845 with waste.
+
+### Concrete Block Calculator
+Blocks = wall area × 1.125 per sq ft (16×8 in face module incl. 3/8 in joint) × (1 + waste %). Mortar estimate ≈ blocks in wall ÷ 13 per 80 lb bag. Courses = height(in) ÷ 8.
+Example: A 20 × 8 ft wall is 160 sq ft. At 1.125 blocks per sq ft that is 180 blocks — 12 courses of 15 — and 198 to order with 10% waste. Mortar at roughly 13 blocks per 80 lb bag is 180 ÷ 13 ≈ 14 bags.
+
+### Rebar Calculator
+Bars per direction = floor(dimension in inches ÷ spacing) + 1. Linear ft = lengthwise bars × length + crosswise bars × width. Sticks = linear ft × (1 + lap/waste %) ÷ stick length, rounded up. Weight = linear ft × lb/ft (#3 0.376, #4 0.668, #5 1.043, #6 1.502).
+Example: A 20 × 12 ft slab at 18 in spacing both ways: lengthwise bars = floor(144 ÷ 18) + 1 = 9 bars of 20 ft (180 ft); crosswise = floor(240 ÷ 18) + 1 = 14 bars of 12 ft (168 ft). Total 348 linear ft of #4 at 0.668 lb/ft weighs about 232.5 lb. With 10% for laps and cuts (382.8 ft), buy 20 sticks of 20 ft.
+
+### Weighted Grade Calculator
+Weighted grade = Σ(grade × weight) ÷ Σ(weight). Dividing by the total weight entered normalizes the result when the weights do not sum to 100.
+Example: Homework 90% (weight 20%), Quizzes 85% (20%), Tests 88% (40%), Final 92% (20%): (90 × 20 + 85 × 20 + 88 × 40 + 92 × 20) ÷ 100 = 8,860 ÷ 100 = 88.6%, a B.
+
+### Grade Calculator
+Percentage = points earned ÷ total points × 100. Assignment-list mode sums earned and total points across all rows first. Points to the next letter = next cutoff % × total points − points earned.
+Example: 42 out of 50 points: 42 ÷ 50 × 100 = 84.0%, a B. An A needs 90% × 50 = 45 points, so 3 more points would reach it. The assignment list 18/20 + 24/30 sums to the same 42/50.
+
+### Percent Error Calculator
+Percent error = |experimental − accepted| ÷ |accepted| × 100. Signed error = experimental − accepted. Absolute error = |experimental − accepted|.
+Example: Measured g = 9.70 m/s² against the accepted 9.81 m/s²: absolute error |9.70 − 9.81| = 0.11, percent error 0.11 ÷ 9.81 × 100 = 1.12%, signed error −0.11 (measured low).
+
+### Fraction Calculator
+Convert mixed numbers to improper fractions. Add/subtract over the least-common-multiple common denominator; multiply numerator × numerator and denominator × denominator; divide by multiplying by the reciprocal. Reduce the result by the greatest common divisor.
+Example: 1 1/2 + 3/4 = 3/2 + 3/4. Common denominator of 2 and 4 is 4, so 3/2 = 6/4 and 6/4 + 3/4 = 9/4 = 2 1/4 = 2.25.
+
+### Work Hours Calculator
+Paid hours per day = (clock out − clock in) − unpaid lunch. Weekly hours = paid hours × days per week. Weekly pay = regular hours × rate + hours over 40 × rate × 1.5.
+Example: 9:00 AM to 5:00 PM with a 30-minute lunch: 8 − 0.5 = 7.5 paid hours a day, 37.5 hours over 5 days. At $20/hour that is $750 gross; a sixth day makes 45 hours and $950 with overtime.
+
+### Markup Calculator
+Selling price = cost × (1 + markup ÷ 100). Profit = price − cost. Margin = profit ÷ price × 100, equivalently margin = markup ÷ (100 + markup).
+Example: A $40 cost with a 50% markup: price = $40 × 1.50 = $60, profit $20, and margin = $20 ÷ $60 = 33.3% — not 50%. A 100% markup (keystone) doubles cost for a 50% margin.
+
+### Profit Margin Calculator
+Gross profit = revenue − cost. Margin = gross profit ÷ revenue × 100. Markup = gross profit ÷ cost × 100. Price for a target margin = cost ÷ (1 − margin).
+Example: Revenue $100, cost $60: gross profit $40, margin = $40 ÷ $100 = 40%, markup = $40 ÷ $60 = 66.7%. For a 50% margin the price must be $60 ÷ 0.50 = $120.
+
+### Break-Even Calculator
+Contribution per unit = price − variable cost per unit. Break-even units = fixed costs ÷ contribution per unit, rounded up. Break-even revenue = break-even units × price.
+Example: Fixed costs $10,000, price $50, variable cost $30: contribution is $20, so break-even is $10,000 ÷ $20 = 500 units and $25,000 revenue. Raising price to $55 drops break-even to 400 units.
+
+### Minecraft Circle Generator
+A block is inside the circle when its center is within radius + 0.5 blocks of the center, where radius = (diameter − 1) ÷ 2. The outline is every inside block touching empty space.
+Example: A 9-block diameter circle: 5-block flat top and bottom runs, outline 24 blocks per layer, filled disc 69 blocks. A 15-block circle takes 40 outline blocks or 177 filled.
+
+### Minecraft Nether Portal Calculator
+Overworld to Nether: divide X and Z by 8. Nether to Overworld: multiply X and Z by 8. Y is not scaled. Fractional block coordinates are floored toward negative infinity.
+Example: Overworld X 800, Z -400 divides to Nether X 100, Z -50. Overworld X 100 becomes 12.5, floored to block 12; X -100 becomes -12.5, floored to block -13.
