@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Export ChatGPT, Claude &amp; Gemini Chats to PDF &amp; Markdown | Threadora</title>
+<meta name="description" content="Export ChatGPT conversations, Claude and Gemini chats to Markdown, PDF and JSON. Save, search and reuse prompts. 100% local Chrome extension, no account.">
+<link rel="canonical" href="https://usonlinetools.com/threadora/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Threadora — Export ChatGPT, Claude &amp; Gemini chats, 100% local">
+<meta property="og:description" content="Export AI conversations to Markdown, PDF and JSON. Local library, full-text search, prompt manager with variables. Free core, Pro $19 once.">
+<meta property="og:url" content="https://usonlinetools.com/threadora/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b5bd6'/%3E%3Crect x='14' y='18' width='36' height='24' rx='6' fill='white'/%3E%3Cpath d='M22 42l-4 10 14-10z' fill='white'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f6f6fb;--surface:#fff;--text:#191930;--muted:#6b6b85;--border:#e3e3f0;
+ --accent:#5b5bd6;--accent2:#8b5cf6;--shadow:0 2px 14px rgba(30,30,80,.09)}
+@media (prefers-color-scheme:dark){:root{--bg:#12121e;--surface:#1d1d2e;--text:#ececf6;
+ --muted:#a2a2bc;--border:#30304a;--accent:#7c7cf0;--accent2:#a78bfa;--shadow:none}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);
+ font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header.site{padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--text);text-decoration:none}
+.brand .mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(120deg,var(--accent),var(--accent2));
+ display:grid;place-items:center;color:#fff;font-size:17px}
+.hero{background:linear-gradient(130deg,#23234d,#4b2f8f 70%,#6d3fc0);color:#fff;
+ border-radius:22px;padding:52px 44px;margin:10px 0 44px}
+.hero h1{font-size:clamp(28px,4.6vw,44px);line-height:1.15;margin:0 0 16px;letter-spacing:-.5px}
+.hero h1 .hl{color:#c9b8ff}
+.hero p{font-size:18px;color:#dcdcf4;margin:0 0 26px;max-width:640px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:12px;font-weight:700;text-decoration:none;
+ background:#fff;color:#3b2f7a;border:1px solid transparent}
+.btn.ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.45)}
+.btn.solid{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff}
+section{margin:0 0 44px}
+h2{font-size:27px;letter-spacing:-.3px;margin:0 0 12px}
+h3{font-size:18px;margin:0 0 6px}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;
+ padding:20px;box-shadow:var(--shadow)}
+.card p{margin:0;color:var(--muted)}
+ol.steps{padding-left:22px}ol.steps li{margin-bottom:8px}
+table{width:100%;border-collapse:collapse;background:var(--surface);
+ border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--border)}
+th{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff}
+tr:last-child td{border-bottom:none}
+td.yes{font-weight:700;color:var(--accent)}
+details{background:var(--surface);border:1px solid var(--border);border-radius:14px;
+ padding:14px 18px;margin-bottom:10px;box-shadow:var(--shadow)}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--muted);margin:10px 0 2px}
+code{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:1px 6px;font-size:.92em}
+footer{border-top:1px solid var(--border);padding:26px 0 40px;color:var(--muted);font-size:14px}
+footer a{color:var(--accent)}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "How do I export a ChatGPT conversation to PDF?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Open the conversation in ChatGPT, click the Threadora icon, choose which messages to include, and click Export PDF. Threadora opens a clean print view you save as PDF. PDF export is a Pro feature; Markdown and TXT export are free and unlimited."}},
+    {"@type": "Question", "name": "Can I export Claude and Gemini chats too?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. Threadora exports conversations from ChatGPT (chatgpt.com), Claude (claude.ai) and Gemini (gemini.google.com) to Markdown, TXT, PDF, HTML and JSON, preserving code blocks, tables, lists and headings."}},
+    {"@type": "Question", "name": "Is my chat data uploaded anywhere?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. Threadora is 100% local: no account, no analytics, no tracking. Saved chats and prompts live only in your browser's local extension storage. The only network call it ever makes is verifying a Pro license key with Gumroad."}},
+    {"@type": "Question", "name": "What does Threadora Pro cost?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Pro is $19 one-time, no subscription. It unlocks PDF, HTML and JSON export, unlimited saved chats and prompts, bulk library export, and fill-in prompt variables. The free core stays free."}},
+    {"@type": "Question", "name": "How does the prompt manager work?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Save prompts once and insert them into ChatGPT, Claude or Gemini in one click. With Pro, {{variables}} in a prompt become fill-in blanks, so one template works for many topics. 10 starter prompts are included."}},
+    {"@type": "Question", "name": "Why are older messages missing from my export?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Threadora reads the conversation rendered in your tab. In very long chats, scroll up once so older messages load, then export again."}}
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+<header class="site">
+  <a class="brand" href="./"><span class="mark"><svg width="19" height="19" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="32" rx="8" fill="white"/><path d="M20 44l-5 13 18-13z" fill="white"/></svg></span>Threadora</a>
+</header>
+
+<div class="hero">
+  <h1>Export ChatGPT, Claude &amp; Gemini chats — <span class="hl">100% local</span></h1>
+  <p>Your best AI answers are buried in three different sidebars. Threadora exports any
+  conversation to Markdown, PDF, HTML or JSON, keeps a searchable local library, and
+  manages your prompts — with no account and no upload, ever.</p>
+  <div class="cta">
+    <a class="btn" href="https://gettoolora.gumroad.com/l/threadora-pro">Get Threadora Pro — $19 once</a>
+    
+    <a class="btn ghost" href="https://gettoolora.gumroad.com/l/threadora-pro">Get Pro — $19 once</a>
+  </div>
+</div>
+
+<section>
+  <h2>Export ChatGPT conversation, Claude export, Gemini export — one click</h2>
+  <p class="muted">Open the chat you already have, click the Threadora icon, pick exactly
+  which messages to include. Code blocks, tables, lists and headings stay intact, and
+  <strong>ChatGPT to PDF</strong> goes through a clean print view — no copy-paste cleanup,
+  no screenshots of text.</p>
+  <div class="grid">
+    <div class="card"><h3>Markdown &amp; TXT — free, unlimited</h3>
+      <p>Export or copy as Markdown for Obsidian, Notion or your notes app. No daily cap,
+      no sign-in, no watermark.</p></div>
+    <div class="card"><h3>PDF, HTML &amp; JSON — Pro</h3>
+      <p>Share a polished PDF, archive as HTML, or take the raw JSON for your own tools
+      and backups.</p></div>
+    <div class="card"><h3>Selected messages only</h3>
+      <p>Uncheck the dead ends. Export just the answers that matter, from any of the
+      three platforms.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>A local library for every AI chat</h2>
+  <p class="muted">Save conversations from ChatGPT, Claude and Gemini into one library
+  inside your browser. Full-text search across every saved message, tags for projects,
+  and a full JSON backup/restore so your data is never locked in. Nothing is uploaded —
+  saved chats live in your browser profile only.</p>
+</section>
+
+<section>
+  <h2>Prompt manager Chrome extension with fill-in variables</h2>
+  <p class="muted">Save your best prompts once and insert them into any AI chat in one
+  click. With Pro, <code>{{variables}}</code> turn a prompt into a reusable template:
+  fill the blanks, insert, send. 10 starter prompts included; import and export your
+  whole prompt library as JSON.</p>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li>Open a conversation on ChatGPT, Claude or Gemini.</li>
+    <li>Click the Threadora icon in your Chrome toolbar.</li>
+    <li>Export it, save it to your library, or insert a saved prompt.</li>
+  </ol>
+  <p class="muted">Good to know: Threadora reads the conversation rendered in your tab,
+  so for very long chats scroll up once to load older messages before exporting.</p>
+</section>
+
+<section>
+  <h2>Free vs Pro</h2>
+  <table>
+    <tr><th>Feature</th><th>Free</th><th>Pro — $19 one-time</th></tr>
+    <tr><td>Markdown &amp; TXT export, copy as Markdown</td><td class="yes">Unlimited</td><td class="yes">Unlimited</td></tr>
+    <tr><td>Selected-messages export</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+    <tr><td>PDF, HTML &amp; JSON export</td><td>—</td><td class="yes">Yes</td></tr>
+    <tr><td>Saved chats in library</td><td>20</td><td class="yes">Unlimited</td></tr>
+    <tr><td>Your own prompts (+10 starters)</td><td>10</td><td class="yes">Unlimited</td></tr>
+    <tr><td>Prompt {{variables}} fill-in</td><td>—</td><td class="yes">Yes</td></tr>
+    <tr><td>Bulk library export</td><td>—</td><td class="yes">Yes</td></tr>
+    <tr><td>Library search, tags, JSON backup/restore</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+    <tr><td>Account, analytics, tracking</td><td>None</td><td>None</td></tr>
+  </table>
+  <p class="muted">One payment, no subscription. Pro is activated with a Gumroad license key.</p>
+</section>
+
+<section>
+  <h2>Frequently asked questions</h2>
+  <details><summary>How do I export a ChatGPT conversation to PDF?</summary>
+    <p>Open the conversation in ChatGPT, click the Threadora icon, choose which messages
+    to include, and click Export PDF. Threadora opens a clean print view you save as PDF.
+    PDF export is a Pro feature; Markdown and TXT export are free and unlimited.</p></details>
+  <details><summary>Can I export Claude and Gemini chats too?</summary>
+    <p>Yes. Threadora exports conversations from ChatGPT (chatgpt.com), Claude (claude.ai)
+    and Gemini (gemini.google.com) to Markdown, TXT, PDF, HTML and JSON, preserving code
+    blocks, tables, lists and headings.</p></details>
+  <details><summary>Is my chat data uploaded anywhere?</summary>
+    <p>No. Threadora is 100% local: no account, no analytics, no tracking. Saved chats and
+    prompts live only in your browser's local extension storage. The only network call it
+    ever makes is verifying a Pro license key with Gumroad. See the
+    <a href="privacy.html">privacy policy</a>.</p></details>
+  <details><summary>What does Threadora Pro cost?</summary>
+    <p>Pro is $19 one-time, no subscription. It unlocks PDF, HTML and JSON export,
+    unlimited saved chats and prompts, bulk library export, and fill-in prompt variables.
+    The free core stays free.</p></details>
+  <details><summary>How does the prompt manager work?</summary>
+    <p>Save prompts once and insert them into ChatGPT, Claude or Gemini in one click.
+    With Pro, <code>{{variables}}</code> in a prompt become fill-in blanks, so one template
+    works for many topics. 10 starter prompts are included.</p></details>
+  <details><summary>Why are older messages missing from my export?</summary>
+    <p>Threadora reads the conversation rendered in your tab. In very long chats, scroll
+    up once so older messages load, then export again.</p></details>
+</section>
+
+<footer>
+  <p><a href="privacy.html">Privacy policy</a></p>
+  <p>Threadora is an independent tool and is not affiliated with or endorsed by OpenAI,
+  Anthropic or Google. ChatGPT, Claude and Gemini are trademarks of their respective
+  owners; the names are used only to describe compatibility.</p>
+</footer>
+</div>
+</body>
+</html>
